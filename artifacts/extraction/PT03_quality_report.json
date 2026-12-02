@@ -1,0 +1,116 @@
+{
+  "sourceId": "PT03",
+  "rawSha256": "2e8b970a28be792fea6a64b14ca40971201fd9f2958f97451025830523126a77",
+  "recordCount": 36,
+  "counts": {
+    "heading": 8,
+    "paragraph": 23,
+    "list": 2,
+    "table": 3,
+    "caption": 0,
+    "quote": 0
+  },
+  "linkCount": 103,
+  "warnings": [],
+  "validationStatus": "passed",
+  "automaticChecks": {
+    "rawSha256MatchesRegistry": true,
+    "rawSha256UnchangedDuringExtraction": true,
+    "registeredTitleMatches": true,
+    "uniqueRecordIdsAndLocationsInDomOrder": true,
+    "allRecordAndLinkSelectorsResolve": true,
+    "noUnicodeReplacementCharacterInText": true,
+    "jsonlRoundTrip": true,
+    "rawToRecordCoverage": true,
+    "rawTableCellsMatch": true
+  },
+  "manualContentReview": "See docs/document-extraction.md for article-boundary and sample review.",
+  "coverage": {
+    "status": "passed",
+    "rawTextNodes": 549,
+    "coveredTextNodes": 549,
+    "rawLinks": 103,
+    "inDomOrder": true,
+    "uncoveredTextNodes": [],
+    "duplicateTextNodes": [],
+    "unexpectedTextNodes": [],
+    "uncoveredStructuralElements": [],
+    "uncoveredLinks": [],
+    "unexpectedLinks": [],
+    "duplicateLinks": [],
+    "recordTextMismatches": [],
+    "listStructureMismatches": [],
+    "repeatedTextAtDistinctLocations": [],
+    "excludedInterface": {
+      "configuredSelectorMatchesAcrossPage": {
+        ".sg-toc-art": 1,
+        "#sgMenhBox > .sg-menhbox__t": 1,
+        ".sg-related": 1,
+        ".sg-artlead": 1,
+        "#sgZoom": 1,
+        ".sg-article__share": 1,
+        ".sg-article__comments": 1,
+        ".sg-article__related": 1
+      },
+      "matchedTagsInArticleRegions": {
+        "button": 1,
+        "form": 1,
+        "p": 1
+      },
+      "omittedTextNodesInArticleRegions": 3
+    },
+    "tables": {
+      "status": "passed",
+      "details": [
+        {
+          "order": 12,
+          "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > table:nth-of-type(1)",
+          "rowCount": 61,
+          "headerRows": 1,
+          "dataRows": 60,
+          "cells": 366,
+          "mergedCells": 0
+        },
+        {
+          "order": 17,
+          "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > table:nth-of-type(2)",
+          "rowCount": 6,
+          "headerRows": 1,
+          "dataRows": 5,
+          "cells": 18,
+          "mergedCells": 0
+        },
+        {
+          "order": 26,
+          "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > table:nth-of-type(3)",
+          "rowCount": 6,
+          "headerRows": 1,
+          "dataRows": 5,
+          "cells": 30,
+          "mergedCells": 0
+        }
+      ],
+      "errors": []
+    }
+  },
+  "articleTableChecks": {
+    "threeTables": true,
+    "cycleColumns": true,
+    "sixtyCanChiRows": true,
+    "birthYears1924To2043": true,
+    "thirtyAdjacentNapAmPairs": true,
+    "fiveGroupsOfSixNapAm": true,
+    "colourTableFiveElements": true,
+    "calculationAndLunarYearText": true
+  },
+  "outputs": {
+    "extracted.jsonl": {
+      "sha256": "b85f9ad7c10c6fe6e85c94297be7b166107300d4fb829d2cd78bb1ce69977d10",
+      "bytes": 107677
+    },
+    "readable.md": {
+      "sha256": "4bdf3be93c831c09e512f1b15083be9263cb8a2a388872624964de5d31ea70e4",
+      "bytes": 28711
+    }
+  }
+}

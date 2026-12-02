@@ -1,0 +1,66 @@
+{
+  "sourceId": "KT06",
+  "rawSha256": "ef7a0b7c28e5bf61a46ce208e769d243d3999097b617560fddfef7ed1193a638",
+  "recordCount": 31,
+  "counts": {
+    "heading": 10,
+    "paragraph": 21,
+    "list": 0,
+    "table": 0,
+    "caption": 0,
+    "quote": 0
+  },
+  "linkCount": 2,
+  "warnings": [],
+  "validationStatus": "passed",
+  "automaticChecks": {
+    "rawSha256MatchesRegistry": true,
+    "rawSha256UnchangedDuringExtraction": true,
+    "registeredTitleMatches": true,
+    "uniqueRecordIdsAndLocationsInDomOrder": true,
+    "allRecordAndLinkSelectorsResolve": true,
+    "noUnicodeReplacementCharacterInText": true,
+    "jsonlRoundTrip": true,
+    "rawToRecordCoverage": true,
+    "rawTableCellsMatch": true
+  },
+  "manualContentReview": "See docs/document-extraction.md for article-boundary and sample review.",
+  "coverage": {
+    "status": "passed",
+    "rawTextNodes": 35,
+    "coveredTextNodes": 35,
+    "rawLinks": 2,
+    "inDomOrder": true,
+    "uncoveredTextNodes": [],
+    "duplicateTextNodes": [],
+    "unexpectedTextNodes": [],
+    "uncoveredStructuralElements": [],
+    "uncoveredLinks": [],
+    "unexpectedLinks": [],
+    "duplicateLinks": [],
+    "recordTextMismatches": [],
+    "listStructureMismatches": [],
+    "repeatedTextAtDistinctLocations": [],
+    "excludedInterface": {
+      "configuredSelectorMatchesAcrossPage": {},
+      "matchedTagsInArticleRegions": {},
+      "omittedTextNodesInArticleRegions": 0
+    },
+    "tables": {
+      "status": "passed",
+      "details": [],
+      "errors": []
+    }
+  },
+  "articleTableChecks": {},
+  "outputs": {
+    "extracted.jsonl": {
+      "sha256": "89f4454997fb674a6abfb27c2ad66c3bb42cb41df998f1ad9898304594857594",
+      "bytes": 37196
+    },
+    "readable.md": {
+      "sha256": "abecea108c9313872624e0f33bc3ed8e9ce42c1d5b28d3949fb114884f1dd955",
+      "bytes": 14670
+    }
+  }
+}

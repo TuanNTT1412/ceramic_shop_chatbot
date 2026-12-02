@@ -1,0 +1,71 @@
+{
+  "sourceId": "BQ01",
+  "rawSha256": "7a8d596635756b04c24731e304b6b50770d39ff4a3d34046e65a444011d19b02",
+  "recordCount": 34,
+  "counts": {
+    "heading": 14,
+    "paragraph": 16,
+    "list": 0,
+    "table": 0,
+    "caption": 4,
+    "quote": 0
+  },
+  "linkCount": 0,
+  "warnings": [],
+  "validationStatus": "passed",
+  "automaticChecks": {
+    "rawSha256MatchesRegistry": true,
+    "rawSha256UnchangedDuringExtraction": true,
+    "registeredTitleMatches": true,
+    "uniqueRecordIdsAndLocationsInDomOrder": true,
+    "allRecordAndLinkSelectorsResolve": true,
+    "noUnicodeReplacementCharacterInText": true,
+    "jsonlRoundTrip": true,
+    "rawToRecordCoverage": true,
+    "rawTableCellsMatch": true
+  },
+  "manualContentReview": "See docs/document-extraction.md for article-boundary and sample review.",
+  "coverage": {
+    "status": "passed",
+    "rawTextNodes": 34,
+    "coveredTextNodes": 34,
+    "rawLinks": 0,
+    "inDomOrder": true,
+    "uncoveredTextNodes": [],
+    "duplicateTextNodes": [],
+    "unexpectedTextNodes": [],
+    "uncoveredStructuralElements": [],
+    "uncoveredLinks": [],
+    "unexpectedLinks": [],
+    "duplicateLinks": [],
+    "recordTextMismatches": [],
+    "listStructureMismatches": [],
+    "repeatedTextAtDistinctLocations": [],
+    "excludedInterface": {
+      "configuredSelectorMatchesAcrossPage": {
+        ".blog-share": 1
+      },
+      "matchedTagsInArticleRegions": {
+        "div": 1,
+        "i": 6
+      },
+      "omittedTextNodesInArticleRegions": 0
+    },
+    "tables": {
+      "status": "passed",
+      "details": [],
+      "errors": []
+    }
+  },
+  "articleTableChecks": {},
+  "outputs": {
+    "extracted.jsonl": {
+      "sha256": "2fbd5d1e9588591f43c45a4e6288a37d01714a46bfb99382cc9d735b74bcf3c2",
+      "bytes": 30906
+    },
+    "readable.md": {
+      "sha256": "d1c029582a2cee87794ee1ea292855c6ff8c06968eb72dbde71335fc3bd53ff5",
+      "bytes": 7517
+    }
+  }
+}

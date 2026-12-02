@@ -1,0 +1,51 @@
+# Local configuration and environments
+.env
+.env.*
+!.env.example
+.envrc
+secrets/
+credentials.json
+*api_key*
+*.key
+*.pem
+.venv/
+venv/
+
+# Python caches and build products
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local dependencies and development tools
+node_modules/
+.codegraph/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.temp
+*.swp
+~$*
+
+# Generated data and run outputs
+/data/raw/
+/data/processed/*
+/data/releases/*
+/artifacts/*
+!/artifacts/extraction/
+/artifacts/extraction/*
+!/artifacts/extraction/*_quality_report.json
+!/artifacts/extraction/html_extraction_summary.json
+!/artifacts/extraction/pdf_extraction_summary.json
+!/artifacts/extraction/document_extraction_summary.json
+/archive/

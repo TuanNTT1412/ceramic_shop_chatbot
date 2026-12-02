@@ -1,0 +1,68 @@
+{
+  "sourceId": "BQ02",
+  "rawSha256": "9d7b8f4ecece2bedbebef194f7dd1d86c8b95485f093a7842c34c0eb482ad38e",
+  "recordCount": 167,
+  "counts": {
+    "heading": 20,
+    "paragraph": 142,
+    "list": 5,
+    "table": 0,
+    "caption": 0,
+    "quote": 0
+  },
+  "linkCount": 5,
+  "warnings": [],
+  "validationStatus": "passed",
+  "automaticChecks": {
+    "rawSha256MatchesRegistry": true,
+    "rawSha256UnchangedDuringExtraction": true,
+    "registeredTitleMatches": true,
+    "uniqueRecordIdsAndLocationsInDomOrder": true,
+    "allRecordAndLinkSelectorsResolve": true,
+    "noUnicodeReplacementCharacterInText": true,
+    "jsonlRoundTrip": true,
+    "rawToRecordCoverage": true,
+    "rawTableCellsMatch": true
+  },
+  "manualContentReview": "See docs/document-extraction.md for article-boundary and sample review.",
+  "coverage": {
+    "status": "passed",
+    "rawTextNodes": 199,
+    "coveredTextNodes": 199,
+    "rawLinks": 5,
+    "inDomOrder": true,
+    "uncoveredTextNodes": [],
+    "duplicateTextNodes": [],
+    "unexpectedTextNodes": [],
+    "uncoveredStructuralElements": [],
+    "uncoveredLinks": [],
+    "unexpectedLinks": [],
+    "duplicateLinks": [],
+    "recordTextMismatches": [],
+    "listStructureMismatches": [],
+    "repeatedTextAtDistinctLocations": [],
+    "excludedInterface": {
+      "configuredSelectorMatchesAcrossPage": {
+        "#upsell-product-table": 1
+      },
+      "matchedTagsInArticleRegions": {},
+      "omittedTextNodesInArticleRegions": 0
+    },
+    "tables": {
+      "status": "passed",
+      "details": [],
+      "errors": []
+    }
+  },
+  "articleTableChecks": {},
+  "outputs": {
+    "extracted.jsonl": {
+      "sha256": "9f1000f1e5a730783492098044501c9da2eb5472544048769f22d16914ce6661",
+      "bytes": 122428
+    },
+    "readable.md": {
+      "sha256": "c05c8838eb314f1ab0a87007b4336216e43e2b1305154e96efcd2b3f8c81b7da",
+      "bytes": 21802
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "sourceId": "PT01",
+  "rawSha256": "7187f45c8692fdc4ab44662d494ba849878aa18e303eecf2bad7a396c79b1f0d",
+  "recordCount": 25,
+  "counts": {
+    "header": 3,
+    "heading": 5,
+    "paragraph": 8,
+    "table": 1,
+    "list": 5,
+    "footer": 3
+  },
+  "tableCount": 1,
+  "chartCount": 0,
+  "selectedPages": [
+    64,
+    66,
+    67
+  ],
+  "processedPages": [
+    64,
+    66,
+    67
+  ],
+  "pagesWithErrors": [],
+  "pagesWithWarnings": [
+    64
+  ],
+  "warnings": {
+    "text_layer_control_character": 5
+  },
+  "validationStatus": "passed",
+  "automaticChecks": {
+    "rawSha256MatchesRegistry": true,
+    "rawSha256UnchangedDuringExtraction": true,
+    "allSelectedPagesHaveText": true,
+    "selectedPageTextLineCoverage": true,
+    "recordIdsUniqueAndPageLocatorsValid": true,
+    "jsonlRoundTrip": true,
+    "tableCellsMatchTextLineCentres": true
+  },
+  "pageDiagnostics": [
+    {
+      "pdfPage": 64,
+      "printedPage": 35,
+      "pageBox": [
+        0.0,
+        0.0,
+        595.276,
+        841.89
+      ],
+      "regions": [
+        [
+          0.0,
+          0.0,
+          595.276,
+          841.89
+        ]
+      ],
+      "rawTextLines": 62,
+      "selectedTextLines": 62,
+      "coveredTextLines": 62,
+      "outsideSelectedRegions": 0,
+      "missingTextLines": [],
+      "duplicatedTextLines": [],
+      "imageCount": 0,
+      "status": "passed",
+      "errors": [],
+      "warnings": {
+        "text_layer_control_character": 5
+      }
+    },
+    {
+      "pdfPage": 66,
+      "printedPage": 37,
+      "pageBox": [
+        0.0,
+        0.0,
+        595.276,
+        841.89
+      ],
+      "regions": [
+        [
+          185,
+          42,
+          550,
+          325
+        ],
+        [
+          185,
+          778,
+          210,
+          800
+        ]
+      ],
+      "rawTextLines": 29,
+      "selectedTextLines": 17,
+      "coveredTextLines": 17,
+      "outsideSelectedRegions": 12,
+      "missingTextLines": [],
+      "duplicatedTextLines": [],
+      "imageCount": 0,
+      "status": "passed",
+      "errors": [],
+      "warnings": {}
+    },
+    {
+      "pdfPage": 67,
+      "printedPage": 38,
+      "pageBox": [
+        0.0,
+        0.0,
+        595.276,
+        841.89
+      ],
+      "regions": [
+        [
+          185,
+          42,
+          550,
+          153
+        ],
+        [
+          185,
+          275,
+          550,
+          319
+        ],
+        [
+          185,
+          778,
+          210,
+          800
+        ]
+      ],
+      "rawTextLines": 35,
+      "selectedTextLines": 7,
+      "coveredTextLines": 7,
+      "outsideSelectedRegions": 28,
+      "missingTextLines": [],
+      "duplicatedTextLines": [],
+      "imageCount": 0,
+      "status": "passed",
+      "errors": [],
+      "warnings": {}
+    }
+  ],
+  "tables": [
+    {
+      "recordId": "PT01-4c7d8a0ebca34bfb3a6ddfd3",
+      "location": {
+        "pdfPage": 64,
+        "printedPage": 35,
+        "boundingBox": [
+          190.63,
+          211.039,
+          538.583,
+          348.41
+        ]
+      },
+      "rows": 5,
+      "columns": 6,
+      "mergedCells": 0,
+      "evidence": "PT01_pdf64_printed35.png"
+    }
+  ],
+  "visualReadings": [],
+  "manualContentReview": "See docs/document-extraction.md for visual table and reading-order checks.",
+  "outputs": {
+    "extracted.jsonl": {
+      "sha256": "cc71418a850aa65ad3964daf1fbd3b47e5787d3a6c0b59c8e8c6d8bdcced5ae2",
+      "bytes": 27107
+    },
+    "readable.md": {
+      "sha256": "d6d9848923cad6d1f8ae292b9fa9b1d5307c4214bf5150a18ede77ff98580624",
+      "bytes": 4475
+    }
+  }
+}

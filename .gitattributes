@@ -1,0 +1,2 @@
+# Preserve byte-stable report hashes across Windows and Linux checkouts.
+* text=auto eol=lf

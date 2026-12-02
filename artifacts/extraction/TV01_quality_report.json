@@ -1,0 +1,93 @@
+{
+  "sourceId": "TV01",
+  "rawSha256": "87f2975918e02d96fb4fa49f56d7f9812ef59593a73b2e4fa4743acb00956871",
+  "recordCount": 40,
+  "counts": {
+    "heading": 14,
+    "paragraph": 8,
+    "list": 8,
+    "table": 1,
+    "caption": 9,
+    "quote": 0
+  },
+  "linkCount": 12,
+  "warnings": [
+    "repeated_text_at_distinct_raw_locations"
+  ],
+  "validationStatus": "passed",
+  "automaticChecks": {
+    "rawSha256MatchesRegistry": true,
+    "rawSha256UnchangedDuringExtraction": true,
+    "registeredTitleMatches": true,
+    "uniqueRecordIdsAndLocationsInDomOrder": true,
+    "allRecordAndLinkSelectorsResolve": true,
+    "noUnicodeReplacementCharacterInText": true,
+    "jsonlRoundTrip": true,
+    "rawToRecordCoverage": true,
+    "rawTableCellsMatch": true
+  },
+  "manualContentReview": "See docs/document-extraction.md for article-boundary and sample review.",
+  "coverage": {
+    "status": "passed",
+    "rawTextNodes": 130,
+    "coveredTextNodes": 130,
+    "rawLinks": 12,
+    "inDomOrder": true,
+    "uncoveredTextNodes": [],
+    "duplicateTextNodes": [],
+    "unexpectedTextNodes": [],
+    "uncoveredStructuralElements": [],
+    "uncoveredLinks": [],
+    "unexpectedLinks": [],
+    "duplicateLinks": [],
+    "recordTextMismatches": [],
+    "listStructureMismatches": [],
+    "repeatedTextAtDistinctLocations": [
+      [
+        10,
+        18,
+        26
+      ],
+      [
+        13,
+        21,
+        29
+      ]
+    ],
+    "excludedInterface": {
+      "configuredSelectorMatchesAcrossPage": {},
+      "matchedTagsInArticleRegions": {},
+      "omittedTextNodesInArticleRegions": 0
+    },
+    "tables": {
+      "status": "passed",
+      "details": [
+        {
+          "order": 33,
+          "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > table:nth-of-type(1)",
+          "rowCount": 4,
+          "headerRows": 1,
+          "dataRows": 3,
+          "cells": 16,
+          "mergedCells": 0
+        }
+      ],
+      "errors": []
+    }
+  },
+  "articleTableChecks": {
+    "fourColumnsAndThreeStyles": true,
+    "columnTitles": true,
+    "styleRowLabels": true
+  },
+  "outputs": {
+    "extracted.jsonl": {
+      "sha256": "2512f1a75108b0dc9eec36a798962e8cd69211bfe2823e2f07ae3a915bf12e06",
+      "bytes": 54127
+    },
+    "readable.md": {
+      "sha256": "880e151fb100e2aca9e1536863b6dc81ff92845231deadc5d00779c0494d83f6",
+      "bytes": 10815
+    }
+  }
+}

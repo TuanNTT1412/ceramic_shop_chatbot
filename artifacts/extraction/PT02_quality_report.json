@@ -1,0 +1,86 @@
+{
+  "sourceId": "PT02",
+  "rawSha256": "06a25cbcd339ea587ed676c7de116ba133cb39c76a9df53b5cfdeb3ed6f614e7",
+  "recordCount": 35,
+  "counts": {
+    "heading": 4,
+    "paragraph": 30,
+    "list": 0,
+    "table": 1,
+    "caption": 0,
+    "quote": 0
+  },
+  "linkCount": 1,
+  "warnings": [],
+  "validationStatus": "passed",
+  "automaticChecks": {
+    "rawSha256MatchesRegistry": true,
+    "rawSha256UnchangedDuringExtraction": true,
+    "registeredTitleMatches": true,
+    "uniqueRecordIdsAndLocationsInDomOrder": true,
+    "allRecordAndLinkSelectorsResolve": true,
+    "noUnicodeReplacementCharacterInText": true,
+    "jsonlRoundTrip": true,
+    "rawToRecordCoverage": true,
+    "rawTableCellsMatch": true
+  },
+  "manualContentReview": "See docs/document-extraction.md for article-boundary and sample review.",
+  "coverage": {
+    "status": "passed",
+    "rawTextNodes": 72,
+    "coveredTextNodes": 72,
+    "rawLinks": 1,
+    "inDomOrder": true,
+    "uncoveredTextNodes": [],
+    "duplicateTextNodes": [],
+    "unexpectedTextNodes": [],
+    "uncoveredStructuralElements": [],
+    "uncoveredLinks": [],
+    "unexpectedLinks": [],
+    "duplicateLinks": [],
+    "recordTextMismatches": [],
+    "listStructureMismatches": [],
+    "repeatedTextAtDistinctLocations": [],
+    "excludedInterface": {
+      "configuredSelectorMatchesAcrossPage": {
+        ".box-relate-content": 1,
+        ".sevenPostZalo": 1,
+        ".nhaDatSpecialVip": 1,
+        ".link-source-detail": 1,
+        "#seoFooterShow table": 1
+      },
+      "matchedTagsInArticleRegions": {},
+      "omittedTextNodesInArticleRegions": 0
+    },
+    "tables": {
+      "status": "passed",
+      "details": [
+        {
+          "order": 33,
+          "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > table:nth-of-type(1)",
+          "rowCount": 6,
+          "headerRows": 1,
+          "dataRows": 5,
+          "cells": 30,
+          "mergedCells": 0
+        }
+      ],
+      "errors": []
+    }
+  },
+  "articleTableChecks": {
+    "fiveColumnsAndFiveElements": true,
+    "columnTitles": true,
+    "elementRowLabels": true
+  },
+  "outputs": {
+    "extracted.jsonl": {
+      "sha256": "dba6f0550e0985d6b06cd3bb4b5c0a0b946abf2bb1622e8f9486e78be7befc1a",
+      "bytes": 30742
+    },
+    "readable.md": {
+      "sha256": "b2895170a098ea280859badd642c369d9540db9bd6f7e083cc83f389885565c2",
+      "bytes": 6741
+    }
+  }
+}

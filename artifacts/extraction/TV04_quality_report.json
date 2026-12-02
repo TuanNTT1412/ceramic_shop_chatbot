@@ -1,0 +1,70 @@
+{
+  "sourceId": "TV04",
+  "rawSha256": "ce0f5067a09c9d986a807d4f91bbba2a1bc62d20793a91f7ed6dd9d278822124",
+  "recordCount": 43,
+  "counts": {
+    "heading": 5,
+    "paragraph": 33,
+    "list": 5,
+    "table": 0,
+    "caption": 0,
+    "quote": 0
+  },
+  "linkCount": 2,
+  "warnings": [
+    "zero_width_spaces_in_raw_text"
+  ],
+  "validationStatus": "passed",
+  "automaticChecks": {
+    "rawSha256MatchesRegistry": true,
+    "rawSha256UnchangedDuringExtraction": true,
+    "registeredTitleMatches": true,
+    "uniqueRecordIdsAndLocationsInDomOrder": true,
+    "allRecordAndLinkSelectorsResolve": true,
+    "noUnicodeReplacementCharacterInText": true,
+    "jsonlRoundTrip": true,
+    "rawToRecordCoverage": true,
+    "rawTableCellsMatch": true
+  },
+  "manualContentReview": "See docs/document-extraction.md for article-boundary and sample review.",
+  "coverage": {
+    "status": "passed",
+    "rawTextNodes": 60,
+    "coveredTextNodes": 60,
+    "rawLinks": 2,
+    "inDomOrder": true,
+    "uncoveredTextNodes": [],
+    "duplicateTextNodes": [],
+    "unexpectedTextNodes": [],
+    "uncoveredStructuralElements": [],
+    "uncoveredLinks": [],
+    "unexpectedLinks": [],
+    "duplicateLinks": [],
+    "recordTextMismatches": [],
+    "listStructureMismatches": [],
+    "repeatedTextAtDistinctLocations": [],
+    "excludedInterface": {
+      "configuredSelectorMatchesAcrossPage": {},
+      "matchedTagsInArticleRegions": {
+        "style": 6
+      },
+      "omittedTextNodesInArticleRegions": 4
+    },
+    "tables": {
+      "status": "passed",
+      "details": [],
+      "errors": []
+    }
+  },
+  "articleTableChecks": {},
+  "outputs": {
+    "extracted.jsonl": {
+      "sha256": "994c6dedc125e9386c50c5352157ad0e4533ffd2cb3f8434fbfda6bb6d647100",
+      "bytes": 42216
+    },
+    "readable.md": {
+      "sha256": "2018066bf91ec9ef4227ca77dea80dcd1f7b9248245086e2e6e23c21b7b0abc9",
+      "bytes": 5258
+    }
+  }
+}

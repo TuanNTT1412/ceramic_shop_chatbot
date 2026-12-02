@@ -1,0 +1,89 @@
+{
+  "sourceId": "TV03",
+  "rawSha256": "f01b05bf02d2fd9da388f8a7944699b7645c19692e1519263e1c865f2faf3683",
+  "recordCount": 108,
+  "counts": {
+    "heading": 23,
+    "paragraph": 85,
+    "list": 0,
+    "table": 0,
+    "caption": 0,
+    "quote": 0
+  },
+  "linkCount": 12,
+  "warnings": [
+    "repeated_text_at_distinct_raw_locations"
+  ],
+  "validationStatus": "passed",
+  "automaticChecks": {
+    "rawSha256MatchesRegistry": true,
+    "rawSha256UnchangedDuringExtraction": true,
+    "registeredTitleMatches": true,
+    "uniqueRecordIdsAndLocationsInDomOrder": true,
+    "allRecordAndLinkSelectorsResolve": true,
+    "noUnicodeReplacementCharacterInText": true,
+    "jsonlRoundTrip": true,
+    "rawToRecordCoverage": true,
+    "rawTableCellsMatch": true
+  },
+  "manualContentReview": "See docs/document-extraction.md for article-boundary and sample review.",
+  "coverage": {
+    "status": "passed",
+    "rawTextNodes": 130,
+    "coveredTextNodes": 130,
+    "rawLinks": 12,
+    "inDomOrder": true,
+    "uncoveredTextNodes": [],
+    "duplicateTextNodes": [],
+    "unexpectedTextNodes": [],
+    "uncoveredStructuralElements": [],
+    "uncoveredLinks": [],
+    "unexpectedLinks": [],
+    "duplicateLinks": [],
+    "recordTextMismatches": [],
+    "listStructureMismatches": [],
+    "repeatedTextAtDistinctLocations": [
+      [
+        72,
+        101
+      ],
+      [
+        73,
+        102
+      ],
+      [
+        74,
+        103
+      ],
+      [
+        75,
+        104
+      ]
+    ],
+    "excludedInterface": {
+      "configuredSelectorMatchesAcrossPage": {
+        "article > ul:has(a[href*=\"/tag/\"])": 1
+      },
+      "matchedTagsInArticleRegions": {
+        "ul": 1
+      },
+      "omittedTextNodesInArticleRegions": 6
+    },
+    "tables": {
+      "status": "passed",
+      "details": [],
+      "errors": []
+    }
+  },
+  "articleTableChecks": {},
+  "outputs": {
+    "extracted.jsonl": {
+      "sha256": "aeab77bfbcf75d2a74de431e2d043bc9d3e5f466c7f8999d47318102d5d14e56",
+      "bytes": 75171
+    },
+    "readable.md": {
+      "sha256": "16483ecebd80045c2a14fa088466671ffd42e497f0b1b45a7805668b54b3e3ad",
+      "bytes": 15810
+    }
+  }
+}

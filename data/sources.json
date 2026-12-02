@@ -1,0 +1,233 @@
+[
+  {
+    "sourceId": "KT06",
+    "title": "Các Loại Men Gốm Phổ Biến Và Tính Ứng Dụng Trong Các Sản Phẩm Gốm Sứ",
+    "author": "Trân MKT",
+    "publisher": "Không Gian Gốm Bát Tràng",
+    "publicationYear": 2025,
+    "language": "vi",
+    "format": "html",
+    "topics": [
+      "K01"
+    ],
+    "file": "data/raw/knowledge/KT06_khong_gian_gom.html",
+    "sourceUrl": "https://khonggiangom.com/blogs/news/cac-loai-men-gom-pho-bien-va-tinh-ung-dung-trong-cac-san-pham-gom-su",
+    "collectedAt": null,
+    "registeredAt": "2026-12-02T19:45:42+07:00",
+    "fileSize": 361179,
+    "sha256": "ef7a0b7c28e5bf61a46ce208e769d243d3999097b617560fddfef7ed1193a638",
+    "status": "verified"
+  },
+  {
+    "sourceId": "KT05",
+    "title": "Ceramic Arts Handbook",
+    "author": "Vince Pitelka",
+    "publisher": "The American Ceramic Society",
+    "publicationYear": 2007,
+    "language": "en",
+    "format": "pdf",
+    "topics": [
+      "K01"
+    ],
+    "file": "data/raw/knowledge/scribd.pdfdownloaders.com_ceramic-arts-handbook.pdf",
+    "sourceUrl": "https://scribd.pdfdownloaders.com/download/6713442/Ceramic-Arts-Handbook",
+    "collectedAt": null,
+    "registeredAt": "2026-12-02T18:30:57+07:00",
+    "fileSize": 4358432,
+    "sha256": "f524de7662d7971d4f73b11244a03da6fea1ae14ab82c81a37fad7b569b7bd50",
+    "status": "verified"
+  },
+  {
+    "sourceId": "BQ01",
+    "title": "Cách Bảo Quản Và Vệ Sinh Đồ Gốm Trang Trí Để Luôn Bền Đẹp",
+    "author": "Lưu Thanh Tâm",
+    "publisher": "INLYSU",
+    "publicationYear": 2025,
+    "language": "vi",
+    "format": "html",
+    "topics": [
+      "K02"
+    ],
+    "file": "data/raw/care/BQ01_inlysu.html",
+    "sourceUrl": "https://inlysu.com.vn/cach-bao-quan-va-ve-sinh-do-gom-trang-tri-de-luon-ben-dep/",
+    "collectedAt": null,
+    "registeredAt": "2026-12-02T18:30:57+07:00",
+    "fileSize": 90106,
+    "sha256": "7a8d596635756b04c24731e304b6b50770d39ff4a3d34046e65a444011d19b02",
+    "status": "verified"
+  },
+  {
+    "sourceId": "BQ02",
+    "title": "How to Care for Handmade Pottery (and What to Do When It Breaks)",
+    "author": null,
+    "publisher": "Ice & Dust Pottery",
+    "publicationYear": null,
+    "language": "en",
+    "format": "html",
+    "topics": [
+      "K02"
+    ],
+    "file": "data/raw/care/BQ02_ice_and_dust_pottery.html",
+    "sourceUrl": "https://iceanddustpottery.com/pages/pottery-care",
+    "collectedAt": null,
+    "registeredAt": "2026-12-02T18:30:57+07:00",
+    "fileSize": 308959,
+    "sha256": "9d7b8f4ecece2bedbebef194f7dd1d86c8b95485f093a7842c34c0eb482ad38e",
+    "status": "verified"
+  },
+  {
+    "sourceId": "TV01",
+    "title": "Cách Chọn Bình Hoa Theo Phong Cách Nội Thất: Hiện Đại, Cổ Điển, Indochine",
+    "author": "Nguyên Đàm",
+    "publisher": "Không Gian Gốm Bát Tràng",
+    "publicationYear": 2026,
+    "language": "vi",
+    "format": "html",
+    "topics": [
+      "K03",
+      "K04"
+    ],
+    "file": "data/raw/consultation/TV01_khong_gian_gom.html",
+    "sourceUrl": "https://khonggiangom.com/blogs/news/cach-chon-binh-hoa-theo-phong-cach-hien-dai-co-dien-indochine",
+    "collectedAt": null,
+    "registeredAt": "2026-12-02T18:30:57+07:00",
+    "fileSize": 359558,
+    "sha256": "87f2975918e02d96fb4fa49f56d7f9812ef59593a73b2e4fa4743acb00956871",
+    "status": "verified"
+  },
+  {
+    "sourceId": "TV02",
+    "title": "Decorating with Ceramics: 5 Ways to Style Your Home with Ceramix Pieces",
+    "author": "Huyền Thanh",
+    "publisher": "Ceramix",
+    "publicationYear": 2024,
+    "language": "en",
+    "format": "html",
+    "topics": [
+      "K03",
+      "K04"
+    ],
+    "file": "data/raw/consultation/TV02_ceramix.html",
+    "sourceUrl": "https://ceramix.com.vn/blogs/news/decorating-with-ceramics",
+    "collectedAt": null,
+    "registeredAt": "2026-12-02T18:30:57+07:00",
+    "fileSize": 169783,
+    "sha256": "8288a5a6fa80a076c1ebc926f12b62e675908d01488fc6d9d1225dbd961f17a7",
+    "status": "verified"
+  },
+  {
+    "sourceId": "TV03",
+    "title": "Ceramic Art for Living Rooms: 9 Elegant Styling Ideas",
+    "author": "v.azarfam",
+    "publisher": "Checkmark Trading",
+    "publicationYear": 2026,
+    "language": "en",
+    "format": "html",
+    "topics": [
+      "K03",
+      "K04"
+    ],
+    "file": "data/raw/consultation/TV03_checkmark.html",
+    "sourceUrl": "https://checkmark.ae/ceramic-art-for-living-rooms-checkmark-trd/",
+    "collectedAt": null,
+    "registeredAt": "2026-12-02T18:30:57+07:00",
+    "fileSize": 139482,
+    "sha256": "f01b05bf02d2fd9da388f8a7944699b7645c19692e1519263e1c865f2faf3683",
+    "status": "verified"
+  },
+  {
+    "sourceId": "TV04",
+    "title": "How to choose the Perfect Ceramic Gift",
+    "author": "Silo Studio",
+    "publisher": "River Ceramics",
+    "publicationYear": 2019,
+    "language": "en",
+    "format": "html",
+    "topics": [
+      "K04"
+    ],
+    "file": "data/raw/consultation/TV04_river_ceramics.html",
+    "sourceUrl": "https://www.riverceramics.net/blog/howtochoosetheperfectceramicgift",
+    "collectedAt": null,
+    "registeredAt": "2026-12-02T18:30:57+07:00",
+    "fileSize": 324722,
+    "sha256": "ce0f5067a09c9d986a807d4f91bbba2a1bc62d20793a91f7ed6dd9d278822124",
+    "status": "verified"
+  },
+  {
+    "sourceId": "TV05",
+    "title": "Đồ Lưu Niệm Gốm Sứ: Cách Chọn Quà Đẹp, Ý Nghĩa",
+    "author": "Vietclay Editorial",
+    "publisher": "Vietclay",
+    "publicationYear": 2026,
+    "language": "vi",
+    "format": "html",
+    "topics": [
+      "K04"
+    ],
+    "file": "data/raw/consultation/TV05_vietclay.html",
+    "sourceUrl": "https://vietclay.com/do-luu-niem-dep-qua-tang-trang-tri-bang-gom-su",
+    "collectedAt": null,
+    "registeredAt": "2026-12-02T18:30:57+07:00",
+    "fileSize": 74799,
+    "sha256": "cf83ad58fcd1ae76dccbfc1e9af90c34113e724f50a3edecd13aa117bae64d09",
+    "status": "verified"
+  },
+  {
+    "sourceId": "PT01",
+    "title": "The Colours of Asia: Research Report 2013",
+    "author": null,
+    "publisher": "The Design Alliance Asia (tDA Asia)",
+    "publicationYear": 2013,
+    "language": "en",
+    "format": "pdf",
+    "topics": [
+      "K05"
+    ],
+    "file": "data/raw/feng_shui/colours-of-asia-hong-kong.pdf",
+    "sourceUrl": "https://hkdi.edu.hk/hkdi_gallery/coa/Colours_of_Asia_Research_Report.pdf",
+    "collectedAt": null,
+    "registeredAt": "2026-12-02T18:30:57+07:00",
+    "fileSize": 31848950,
+    "sha256": "7187f45c8692fdc4ab44662d494ba849878aa18e303eecf2bad7a396c79b1f0d",
+    "status": "verified"
+  },
+  {
+    "sourceId": "PT02",
+    "title": "Hiểu về Ngũ hành, phương hướng, màu sắc, vật liệu, hình khối của Ngũ hành",
+    "author": "CafeLand",
+    "publisher": "CafeLand.vn",
+    "publicationYear": 2022,
+    "language": "vi",
+    "format": "html",
+    "topics": [
+      "K05"
+    ],
+    "file": "data/raw/feng_shui/PT02_cafeland.html",
+    "sourceUrl": "https://cafeland.vn/xu-huong/hieu-ve-ngu-hanh-phuong-huong-mau-sac-vat-lieu-hinh-khoi-cua-ngu-hanh-114171.html",
+    "collectedAt": null,
+    "registeredAt": "2026-12-02T18:30:57+07:00",
+    "fileSize": 124902,
+    "sha256": "06a25cbcd339ea587ed676c7de116ba133cb39c76a9df53b5cfdeb3ed6f614e7",
+    "status": "verified"
+  },
+  {
+    "sourceId": "PT03",
+    "title": "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm",
+    "author": "Hoài Nguyễn",
+    "publisher": "Sky Gems",
+    "publicationYear": 2026,
+    "language": "vi",
+    "format": "html",
+    "topics": [
+      "K05"
+    ],
+    "file": "data/raw/feng_shui/PT03_skygems.html",
+    "sourceUrl": "https://skygems.vn/blogs/news/nap-am-la-gi-bang-tra-ngu-hanh-nap-am-60-nam",
+    "collectedAt": null,
+    "registeredAt": "2026-12-02T18:30:57+07:00",
+    "fileSize": 170795,
+    "sha256": "2e8b970a28be792fea6a64b14ca40971201fd9f2958f97451025830523126a77",
+    "status": "verified"
+  }
+]

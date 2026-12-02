@@ -1,0 +1,90 @@
+{
+  "sources": {
+    "KT06": {
+      "titleSelector": "article.article-main h1.article-title",
+      "contentSelector": "#ega-uti-editable-content"
+    },
+    "BQ01": {
+      "titleSelector": "article#post-3855 h1.entry-title",
+      "contentSelector": "article#post-3855 .entry-content.single-page",
+      "excludeSelectors": [
+        ".blog-share"
+      ]
+    },
+    "BQ02": {
+      "titleSelector": "#MainContent .section-header > h1",
+      "contentSelector": "#MainContent .rte",
+      "excludeSelectors": [
+        "#upsell-product-table"
+      ]
+    },
+    "TV01": {
+      "titleSelector": "article.article-main h1.article-title",
+      "contentSelector": "#ega-uti-editable-content",
+      "captionSelectors": [
+        "p:has(> img) + :is(p, div)[style*=\"text-align: center\"]"
+      ],
+      "tableHeaderSelectors": [
+        "table > tbody > tr:first-child"
+      ]
+    },
+    "TV02": {
+      "titleSelector": "article.article-main h1.article-title",
+      "contentSelector": "#ega-uti-editable-content"
+    },
+    "TV03": {
+      "titleSelector": "main#app article > h1",
+      "contentSelector": "main#app article",
+      "excludeSelectors": [
+        "article > ul:has(a[href*=\"/tag/\"])"
+      ]
+    },
+    "TV04": {
+      "titleSelector": "article.h-entry h1.entry-title",
+      "contentSelector": "article.h-entry .blog-item-content.e-content"
+    },
+    "TV05": {
+      "titleSelector": "#article-hero h1.vc-journal-title",
+      "contentSelector": "article#article-content",
+      "additionalContentSelectors": [
+        "#article-hero p.order-4"
+      ],
+      "excludeSelectors": [
+        "#article-content > div:has(button[aria-expanded])"
+      ]
+    },
+    "PT02": {
+      "titleSelector": "h1#scrollToPost",
+      "contentSelector": "#sevenBoxNewContentInfo.postNews",
+      "additionalContentSelectors": [
+        ".sevenPostWrap > .sevenPostContent > .sevenPostDes",
+        ".sevenPostWrap > .sevenPostAuthor",
+        ".sevenPostWrap > .link-source-wrapper > p > a > i"
+      ],
+      "tableHeaderSelectors": [
+        "table > tbody > tr:first-child"
+      ],
+      "excludeSelectors": [
+        ".box-relate-content",
+        ".sevenPostZalo",
+        ".nhaDatSpecialVip",
+        ".link-source-detail",
+        "#seoFooterShow table"
+      ]
+    },
+    "PT03": {
+      "titleSelector": "article.sg-article .sg-article__head h1",
+      "contentSelector": "article.sg-article .sg-article__body",
+      "excludeSelectors": [
+        ".sg-toc-art",
+        "#sgMenhBox > .sg-menhbox__t",
+        ".sg-related",
+        ".sg-artlead",
+        "#sgZoom",
+        ".sg-article__share",
+        ".sg-article__comments",
+        ".sg-article__related"
+      ]
+    }
+  }
+}

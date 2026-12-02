@@ -1,0 +1,753 @@
+{
+  "status": "passed",
+  "surveyedSources": 13,
+  "activeSources": 12,
+  "rejectedSources": 1,
+  "rejections": [
+    {
+      "sourceId": "KT03",
+      "title": "Công nghệ sản xuất gốm sứ",
+      "sha256": "327f57d769ed592264564d72a3fa18affcf5330bfb947dc956ea1b8a551fdc97",
+      "rejectedAt": "2026-12-02T19:45:42+07:00",
+      "reason": "PDF scan không có lớp văn bản sử dụng được, chất lượng bản scan thấp và chi phí xử lý OCR không phù hợp với phạm vi kiến thức cơ bản.",
+      "replacedBy": "KT06",
+      "status": "rejected",
+      "decisionType": "source_selection",
+      "report": "archive/data/raw/rejected/KT03/rejection_report.json"
+    }
+  ],
+  "sourceCounts": {
+    "html": 10,
+    "pdf": 2
+  },
+  "extractedSuccessfully": 12,
+  "recordCount": 1185,
+  "counts": {
+    "caption": 108,
+    "chart": 1,
+    "figure": 23,
+    "footer": 49,
+    "header": 40,
+    "heading": 203,
+    "label": 7,
+    "list": 43,
+    "paragraph": 705,
+    "quote": 0,
+    "table": 6
+  },
+  "tableCount": 6,
+  "dataRows": 82,
+  "chartCount": 1,
+  "errors": 0,
+  "warnings": {
+    "htmlWarningCodes": 3,
+    "pdfFlagOccurrences": 440,
+    "pdfPagesWithWarnings": 46
+  },
+  "coverage": {
+    "htmlDom": {
+      "rawTextNodes": 1292,
+      "coveredTextNodes": 1292
+    },
+    "pdfTextLayer": {
+      "selectedTextLines": 3932,
+      "coveredTextLines": 3932
+    }
+  },
+  "traceabilityPassedSources": 12,
+  "rawIntegrityPassedSources": 12,
+  "repeatabilityPassedSources": 12,
+  "tests": {
+    "passed": 19,
+    "total": 19,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0
+  },
+  "regression": {
+    "status": "passed",
+    "sourceCount": 11,
+    "filesCompared": 44,
+    "sources": {
+      "BQ01": {
+        "filesCompared": 4,
+        "changedFiles": []
+      },
+      "BQ02": {
+        "filesCompared": 4,
+        "changedFiles": []
+      },
+      "TV01": {
+        "filesCompared": 4,
+        "changedFiles": []
+      },
+      "TV02": {
+        "filesCompared": 4,
+        "changedFiles": []
+      },
+      "TV03": {
+        "filesCompared": 4,
+        "changedFiles": []
+      },
+      "TV04": {
+        "filesCompared": 4,
+        "changedFiles": []
+      },
+      "TV05": {
+        "filesCompared": 4,
+        "changedFiles": []
+      },
+      "PT02": {
+        "filesCompared": 4,
+        "changedFiles": []
+      },
+      "PT03": {
+        "filesCompared": 4,
+        "changedFiles": []
+      },
+      "KT05": {
+        "filesCompared": 4,
+        "changedFiles": []
+      },
+      "PT01": {
+        "filesCompared": 4,
+        "changedFiles": []
+      }
+    },
+    "evidenceCompared": 2,
+    "changedEvidence": [],
+    "pdfSummaryUnchanged": true
+  },
+  "limitations": [
+    "HTML coverage is measured within configured regions of the static DOM.",
+    "PDF coverage is measured on the available text layer within selected pages and regions.",
+    "PDF fractions, source word breaks, and image-dependent content still need visual review.",
+    "Source claims, units of knowledge and downstream chunks were not evaluated."
+  ],
+  "sources": {
+    "KT06": {
+      "format": "html",
+      "status": "passed",
+      "recordCount": 31,
+      "counts": {
+        "heading": 10,
+        "paragraph": 21,
+        "list": 0,
+        "table": 0,
+        "caption": 0,
+        "quote": 0
+      },
+      "tableCount": 0,
+      "dataRows": 0,
+      "coverage": {
+        "status": "passed",
+        "rawTextNodes": 35,
+        "coveredTextNodes": 35,
+        "uncoveredTextNodeCount": 0,
+        "excludedTextNodes": 0
+      },
+      "traceability": true,
+      "rawIntegrity": true,
+      "rawSha256": "ef7a0b7c28e5bf61a46ce208e769d243d3999097b617560fddfef7ed1193a638",
+      "repeatability": "passed",
+      "warnings": [],
+      "errors": [],
+      "outputSha256": {
+        "extracted.jsonl": "89f4454997fb674a6abfb27c2ad66c3bb42cb41df998f1ad9898304594857594",
+        "readable.md": "abecea108c9313872624e0f33bc3ed8e9ce42c1d5b28d3949fb114884f1dd955",
+        "manifest.json": "4f53801d2f12a0a683cf143f65d718d91158010faf843857bba002ef171f6e0b",
+        "KT06_quality_report.json": "67f5747b98f12ea9e280d5599526b6dcd3dac49dc9a931d10185d61741e04927"
+      }
+    },
+    "KT05": {
+      "format": "pdf",
+      "status": "passed",
+      "recordCount": 610,
+      "counts": {
+        "heading": 77,
+        "figure": 23,
+        "paragraph": 311,
+        "list": 16,
+        "footer": 46,
+        "label": 7,
+        "header": 37,
+        "caption": 92,
+        "chart": 1
+      },
+      "tableCount": 0,
+      "dataRows": 0,
+      "coverage": {
+        "status": "passed",
+        "selectedTextLines": 3846,
+        "coveredTextLines": 3846
+      },
+      "traceability": true,
+      "rawIntegrity": true,
+      "rawSha256": "f524de7662d7971d4f73b11244a03da6fea1ae14ab82c81a37fad7b569b7bd50",
+      "repeatability": "passed",
+      "warnings": {
+        "requires_original_visual": 134,
+        "source_word_wrap": 213,
+        "suspected_fraction_glyph": 11,
+        "text_layer_control_character": 77
+      },
+      "errors": [],
+      "outputSha256": {
+        "extracted.jsonl": "0ba610a842f18674a7241d165ccc7ef0775a1a8df2d7584616d70bc5c8edfb3a",
+        "readable.md": "6b840497d3e8776fdf4797795fc71c2b0e509b67af30e6edfb74b415815e981e",
+        "manifest.json": "be241b8c26896173d68a2e4ca4016aad08128c0d97938c02f44d390f33352dea",
+        "KT05_quality_report.json": "aa8752b9e3039c1e2013c38c34a24b3e366647955dc57f31108922de2478e606"
+      },
+      "pdfPages": [
+        {
+          "pdfPage": 1,
+          "printedPage": null
+        },
+        {
+          "pdfPage": 2,
+          "printedPage": 1
+        },
+        {
+          "pdfPage": 3,
+          "printedPage": 2
+        },
+        {
+          "pdfPage": 4,
+          "printedPage": 3
+        },
+        {
+          "pdfPage": 5,
+          "printedPage": 4
+        },
+        {
+          "pdfPage": 6,
+          "printedPage": 5
+        },
+        {
+          "pdfPage": 7,
+          "printedPage": 6
+        },
+        {
+          "pdfPage": 8,
+          "printedPage": 7
+        },
+        {
+          "pdfPage": 9,
+          "printedPage": 8
+        },
+        {
+          "pdfPage": 10,
+          "printedPage": 9
+        },
+        {
+          "pdfPage": 11,
+          "printedPage": 10
+        },
+        {
+          "pdfPage": 12,
+          "printedPage": 11
+        },
+        {
+          "pdfPage": 13,
+          "printedPage": 12
+        },
+        {
+          "pdfPage": 14,
+          "printedPage": 13
+        },
+        {
+          "pdfPage": 15,
+          "printedPage": 14
+        },
+        {
+          "pdfPage": 16,
+          "printedPage": 15
+        },
+        {
+          "pdfPage": 17,
+          "printedPage": 16
+        },
+        {
+          "pdfPage": 18,
+          "printedPage": 17
+        },
+        {
+          "pdfPage": 19,
+          "printedPage": 18
+        },
+        {
+          "pdfPage": 20,
+          "printedPage": 19
+        },
+        {
+          "pdfPage": 21,
+          "printedPage": 20
+        },
+        {
+          "pdfPage": 22,
+          "printedPage": 21
+        },
+        {
+          "pdfPage": 23,
+          "printedPage": 22
+        },
+        {
+          "pdfPage": 24,
+          "printedPage": 23
+        },
+        {
+          "pdfPage": 25,
+          "printedPage": 24
+        },
+        {
+          "pdfPage": 26,
+          "printedPage": 25
+        },
+        {
+          "pdfPage": 27,
+          "printedPage": 26
+        },
+        {
+          "pdfPage": 28,
+          "printedPage": 27
+        },
+        {
+          "pdfPage": 29,
+          "printedPage": 28
+        },
+        {
+          "pdfPage": 30,
+          "printedPage": 29
+        },
+        {
+          "pdfPage": 31,
+          "printedPage": 30
+        },
+        {
+          "pdfPage": 32,
+          "printedPage": 31
+        },
+        {
+          "pdfPage": 33,
+          "printedPage": 32
+        },
+        {
+          "pdfPage": 34,
+          "printedPage": 33
+        },
+        {
+          "pdfPage": 35,
+          "printedPage": 34
+        },
+        {
+          "pdfPage": 36,
+          "printedPage": 35
+        },
+        {
+          "pdfPage": 37,
+          "printedPage": 36
+        },
+        {
+          "pdfPage": 38,
+          "printedPage": 37
+        },
+        {
+          "pdfPage": 39,
+          "printedPage": 38
+        },
+        {
+          "pdfPage": 40,
+          "printedPage": 39
+        },
+        {
+          "pdfPage": 41,
+          "printedPage": 40
+        },
+        {
+          "pdfPage": 42,
+          "printedPage": 41
+        },
+        {
+          "pdfPage": 43,
+          "printedPage": 42
+        },
+        {
+          "pdfPage": 44,
+          "printedPage": 43
+        },
+        {
+          "pdfPage": 45,
+          "printedPage": 44
+        },
+        {
+          "pdfPage": 46,
+          "printedPage": 45
+        },
+        {
+          "pdfPage": 47,
+          "printedPage": 46
+        }
+      ]
+    },
+    "BQ01": {
+      "format": "html",
+      "status": "passed",
+      "recordCount": 34,
+      "counts": {
+        "heading": 14,
+        "paragraph": 16,
+        "list": 0,
+        "table": 0,
+        "caption": 4,
+        "quote": 0
+      },
+      "tableCount": 0,
+      "dataRows": 0,
+      "coverage": {
+        "status": "passed",
+        "rawTextNodes": 34,
+        "coveredTextNodes": 34,
+        "uncoveredTextNodeCount": 0,
+        "excludedTextNodes": 0
+      },
+      "traceability": true,
+      "rawIntegrity": true,
+      "rawSha256": "7a8d596635756b04c24731e304b6b50770d39ff4a3d34046e65a444011d19b02",
+      "repeatability": "passed",
+      "warnings": [],
+      "errors": [],
+      "outputSha256": {
+        "extracted.jsonl": "2fbd5d1e9588591f43c45a4e6288a37d01714a46bfb99382cc9d735b74bcf3c2",
+        "readable.md": "d1c029582a2cee87794ee1ea292855c6ff8c06968eb72dbde71335fc3bd53ff5",
+        "manifest.json": "54397390c8f2a97aa46c6294a231c5b331bef2f561ce1554f6f00d0e1c1febb6",
+        "BQ01_quality_report.json": "4eaa99791e6895d880a1f89d0ae225f6ec8878fab7c743473efdfae7ccdbf263"
+      }
+    },
+    "BQ02": {
+      "format": "html",
+      "status": "passed",
+      "recordCount": 167,
+      "counts": {
+        "heading": 20,
+        "paragraph": 142,
+        "list": 5,
+        "table": 0,
+        "caption": 0,
+        "quote": 0
+      },
+      "tableCount": 0,
+      "dataRows": 0,
+      "coverage": {
+        "status": "passed",
+        "rawTextNodes": 199,
+        "coveredTextNodes": 199,
+        "uncoveredTextNodeCount": 0,
+        "excludedTextNodes": 0
+      },
+      "traceability": true,
+      "rawIntegrity": true,
+      "rawSha256": "9d7b8f4ecece2bedbebef194f7dd1d86c8b95485f093a7842c34c0eb482ad38e",
+      "repeatability": "passed",
+      "warnings": [],
+      "errors": [],
+      "outputSha256": {
+        "extracted.jsonl": "9f1000f1e5a730783492098044501c9da2eb5472544048769f22d16914ce6661",
+        "readable.md": "c05c8838eb314f1ab0a87007b4336216e43e2b1305154e96efcd2b3f8c81b7da",
+        "manifest.json": "fc614c5718685d6a5a133cebfafbcc6383d712155051d41a5b024a6b312fcc43",
+        "BQ02_quality_report.json": "3d334f18a5406e285fdc56e969fff164b7afb366eec7600063d5f077ab6b109d"
+      }
+    },
+    "TV01": {
+      "format": "html",
+      "status": "passed",
+      "recordCount": 40,
+      "counts": {
+        "heading": 14,
+        "paragraph": 8,
+        "list": 8,
+        "table": 1,
+        "caption": 9,
+        "quote": 0
+      },
+      "tableCount": 1,
+      "dataRows": 3,
+      "coverage": {
+        "status": "passed",
+        "rawTextNodes": 130,
+        "coveredTextNodes": 130,
+        "uncoveredTextNodeCount": 0,
+        "excludedTextNodes": 0
+      },
+      "traceability": true,
+      "rawIntegrity": true,
+      "rawSha256": "87f2975918e02d96fb4fa49f56d7f9812ef59593a73b2e4fa4743acb00956871",
+      "repeatability": "passed",
+      "warnings": [
+        "repeated_text_at_distinct_raw_locations"
+      ],
+      "errors": [],
+      "outputSha256": {
+        "extracted.jsonl": "2512f1a75108b0dc9eec36a798962e8cd69211bfe2823e2f07ae3a915bf12e06",
+        "readable.md": "880e151fb100e2aca9e1536863b6dc81ff92845231deadc5d00779c0494d83f6",
+        "manifest.json": "cef30009c28fc2d057e45432fde69926958d9ae5543df678d85426a0450aacc2",
+        "TV01_quality_report.json": "6c0e88ffb9f04cffc4f7e4fd579c16bf7dab2090d9fc527706a18567cf680af4"
+      }
+    },
+    "TV02": {
+      "format": "html",
+      "status": "passed",
+      "recordCount": 13,
+      "counts": {
+        "heading": 6,
+        "paragraph": 7,
+        "list": 0,
+        "table": 0,
+        "caption": 0,
+        "quote": 0
+      },
+      "tableCount": 0,
+      "dataRows": 0,
+      "coverage": {
+        "status": "passed",
+        "rawTextNodes": 13,
+        "coveredTextNodes": 13,
+        "uncoveredTextNodeCount": 0,
+        "excludedTextNodes": 0
+      },
+      "traceability": true,
+      "rawIntegrity": true,
+      "rawSha256": "8288a5a6fa80a076c1ebc926f12b62e675908d01488fc6d9d1225dbd961f17a7",
+      "repeatability": "passed",
+      "warnings": [],
+      "errors": [],
+      "outputSha256": {
+        "extracted.jsonl": "08b69e5fc3f0ca6bfad27023eb55b807a77fa8c16db84cb898071f9823ea9769",
+        "readable.md": "7573846f2c2ddbf501a6012303863eb13a3524aedc6bd31b73c8a2a7145c8d6b",
+        "manifest.json": "5a1cb5dc48bdcb7e898d93f7bdbc2f334aa64866a295e72f1272ddf89c3be8da",
+        "TV02_quality_report.json": "f9cb05890a947ba046b9f86a3b1d31efda52e53cd4590701963b58f3aa724add"
+      }
+    },
+    "TV03": {
+      "format": "html",
+      "status": "passed",
+      "recordCount": 108,
+      "counts": {
+        "heading": 23,
+        "paragraph": 85,
+        "list": 0,
+        "table": 0,
+        "caption": 0,
+        "quote": 0
+      },
+      "tableCount": 0,
+      "dataRows": 0,
+      "coverage": {
+        "status": "passed",
+        "rawTextNodes": 130,
+        "coveredTextNodes": 130,
+        "uncoveredTextNodeCount": 0,
+        "excludedTextNodes": 6
+      },
+      "traceability": true,
+      "rawIntegrity": true,
+      "rawSha256": "f01b05bf02d2fd9da388f8a7944699b7645c19692e1519263e1c865f2faf3683",
+      "repeatability": "passed",
+      "warnings": [
+        "repeated_text_at_distinct_raw_locations"
+      ],
+      "errors": [],
+      "outputSha256": {
+        "extracted.jsonl": "aeab77bfbcf75d2a74de431e2d043bc9d3e5f466c7f8999d47318102d5d14e56",
+        "readable.md": "16483ecebd80045c2a14fa088466671ffd42e497f0b1b45a7805668b54b3e3ad",
+        "manifest.json": "436832cfcd680ca6e7bce965f138b007a5c7e70602f4d0d9d81d457a16f423b9",
+        "TV03_quality_report.json": "b0ab39bd8248a4ba2ae8b28d1d12b7819ab38df84d38f67e17cb21ecfaca3bc7"
+      }
+    },
+    "TV04": {
+      "format": "html",
+      "status": "passed",
+      "recordCount": 43,
+      "counts": {
+        "heading": 5,
+        "paragraph": 33,
+        "list": 5,
+        "table": 0,
+        "caption": 0,
+        "quote": 0
+      },
+      "tableCount": 0,
+      "dataRows": 0,
+      "coverage": {
+        "status": "passed",
+        "rawTextNodes": 60,
+        "coveredTextNodes": 60,
+        "uncoveredTextNodeCount": 0,
+        "excludedTextNodes": 4
+      },
+      "traceability": true,
+      "rawIntegrity": true,
+      "rawSha256": "ce0f5067a09c9d986a807d4f91bbba2a1bc62d20793a91f7ed6dd9d278822124",
+      "repeatability": "passed",
+      "warnings": [
+        "zero_width_spaces_in_raw_text"
+      ],
+      "errors": [],
+      "outputSha256": {
+        "extracted.jsonl": "994c6dedc125e9386c50c5352157ad0e4533ffd2cb3f8434fbfda6bb6d647100",
+        "readable.md": "2018066bf91ec9ef4227ca77dea80dcd1f7b9248245086e2e6e23c21b7b0abc9",
+        "manifest.json": "689c3974f49783125efc2d36baecc2b4d4427da649516be1ba2d66882ee93b73",
+        "TV04_quality_report.json": "620972e0b06f9653aceecc5104657f7d770378aa884164bae24adf969856978e"
+      }
+    },
+    "TV05": {
+      "format": "html",
+      "status": "passed",
+      "recordCount": 43,
+      "counts": {
+        "heading": 17,
+        "paragraph": 21,
+        "list": 2,
+        "table": 0,
+        "caption": 3,
+        "quote": 0
+      },
+      "tableCount": 0,
+      "dataRows": 0,
+      "coverage": {
+        "status": "passed",
+        "rawTextNodes": 70,
+        "coveredTextNodes": 70,
+        "uncoveredTextNodeCount": 0,
+        "excludedTextNodes": 3
+      },
+      "traceability": true,
+      "rawIntegrity": true,
+      "rawSha256": "cf83ad58fcd1ae76dccbfc1e9af90c34113e724f50a3edecd13aa117bae64d09",
+      "repeatability": "passed",
+      "warnings": [],
+      "errors": [],
+      "outputSha256": {
+        "extracted.jsonl": "6d1ab3c6acd8dc30b9ebc4f1ae044ea8a80ad13d62d07586c916f53c1f440f51",
+        "readable.md": "f9258184d966977cb5a064972ed6a6405dbd4c247d3024226927a6c8850ff1a8",
+        "manifest.json": "7d27665f125f1a19e501f3998d9b9460c7efa35ecbec9b203dff5f2385b0ec66",
+        "TV05_quality_report.json": "84398af5ebf5e533b711c3da5daab9fa6bd01dd1bc0c84c685630384f1011fdf"
+      }
+    },
+    "PT01": {
+      "format": "pdf",
+      "status": "passed",
+      "recordCount": 25,
+      "counts": {
+        "header": 3,
+        "heading": 5,
+        "paragraph": 8,
+        "table": 1,
+        "list": 5,
+        "footer": 3
+      },
+      "tableCount": 1,
+      "dataRows": 4,
+      "coverage": {
+        "status": "passed",
+        "selectedTextLines": 86,
+        "coveredTextLines": 86
+      },
+      "traceability": true,
+      "rawIntegrity": true,
+      "rawSha256": "7187f45c8692fdc4ab44662d494ba849878aa18e303eecf2bad7a396c79b1f0d",
+      "repeatability": "passed",
+      "warnings": {
+        "text_layer_control_character": 5
+      },
+      "errors": [],
+      "outputSha256": {
+        "extracted.jsonl": "cc71418a850aa65ad3964daf1fbd3b47e5787d3a6c0b59c8e8c6d8bdcced5ae2",
+        "readable.md": "d6d9848923cad6d1f8ae292b9fa9b1d5307c4214bf5150a18ede77ff98580624",
+        "manifest.json": "7414ac85ba64b859389f454ac75412de7cf0780636eddf31628ebe2337a7c817",
+        "PT01_quality_report.json": "48ef6c90cbae4d71c140012cbdc3919d53f9b58ffb101149576c8c1f85d9d11e"
+      },
+      "pdfPages": [
+        {
+          "pdfPage": 64,
+          "printedPage": 35
+        },
+        {
+          "pdfPage": 66,
+          "printedPage": 37
+        },
+        {
+          "pdfPage": 67,
+          "printedPage": 38
+        }
+      ]
+    },
+    "PT02": {
+      "format": "html",
+      "status": "passed",
+      "recordCount": 35,
+      "counts": {
+        "heading": 4,
+        "paragraph": 30,
+        "list": 0,
+        "table": 1,
+        "caption": 0,
+        "quote": 0
+      },
+      "tableCount": 1,
+      "dataRows": 5,
+      "coverage": {
+        "status": "passed",
+        "rawTextNodes": 72,
+        "coveredTextNodes": 72,
+        "uncoveredTextNodeCount": 0,
+        "excludedTextNodes": 0
+      },
+      "traceability": true,
+      "rawIntegrity": true,
+      "rawSha256": "06a25cbcd339ea587ed676c7de116ba133cb39c76a9df53b5cfdeb3ed6f614e7",
+      "repeatability": "passed",
+      "warnings": [],
+      "errors": [],
+      "outputSha256": {
+        "extracted.jsonl": "dba6f0550e0985d6b06cd3bb4b5c0a0b946abf2bb1622e8f9486e78be7befc1a",
+        "readable.md": "b2895170a098ea280859badd642c369d9540db9bd6f7e083cc83f389885565c2",
+        "manifest.json": "761f7a8e2c17a83e494f8bfb1af55ce1f608baf7312fb4bf1a6e2f0433c19be9",
+        "PT02_quality_report.json": "ec3d5c2a560dbb5a953b51ad302cbee14f8934346a56033fc2f59c8a8c05d1bf"
+      }
+    },
+    "PT03": {
+      "format": "html",
+      "status": "passed",
+      "recordCount": 36,
+      "counts": {
+        "heading": 8,
+        "paragraph": 23,
+        "list": 2,
+        "table": 3,
+        "caption": 0,
+        "quote": 0
+      },
+      "tableCount": 3,
+      "dataRows": 70,
+      "coverage": {
+        "status": "passed",
+        "rawTextNodes": 549,
+        "coveredTextNodes": 549,
+        "uncoveredTextNodeCount": 0,
+        "excludedTextNodes": 3
+      },
+      "traceability": true,
+      "rawIntegrity": true,
+      "rawSha256": "2e8b970a28be792fea6a64b14ca40971201fd9f2958f97451025830523126a77",
+      "repeatability": "passed",
+      "warnings": [],
+      "errors": [],
+      "outputSha256": {
+        "extracted.jsonl": "b85f9ad7c10c6fe6e85c94297be7b166107300d4fb829d2cd78bb1ce69977d10",
+        "readable.md": "4bdf3be93c831c09e512f1b15083be9263cb8a2a388872624964de5d31ea70e4",
+        "manifest.json": "379a2907ff08936927db9527ef38296083c88cb1b6b07e6f318fbc6641411f2e",
+        "PT03_quality_report.json": "05e19a3a2e81bd3f40003234ac7cc6fbcd01643209b3f5abf63745f228bca299"
+      }
+    }
+  }
+}

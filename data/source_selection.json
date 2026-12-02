@@ -1,0 +1,15 @@
+{
+  "rejections": [
+    {
+      "sourceId": "KT03",
+      "title": "Công nghệ sản xuất gốm sứ",
+      "sha256": "327f57d769ed592264564d72a3fa18affcf5330bfb947dc956ea1b8a551fdc97",
+      "rejectedAt": "2026-12-02T19:45:42+07:00",
+      "reason": "PDF scan không có lớp văn bản sử dụng được, chất lượng bản scan thấp và chi phí xử lý OCR không phù hợp với phạm vi kiến thức cơ bản.",
+      "replacedBy": "KT06",
+      "status": "rejected",
+      "decisionType": "source_selection",
+      "report": "archive/data/raw/rejected/KT03/rejection_report.json"
+    }
+  ]
+}
