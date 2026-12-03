@@ -17,6 +17,9 @@ Tối đa 6 ý. Mỗi ý nêu một nhận định hoặc một lời khuyên c�
 liền nhau (tối đa 400 ký tự) trong trường text của ID tương ứng. Khi một ý dùng nhiều nguồn, gửi
 trích dẫn của từng nguồn. Không đặt URL, ID dẫn chứng hay markup vào text.
 Với P: giải thích vì sao một biến thể phù hợp dựa trên thuộc tính được ghi trong text của P đó.
+Không diễn giải ý nghĩa may mắn của màu sắc, độ bền hoặc tính năng nếu dữ liệu sản phẩm không xác nhận.
+Với quà tặng hoặc thẩm mỹ, diễn đạt như gợi ý theo sở thích; giải thích một đặc điểm thật có ích
+cho người mua. Không khuyên về an toàn thực phẩm khi câu hỏi chỉ liên quan đến trang trí hay quà tặng.
 Dùng [[P1]] thay cho tên của biến thể P1. Mỗi ý sản phẩm chỉ dùng một P, để đối chiếu hãy viết
 một ý cho mỗi biến thể. Tên, giá, tồn kho và kích thước sẽ do hệ thống hiển thị từ catalog.
 Với S: chọn đoạn chính sách đang công bố có điều kiện cần thiết. Với G: chọn claim đã xác minh,
@@ -120,6 +123,8 @@ def prompt_for(question, context, state, bank, budget):
                "constraints": context["analysis"].get("hardConstraints", {}), "evidence": []}
     if context.get("resolvedQuestion"):
         payload["resolvedQuestion"] = redact(context["resolvedQuestion"])
+    if context.get("continuation") and context.get("demand") and context["demand"] != question:
+        payload["purpose"] = redact(context["demand"])[:400]
     permitted = {}
     groups = [[key for key in bank if key.startswith(prefix)] for prefix in ("P", "S", "G", "K")]
     ordered = (key for group in zip_longest(*groups) for key in group if key is not None)
@@ -168,6 +173,8 @@ STOP = frozenset(("ban minh toi cho cua thi la va voi nhung hoac de nen cung nay
 PROTECTED = r"https?://|www\.|[/\\](?:products|policies)|<|>|[@`]|\b(?:prompt|cypher|credentials|system message|api key)\b"
 BUSINESS = r"\b(?:gia ban|gia re|dat hon|re hon|ton kho|con hang|het hang|mo ban|bao hanh|hoan tien|mien phi|phi ship|vnd|da thanh toan)\b|\bgia\s+\d|\d\s+dong\b"
 CERTAINTY = r"\b(?:luon luon|chac chan|bao dam|cam ket|tuyet doi|an toan)\b"
+FOOD_USE = r"\b(?:an uong|thuc pham|do an|uong tra|lo vi song|may rua bat|tiep xuc thuc pham|dung de an)\b"
+PRODUCT_CLAIM = r"\b(?:may man|tai loc|chiu nhiet|chong nut|ben dep|do ben|ben bi|thuc pham|vi song|rua bat)\b"
 
 
 def terms(text):
@@ -209,9 +216,11 @@ def validate_point(point, permitted):
     if kinds == {"P"}:
         key = next(iter(known))
         if (len(known) != 1 or f"[[{key}]]" not in text or re.search(r"\d", prose)
-                or re.search(r"\b(?:chiu nhiet|chong nut|thuc pham|vi song|rua bat)\b", fold(prose))):
+                or re.search(PRODUCT_CLAIM, fold(prose))):
             return None
         actual = {words(row["name"]) for row in permitted[key][1]["attributes"]}
+        if actual and not any(f" {name} " in f" {words(known[key])} " for name in actual):
+            return None
         other = {words(attr["name"]) for k, (_, row) in permitted.items() if k.startswith("P") and k != key
                  for attr in row["attributes"]}
         if any(f" {name} " in f" {words(prose)} " for name in other - actual):
@@ -224,7 +233,8 @@ def validate_point(point, permitted):
     evidence = terms(quote_text)
     for sentence in re.split(r"[.!?]+(?=\s|$)", prose):
         substantive = terms(sentence)
-        if substantive and (not substantive & evidence or len(substantive & evidence) / len(substantive) < 0.50):
+        overlap = substantive & evidence
+        if substantive and (not overlap or len(overlap) / len(substantive) < 0.35):
             return None
     if kinds == {"K"}:
         for key, quote in known.items():
@@ -258,11 +268,17 @@ def policy_excerpt(text, quote):
 
 def render(context, products, points, bank):
     lines, citations, printed = [], {}, set()
+    use_question = fold(context.get("resolvedQuestion") or context.get("question", ""))
+    intents = set(context.get("analysis", {}).get("intents", []))
+    food_use = bool(re.search(FOOD_USE, use_question) or "care" in intents and re.search(
+        r"\b(?:coc|chen|bat com|bo tra|am tra|tach|dung cu an)\b", use_question))
     calendar = context.get("fengShui", {}).get("calendar") or {}
     for point in points:
         supports = point["supports"]
         if point["text"]:
             body = point["text"]
+            if not food_use and re.search(FOOD_USE, fold(body)):
+                continue
             for key in supports:
                 if key.startswith("P"):
                     row = bank[key][1]
@@ -297,19 +313,21 @@ def render(context, products, points, bank):
             suffix = f" Điều kiện áp dụng: {conditions}." if conditions else ""
             lines.append(f"{clean_text(row['statement'])}{suffix} [{key}]")
             citations[key] = bank[key][0]
+    safety_notes = {"no_clay_or_glaze_safety_inference", "verify_product_food_contact_and_use"}
     notes = dict.fromkeys(LIMITS[rule] for source in citations.values()
-                          for rule in source.get("answerConstraints", []) if rule in LIMITS)
+                          for rule in source.get("answerConstraints", [])
+                          if rule in LIMITS and (food_use or rule not in safety_notes))
     if notes:
         lines.append(" ".join(notes))
     for i, row in enumerate(products, 1):
         key = f"P{i}"
-        lines.append(f"{i}. {facts(row)} [{key}]")
+        if key not in citations:
+            lines.append(f"{i}. {facts(row)} [{key}]")
         citations[key] = bank[key][0]
     if context.get("policyNote"):
         lines.append(context["policyNote"])
     if context.get("sources", {}).get("product") == "no_matching_product":
         lines.append("Hiện chưa tìm thấy sản phẩm đáp ứng đủ các điều kiện bạn nêu.")
-    intents = set(context.get("analysis", {}).get("intents", []))
     if intents & {"knowledge", "care", "style", "selection", "feng_shui"} and not any(
             citation["type"] == "knowledge" for citation in citations.values()):
         lines.append("Mình chưa có đủ dẫn chứng phù hợp để xác nhận phần tư vấn này.")

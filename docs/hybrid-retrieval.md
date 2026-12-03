@@ -12,7 +12,7 @@
 
 ## Phân tích và điều phối
 
-`INTENT_MODE=hybrid` dùng quy tắc cho lời chào và câu rõ ý. Câu đa ý, gián tiếp, dài hoặc mơ hồ gọi một lần OpenRouter bằng `INTENT_MODEL`. `rule` chỉ dùng quy tắc. `llm` ưu tiên phân tích qua provider và vẫn kiểm tra ràng buộc bằng quy tắc. LLM trả JSON đã giới hạn trường và loại giá trị. Cụm dẫn chiếu phải có trong câu hỏi. Khái niệm suy ra chỉ xếp hạng như sở thích sau khi ánh xạ được vào một giá trị catalog có thật. Giá, toán tử, tồn kho và thuộc tính nêu rõ do code giữ. Khi provider lỗi, câu rõ điều kiện vẫn được xử lý bằng quy tắc. Câu thiếu căn cứ nhận `needs_clarification`. [OpenRouter Chat API](https://openrouter.ai/docs/api-reference/chat-completion)
+`INTENT_MODE=hybrid` (mặc định) và `llm` gọi một lần provider đã cấu hình cho mỗi lượt cần phân tích, kèm tối đa ba lượt gần nhất đã ẩn dữ liệu định danh và tóm tắt hội thoại. Lời chào đơn giản và `rule` dùng quy tắc. Code xác minh bộ lọc giá, tồn kho và thuộc tính trên dữ liệu hiện hành. Sở thích suy ra chỉ dùng để xếp hạng sau khi ánh xạ vào giá trị catalog có thật. Groq và Gemini trả lỗi đã phân loại khi phân tích thất bại. OpenRouter giữ cơ chế dự phòng bằng quy tắc. Xem [cấu hình provider](chat-runtime.md).
 
 Từ vựng lấy từ Domain KG release và snapshot catalog PostgreSQL. Lexical dùng biến thể BM25 trên văn bản Unicode đã chuẩn hóa, kèm alias và cụm từ. Domain kết hợp lexical, GTE và claim có nguồn qua RRF theo từng intent. Graph dùng mẫu Cypher có tham số và giữ polarity, scope, conditions, answerConstraints cùng locator. Tra cứu Can Chi và Nạp Âm dùng các claim PT03. Ngày sinh dương lịch dùng mốc Tết theo UTC+7, trong khoảng năm tham chiếu PT03. Khi chỉ có năm, kết quả ghi rõ giả định sau Tết. Màu phong thủy được trình bày theo quy chiếu truyền thống. [Lịch Việt của Hồ Ngọc Đức](https://www.xemamlich.uhm.vn/histcal.html)
 
@@ -29,4 +29,4 @@ print(json.dumps(result, ensure_ascii=False, indent=2))
 '@ | .\.venv-embedding\Scripts\python.exe -
 ~~~
 
-Các khóa provider nằm trong `.env`. OpenRouter chỉ nhận câu hỏi phân tích, cùng tham chiếu đối tượng được caller cung cấp nếu có. SQL/Cypher do code định sẵn. Profile embedding và hai index dùng cấu hình nhiệm vụ 16B.
+Các khóa provider nằm trong `.env` của Python. SQL/Cypher do code định sẵn. Profile embedding và hai index dùng cấu hình nhiệm vụ 16B.

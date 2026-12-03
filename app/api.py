@@ -13,7 +13,8 @@ from pydantic import BaseModel, ConfigDict, StringConstraints, ValidationError
 from pipelines.database_config import load_database_env
 
 from .chat import chat, generation_models
-from .openrouter import ALLOWED, configured_int
+from .llm_provider import ProviderError, allowed_generation_models
+from .openrouter import configured_int
 
 MAX_BODY = 128 * 1024
 
@@ -53,7 +54,10 @@ async def health():
 
 @app.get("/internal/models")
 def models():
-    return generation_models()
+    try:
+        return generation_models()
+    except ProviderError as exc:
+        raise HTTPException(503, exc.reason) from None
 
 
 @app.post("/internal/chat")
@@ -69,7 +73,11 @@ async def respond(request: Request):
         turn = Turn.model_validate_json(bytes(payload))
     except ValidationError:
         raise HTTPException(422, "invalid_chat_request") from None
-    if turn.model not in ALLOWED:
+    try:
+        allowed = allowed_generation_models()
+    except ProviderError as exc:
+        raise HTTPException(503, exc.reason) from None
+    if turn.model not in allowed:
         raise HTTPException(422, "invalid_model")
     capacity = request.app.state.capacity
     if not capacity.acquire(blocking=False):

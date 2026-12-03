@@ -127,7 +127,7 @@ def complete(model, messages, *, timeout, max_tokens, temperature=None, schema=N
             sleep(delay)
 
 
-def receive(request, timeout):
+def receive(request, timeout, *, classify_error=http_error):
     try:
         with build_opener(NoRedirect()).open(request, timeout=timeout) as response:
             result = json.loads(response.read(256_000))
@@ -137,7 +137,7 @@ def receive(request, timeout):
                 result = json.loads(exc.read(32_000))
             except (ValueError, OSError):
                 result = {}
-        error = http_error(exc.code, exc.headers, result.get("error") if isinstance(result, dict) else None)
+        error = classify_error(exc.code, exc.headers, result.get("error") if isinstance(result, dict) else None)
         raise error from None
     except TimeoutError as exc:
         raise OpenRouterError("timeout") from exc
@@ -152,7 +152,7 @@ def receive(request, timeout):
         error = result.get("error")
         if isinstance(error, dict):
             status = error.get("code")
-            raise http_error(status, error=error) if type(status) is int else OpenRouterError("provider_unavailable")
+            raise classify_error(status, error=error) if type(status) is int else OpenRouterError("provider_unavailable")
         choice = result["choices"][0]
         if choice.get("finish_reason") == "length":
             raise OpenRouterError("output_truncated")

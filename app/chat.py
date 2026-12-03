@@ -5,10 +5,12 @@ import os
 from pipelines.database_config import load_database_env
 
 from .answer import SCHEMA, evidence_bank, grounded_output, prompt_for, public_products, render
-from .conversation import next_state, plan_turn, prior_state
-from .openrouter import (ALLOWED, DEFAULT_MODEL, RETRYABLE, OpenRouterError, complete, configured_int,
-                         generation_models)
+from .conversation import RESUME, TASK_KEYS, next_state, plan_turn, prior_state
+from .llm_provider import (ProviderError, allowed_generation_models, complete, default_generation_model,
+                           generation_models, provider)
+from .openrouter import RETRYABLE, configured_int
 from .question import build_context
+from .query_analysis import fold
 
 __all__ = ["chat", "generation_models"]
 NOTICES = {
@@ -26,27 +28,28 @@ def generate(model, messages, permitted):
     timeout = configured_int("GENERATION_TIMEOUT_SECONDS", 20, 1, 60)
     tokens = configured_int("GENERATION_MAX_OUTPUT_TOKENS", 3000, 128, 4000)
     retries = configured_int("GENERATION_RETRIES", 1, 0, 2)
-    fallback = os.environ.get("GENERATION_FALLBACK_MODEL", "").strip() or None
-    if fallback and fallback not in ALLOWED:
-        raise OpenRouterError("invalid_fallback_model")
+    allowed = allowed_generation_models()
+    fallback = os.environ.get("GENERATION_FALLBACK_MODEL", "").strip() if provider() == "openrouter" else ""
+    if fallback and fallback not in allowed:
+        raise ProviderError("invalid_fallback_model")
 
     def invoke(selected):
-        schema = ("grounded_answer", SCHEMA) if ALLOWED[selected] else None
+        schema = ("grounded_answer", SCHEMA) if allowed[selected] else None
         reasoning = {"effort": "low", "exclude": True} if selected.startswith("nvidia/") else None
         return grounded_output(complete(selected, messages, timeout=timeout, max_tokens=tokens,
                                         temperature=0, schema=schema, retries=retries, reasoning=reasoning), permitted)
 
     try:
         ids, discarded = invoke(model)
-    except OpenRouterError as exc:
+    except ProviderError as exc:
         # A configured fallback is the only alternate. Honor a provider's explicit backoff.
         if (not fallback or fallback == model or exc.reason not in MODEL_FAILURES
                 or exc.account_limited or (exc.retry_after is not None and exc.retry_after > 0)):
             raise
         try:
             ids, discarded = invoke(fallback)
-        except OpenRouterError as fallback_exc:
-            raise OpenRouterError(fallback_exc.reason) from exc
+        except ProviderError as fallback_exc:
+            raise ProviderError(fallback_exc.reason) from exc
         return fallback, ids, discarded, exc.reason
     return model, ids, discarded, None
 
@@ -58,19 +61,33 @@ def chat(question, model=None, conversation=None):
     question = question.strip()
     load_database_env()
     state = prior_state(conversation)
-    selected = model if model is not None else state.get("generationModel", os.environ.get("GENERATION_MODEL", DEFAULT_MODEL))
+    allowed = allowed_generation_models()
+    previous_model = state.get("generationModel")
+    selected = model if model is not None else (
+        previous_model if isinstance(previous_model, str) and previous_model in allowed else default_generation_model())
     result = {"answer": "", "citations": [], "products": [], "requestedModel": selected if isinstance(selected, str) else None,
               "usedModel": None, "conversationState": state, "status": "invalid_model", "clarification": [], "warnings": []}
-    if not isinstance(selected, str) or selected not in ALLOWED:
+    if not isinstance(selected, str) or selected not in allowed:
         result["answer"] = "Model được chọn không nằm trong danh sách model được phép."
         return result
 
     history = configured_int("CHAT_HISTORY_TURNS", 6, 0, 12)
+    original_state = state
     retrieval_question, plan = plan_turn(question, state)
-    if plan.get("clarify"):
-        context = {"status": "needs_clarification", "analysis": {"clarificationReasons": [plan["clarify"]]}}
-    else:
-        context = build_context(retrieval_question, conversation={"turn": plan} if plan and not plan.get("reset") else None)
+    if RESUME.fullmatch(fold(question)) and state.get("previousTask", {}).get("purpose"):
+        previous = state["previousTask"]
+        state = {key: value for key, value in state.items() if key not in TASK_KEYS and key != "previousTask"}
+        state.update(previous)
+        state["previousTask"] = {key: original_state[key] for key in TASK_KEYS if key in original_state}
+        if previous.get("pending"):
+            plan = {"resumePending": True}
+        else:
+            retrieval_question = previous["purpose"]
+            plan = {"intents": previous.get("intents", []), "inherit": previous.get("search")}
+    try:
+        context = build_context(retrieval_question, conversation={"turn": plan, "state": state})
+    except ProviderError as exc:
+        return result | provider_failure(exc)
     result["status"] = context["status"]
     result["products"] = public_products(context)
     if result["status"] == "needs_clarification":
@@ -79,9 +96,10 @@ def chat(question, model=None, conversation=None):
     elif result["status"] != "ok":
         result["answer"] = NOTICES.get(result["status"], NOTICES["no_evidence"])
     else:
-        follows = bool(plan and not plan.get("reset")) or retrieval_question != question
+        follows = context.get("continuation") and not context.get("newTopic")
         result.update(answer_from_context(question, context, state if follows else {}, result["products"], selected))
-    result["conversationState"] = next_state(state, question, context, result, history, plan)
+    result["conversationState"] = (original_state if result["status"] == "generation_unavailable"
+                                   else next_state(state, question, context, result, history, plan))
     return result
 
 
@@ -95,17 +113,23 @@ def answer_from_context(question, context, state, products, selected):
         return {"answer": NOTICES["no_evidence"], "status": "no_evidence", "warnings": ["context_limit"]}
     try:
         used, ids, discarded, fallback_reason = generate(selected, messages, permitted)
-    except OpenRouterError as exc:
-        if exc.reason == "rate_limited":
-            message = "Model đang giới hạn lượt gọi. Bạn vui lòng thử lại sau."
-        elif exc.reason == "model_unavailable":
-            message = "Model được chọn hiện không khả dụng trên OpenRouter."
-        else:
-            message = "Hiện mình chưa thể tạo câu trả lời. Bạn vui lòng thử lại sau."
-        return {"answer": message, "status": "generation_unavailable", "warnings": [exc.reason]}
+    except ProviderError as exc:
+        return provider_failure(exc)
     answer, citations = render(context, products, ids, bank)
     warnings = ["unsupported_points_removed"] if discarded else []
     if fallback_reason:
         warnings.append(f"generation_fallback:{fallback_reason}")
     return {"answer": answer or NOTICES["no_evidence"], "citations": citations, "usedModel": used,
             "status": "ok" if citations else "no_evidence", "warnings": warnings}
+
+
+def provider_failure(error):
+    messages = {"rate_limited": "Model đang giới hạn lượt gọi. Bạn vui lòng thử lại sau.",
+                "provider_busy": "Dịch vụ AI đang quá tải. Bạn vui lòng thử lại sau.",
+                "input_too_large": "Nội dung vượt giới hạn của model. Bạn có thể thử câu hỏi ngắn hơn.",
+                "output_truncated": "Câu trả lời vượt giới hạn của model. Bạn có thể thử câu hỏi hẹp hơn.",
+                "model_unavailable": "Model được chọn hiện không khả dụng.",
+                "not_configured": "Dịch vụ AI chưa được cấu hình.",
+                "timeout": "Dịch vụ AI phản hồi quá lâu. Bạn có thể gửi lại."}
+    return {"answer": messages.get(error.reason, "Dịch vụ AI chưa xử lý được yêu cầu. Bạn vui lòng thử lại sau."),
+            "status": "generation_unavailable", "warnings": [error.reason]}

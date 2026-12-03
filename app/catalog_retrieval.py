@@ -65,6 +65,7 @@ def search_products(conn, catalog, analysis, palette=(), limit=5):
                     "type": pair[0], "code": pair[1], "name": value["displayName"], "scope": attr_type["scope"],
                 }
     soft = {(r["type"], r["code"]) for r in analysis["softPreferences"] if r["kind"] == "attribute"}
+    excluded = {(r["type"], r["code"]) for r in analysis.get("excluded", [])}
     palette = set(palette)
     palette_attrs = {(types[v["attributeTypeId"]]["code"], v["code"]) for v in values.values()
                      if v["domainEntityId"] in palette and v["domainKgVersion"] == analysis.get("kgVersion")
@@ -89,6 +90,8 @@ def search_products(conn, catalog, analysis, palette=(), limit=5):
         if family and not any(phrase(words(item["productName"]), term) for term in family):
             continue
         attributes = assignments[pid].keys() | assignments[vid].keys()
+        if excluded.intersection(attributes):
+            continue
         if not mandatory["PRODUCT"] <= assignments[pid].keys() or not mandatory["VARIANT"] <= assignments[vid].keys():
             continue
         if palette and not palette_attrs.intersection(attributes):
@@ -101,6 +104,9 @@ def search_products(conn, catalog, analysis, palette=(), limit=5):
         item["verifiedBy"] = "postgresql"
         item["productKgCandidate"] = (pid, vid) in kg_ids
         constraints = soft.intersection(attributes) | palette_attrs.intersection(attributes)
+        if analysis.get("giftAdvice") and not family and not expected and not any(
+                kind == "OCCASION" for kind, _ in constraints):
+            continue
         if item["description"] and len(item["description"]) > 800:
             item["description"] = item["description"][:800]
             item["descriptionExcerpt"] = True
@@ -113,6 +119,11 @@ def search_products(conn, catalog, analysis, palette=(), limit=5):
             if match and match not in result:
                 result.append(match)
         return result[:limit], status
+    if analysis.get("giftAdvice"):
+        by_product = {}
+        for row in ordered:
+            by_product.setdefault(row["productId"], row)
+        ordered = list(by_product.values())
     return ordered[:limit], status
 
 

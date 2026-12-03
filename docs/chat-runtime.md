@@ -1,11 +1,12 @@
 # Lõi chatbot Gốm sứ Hữu Nhật
 
-`app.chat.chat(question, model=None, conversation=None)` chạy Hybrid Retrieval hiện có, gọi model trả lời khi có bằng chứng và trả dữ liệu cấu trúc cho lớp API. `generation_models()` trả sáu model cho dropdown. Danh sách được kiểm tra qua Models API ngày 03/12/2026. [OpenRouter Models API](https://openrouter.ai/api/v1/models)
+`app.chat.chat(question, model=None, conversation=None)` chạy Hybrid Retrieval hiện có, gọi model trả lời khi có bằng chứng và trả dữ liệu cấu trúc cho lớp API. Dropdown nhận model generation của provider đang hoạt động từ `generation_models()`.
 
 | Module | Trách nhiệm |
 | --- | --- |
 | `app/chat.py` | Entry point, chọn model, gọi retrieval và trả response |
 | `app/openrouter.py` | Transport OpenRouter dùng chung cho intent và generation, timeout, retry và phân loại lỗi |
+| `app/llm_provider.py`, `app/google_gemini.py` | Chọn provider, xác định danh sách model và gọi Gemini Developer API với JSON Schema |
 | `app/conversation.py` | Kế thừa và đổi điều kiện, tra lại biến thể theo ID, giữ state riêng cho mỗi cuộc hội thoại |
 | `app/answer.py` | Tạo prompt giới hạn, xác thực ID dẫn chứng và kết xuất câu trả lời có căn cứ |
 
@@ -29,6 +30,8 @@ Danh sách vừa hiển thị lưu theo thứ tự ID để hiểu tham chiếu 
 
 ## Cấu hình
 
-`OPENROUTER_API_BASE_URL` và `OPENROUTER_API_KEY` dùng chung. `INTENT_MODEL` và `INTENT_MODE` cấu hình độc lập với `GENERATION_MODEL`. Generation mặc định dùng `nvidia/nemotron-3-ultra-550b-a55b:free`. Intent mặc định dùng `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`. Cấu hình generation gồm `GENERATION_TIMEOUT_SECONDS`, `GENERATION_MAX_OUTPUT_TOKENS`, `GENERATION_RETRIES`, `CHAT_HISTORY_TURNS` và `CHAT_CONTEXT_CHARS`.
+`CHAT_LLM_PROVIDER=groq` là mặc định. Điền `GROQ_API_KEY` vào `ceramic_shop_chatbot/.env` rồi khởi động lại FastAPI và Backend Node.js. `GROQ_BASE_URL=https://api.groq.com/openai/v1`; `GROQ_INTENT_MODEL` và `GROQ_GENERATION_MODEL` cùng mặc định là `openai/gpt-oss-120b`. Cả hai gửi strict JSON Schema qua Chat Completions. Dropdown hiển thị model generation của provider đã chọn. Groq trả lỗi phân loại khi quá quota, quá tải, timeout hoặc vượt giới hạn token. [Groq Structured Outputs](https://console.groq.com/docs/structured-outputs)
 
-Để bật fallback, đặt `GENERATION_FALLBACK_MODEL` thành đúng một ID miễn phí trong danh sách. Mặc định để trống. Model hỗ trợ JSON Schema nhận schema qua `response_format`. Các model còn lại nhận hướng dẫn JSON trong prompt và được kiểm tra bằng cùng validator. Generation trên NVIDIA yêu cầu mức reasoning thấp và loại reasoning khỏi phản hồi. Retry chỉ xảy ra với lỗi tạm thời và chỉ chờ tối đa 3 giây cho mỗi lần. Giới hạn chung của tài khoản hoặc thời gian chờ dài được trả về dưới dạng trạng thái lỗi. `usedModel` ghi model đã trả nội dung. Xem các khóa an toàn trong [cấu hình mẫu](../.env.example).
+Để chọn Gemini, đặt `CHAT_LLM_PROVIDER=google` và cấu hình `GOOGLE_API_KEY`, `GOOGLE_INTENT_MODEL`, `GOOGLE_GENERATION_MODEL`. Mặc định hai vai trò dùng `gemini-3.5-flash-lite`. [Gemini 3.5 Flash-Lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite)
+
+Để chọn OpenRouter, đặt `CHAT_LLM_PROVIDER=openrouter`. Provider này dùng `OPENROUTER_API_KEY`, `OPENROUTER_API_BASE_URL`, `INTENT_MODEL` và `GENERATION_MODEL` như trước. `GENERATION_FALLBACK_MODEL` chỉ áp dụng cho OpenRouter khi được cấu hình tường minh. Gemini trả lỗi phân loại khi thiếu cấu hình, sai model, bị giới hạn quota hoặc timeout. Mỗi lần gọi Gemini dùng provider đã cấu hình. `usedModel` ghi model thực tế đã trả nội dung. Xem [cấu hình mẫu](../.env.example).
