@@ -170,9 +170,10 @@ def stage_pdf_outputs(candidate, source, config, digest, records, counts, pages)
     return report
 
 
-def publish(project, source_id, run_dir, candidate, staged_report):
-    target = project / "data/processed/extracted" / source_id
-    report = project / "artifacts/extraction" / f"{source_id}_quality_report.json"
+def publish(project, source_id, run_dir, candidate, staged_report, *,
+            stage="extraction", output_folder="extracted", filenames=RESULT_FILES):
+    target = project / "data/processed" / output_folder / source_id
+    report = project / "artifacts" / stage / f"{source_id}_quality_report.json"
     previous = run_dir / "previous_valid"
     for path in (target, report, previous, candidate, staged_report):
         if not path.resolve().is_relative_to(project):
@@ -188,7 +189,7 @@ def publish(project, source_id, run_dir, candidate, staged_report):
     try:
         same = target.is_dir() and all(
             (target / name).is_file() and (target / name).read_bytes() == (candidate / name).read_bytes()
-            for name in RESULT_FILES
+            for name in filenames
         )
         if not same:
             if target.exists():
@@ -207,7 +208,7 @@ def publish(project, source_id, run_dir, candidate, staged_report):
         lock.rmdir()
 
     if same:
-        for name in RESULT_FILES:
+        for name in filenames:
             (candidate / name).unlink()
         candidate.rmdir()
     if not saved_previous:

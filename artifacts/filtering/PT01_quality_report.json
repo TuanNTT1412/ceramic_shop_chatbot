@@ -1,0 +1,64 @@
+{
+  "sourceId": "PT01",
+  "format": "pdf",
+  "status": "passed",
+  "topics": [
+    "K05"
+  ],
+  "inputRecords": 25,
+  "outputDecisions": 25,
+  "splitParents": 0,
+  "counts": {
+    "SELECTED": 2,
+    "HOLD": 0,
+    "EXCLUDED": 23
+  },
+  "reasonCounts": {
+    "advanced_feng_shui": 11,
+    "context_only": 5,
+    "document_furniture": 6,
+    "editorial_filler": 1,
+    "scoped_table": 1,
+    "traditional_framework": 1
+  },
+  "selectedCoverage": {
+    "element_colours": 2
+  },
+  "tables": [
+    {
+      "recordId": "PT01-4c7d8a0ebca34bfb3a6ddfd3",
+      "order": 4,
+      "status": "SELECTED",
+      "rows": 5,
+      "cells": 30,
+      "dataRows": 4
+    }
+  ],
+  "policyVersion": 1,
+  "policySha256": "262581622edb13752bd622ef294346f39598ba177bcdbf4b4a44cc29306548f8",
+  "inputs": {
+    "rawSha256": "7187f45c8692fdc4ab44662d494ba849878aa18e303eecf2bad7a396c79b1f0d",
+    "extractedSha256": "cc71418a850aa65ad3964daf1fbd3b47e5787d3a6c0b59c8e8c6d8bdcced5ae2",
+    "extractionOutputSha256": {
+      "extracted.jsonl": "cc71418a850aa65ad3964daf1fbd3b47e5787d3a6c0b59c8e8c6d8bdcced5ae2",
+      "readable.md": "d6d9848923cad6d1f8ae292b9fa9b1d5307c4214bf5150a18ede77ff98580624",
+      "manifest.json": "7414ac85ba64b859389f454ac75412de7cf0780636eddf31628ebe2337a7c817",
+      "PT01_quality_report.json": "48ef6c90cbae4d71c140012cbdc3919d53f9b58ffb101149576c8c1f85d9d11e"
+    },
+    "cleanedSha256": "2c6e0faf09ce43e60b60fa1ec24e4bff0e0aa08eab3eae3cd4c6f3c5e15a4b1f"
+  },
+  "checks": {
+    "allParentsAccountedFor": true,
+    "unchangedRawAndExtraction": true,
+    "provenance": true,
+    "selectedContextDependencies": true,
+    "tablesPreserved": true,
+    "jsonlRoundTrip": true
+  },
+  "outputSha256": {
+    "selected.jsonl": "1207303c64032a000322443954d00dbfa13e14ec55315e4b2e3afc41c2708c1b",
+    "hold.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "excluded.jsonl": "e1b74dcf98a5a2e5c4f1fd707ae7cf6d3bad9aa23bcad1473c591c1870ba0653",
+    "selected-readable.md": "2d5b1e76c1359cc8ed279606d0c32c946fd97a45094b7f5bcbaf6a61ea5925ab"
+  }
+}

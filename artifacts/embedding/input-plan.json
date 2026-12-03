@@ -1,0 +1,1131 @@
+{
+  "datasetSha256": "751a5bec7c734f42ee2843a445b26a7b0308956e3db4203553fcc37494d8d4db",
+  "modelConfigSha256": "35fce49c354a1e5547e2b93b047486cc239d2b0a33ccc4f89afaec23e7f64a54",
+  "corpusSha256": "7a47729a9a67d21ac15f854ff7eaaac81327291c08741d474db24c2de4385c82",
+  "originalChunks": 217,
+  "inputCount": 218,
+  "overflowingParents": 1,
+  "tokenizers": {
+    "e5-small": {
+      "maxOriginalTokens": 515,
+      "maxQueryTokens": 29,
+      "overflowChunkIds": [
+        "PT03-chunk-d8ab34d5faa3fca4d921f9a5"
+      ]
+    },
+    "e5-base": {
+      "maxOriginalTokens": 515,
+      "maxQueryTokens": 29,
+      "overflowChunkIds": [
+        "PT03-chunk-d8ab34d5faa3fca4d921f9a5"
+      ]
+    },
+    "bge-m3": {
+      "maxOriginalTokens": 513,
+      "maxQueryTokens": 26,
+      "overflowChunkIds": []
+    },
+    "gte-base": {
+      "maxOriginalTokens": 513,
+      "maxQueryTokens": 26,
+      "overflowChunkIds": []
+    },
+    "qwen3-06b": {
+      "maxOriginalTokens": 673,
+      "maxQueryTokens": 48,
+      "overflowChunkIds": []
+    }
+  },
+  "pieces": [
+    {
+      "chunkId": "KT06-chunk-ba5aaa5d88da31a51304c997",
+      "start": 0,
+      "end": 618
+    },
+    {
+      "chunkId": "KT06-chunk-67c8b635728da584fb59d138",
+      "start": 0,
+      "end": 816
+    },
+    {
+      "chunkId": "KT06-chunk-8af5a676869c6640f25e44f7",
+      "start": 0,
+      "end": 458
+    },
+    {
+      "chunkId": "KT06-chunk-01e8a75c5658a2d587a7c543",
+      "start": 0,
+      "end": 386
+    },
+    {
+      "chunkId": "KT06-chunk-3e80a8b58f99a3ba50947378",
+      "start": 0,
+      "end": 322
+    },
+    {
+      "chunkId": "KT06-chunk-c23bf0cec1ada1d9ba6510ab",
+      "start": 0,
+      "end": 291
+    },
+    {
+      "chunkId": "KT06-chunk-b5d5d8693ff436d0a3318fc1",
+      "start": 0,
+      "end": 632
+    },
+    {
+      "chunkId": "KT06-chunk-f08730e0b7ea1fc79d040b39",
+      "start": 0,
+      "end": 703
+    },
+    {
+      "chunkId": "KT06-chunk-c6e9f7f61e3b00a4d6bd0c13",
+      "start": 0,
+      "end": 368
+    },
+    {
+      "chunkId": "KT06-chunk-a96c583029cb1a8d2ed41aa0",
+      "start": 0,
+      "end": 1061
+    },
+    {
+      "chunkId": "KT05-chunk-8850af26ca05f05bdf5c566c",
+      "start": 0,
+      "end": 1365
+    },
+    {
+      "chunkId": "KT05-chunk-ea07a929ddac847fcb592612",
+      "start": 0,
+      "end": 673
+    },
+    {
+      "chunkId": "KT05-chunk-bae0187db53b997ed0ac54d3",
+      "start": 0,
+      "end": 422
+    },
+    {
+      "chunkId": "KT05-chunk-cf4026664cf237de4bbbd877",
+      "start": 0,
+      "end": 345
+    },
+    {
+      "chunkId": "KT05-chunk-e43c8bcd280470d3351b52d9",
+      "start": 0,
+      "end": 448
+    },
+    {
+      "chunkId": "KT05-chunk-e41d24dd5501a0e3fdc0668c",
+      "start": 0,
+      "end": 428
+    },
+    {
+      "chunkId": "KT05-chunk-65dad965f30c6d3575ee42bd",
+      "start": 0,
+      "end": 98
+    },
+    {
+      "chunkId": "KT05-chunk-40bbd6ad83f0dca32070408f",
+      "start": 0,
+      "end": 171
+    },
+    {
+      "chunkId": "KT05-chunk-647938e70f4f0be2e8a0eae4",
+      "start": 0,
+      "end": 252
+    },
+    {
+      "chunkId": "KT05-chunk-355dbe26d5cd25c7568b692d",
+      "start": 0,
+      "end": 542
+    },
+    {
+      "chunkId": "KT05-chunk-b8a48f74313aa2172cc52aba",
+      "start": 0,
+      "end": 164
+    },
+    {
+      "chunkId": "KT05-chunk-d494e7f0f97c2deb123f72ef",
+      "start": 0,
+      "end": 398
+    },
+    {
+      "chunkId": "KT05-chunk-56057a8007640ac5562d26b5",
+      "start": 0,
+      "end": 254
+    },
+    {
+      "chunkId": "KT05-chunk-3fe72bae0ef01e03d949ac6f",
+      "start": 0,
+      "end": 461
+    },
+    {
+      "chunkId": "KT05-chunk-ace6606b06106e0d2bfc89a3",
+      "start": 0,
+      "end": 592
+    },
+    {
+      "chunkId": "KT05-chunk-53eda15db069d34352703ff1",
+      "start": 0,
+      "end": 315
+    },
+    {
+      "chunkId": "BQ01-chunk-83017babe9e2b3be203565d4",
+      "start": 0,
+      "end": 390
+    },
+    {
+      "chunkId": "BQ01-chunk-4e8c4a2a955e665b3dfe39cf",
+      "start": 0,
+      "end": 459
+    },
+    {
+      "chunkId": "BQ01-chunk-def428340b21c5dd3a3c271d",
+      "start": 0,
+      "end": 698
+    },
+    {
+      "chunkId": "BQ01-chunk-aea21ad4844e7c93e2ad0b41",
+      "start": 0,
+      "end": 785
+    },
+    {
+      "chunkId": "BQ01-chunk-8d40d40de122da3c36ec639f",
+      "start": 0,
+      "end": 422
+    },
+    {
+      "chunkId": "BQ01-chunk-1bb2c8e569064c3f90cb5051",
+      "start": 0,
+      "end": 371
+    },
+    {
+      "chunkId": "BQ01-chunk-a9d9d0a46692b3094c1e3c20",
+      "start": 0,
+      "end": 387
+    },
+    {
+      "chunkId": "BQ01-chunk-ecd836d6b550392ed7336f80",
+      "start": 0,
+      "end": 776
+    },
+    {
+      "chunkId": "BQ01-chunk-0b93fd217caa34a5542c9867",
+      "start": 0,
+      "end": 319
+    },
+    {
+      "chunkId": "BQ01-chunk-1c31debffcb31d051133f1c8",
+      "start": 0,
+      "end": 420
+    },
+    {
+      "chunkId": "BQ01-chunk-31deea9cab652034a7c23be1",
+      "start": 0,
+      "end": 263
+    },
+    {
+      "chunkId": "BQ02-chunk-569edde89c90889063956ff5",
+      "start": 0,
+      "end": 494
+    },
+    {
+      "chunkId": "BQ02-chunk-6f434cbad11b03084e25a77f",
+      "start": 0,
+      "end": 524
+    },
+    {
+      "chunkId": "BQ02-chunk-4dffbda94cd3af1c73675d2f",
+      "start": 0,
+      "end": 202
+    },
+    {
+      "chunkId": "BQ02-chunk-fb65297aa102b642ab287b77",
+      "start": 0,
+      "end": 201
+    },
+    {
+      "chunkId": "BQ02-chunk-4e42bcb15af47493bdd28799",
+      "start": 0,
+      "end": 543
+    },
+    {
+      "chunkId": "BQ02-chunk-5fa8ba2472b33968175c750e",
+      "start": 0,
+      "end": 160
+    },
+    {
+      "chunkId": "BQ02-chunk-b6bd4393aa3d30f68d154b2b",
+      "start": 0,
+      "end": 347
+    },
+    {
+      "chunkId": "BQ02-chunk-7480a53bb32421bb83dd41a0",
+      "start": 0,
+      "end": 518
+    },
+    {
+      "chunkId": "BQ02-chunk-3ebd2c3f53836e36f9ba345b",
+      "start": 0,
+      "end": 375
+    },
+    {
+      "chunkId": "BQ02-chunk-d903316ef21d3756dd4239d7",
+      "start": 0,
+      "end": 402
+    },
+    {
+      "chunkId": "BQ02-chunk-b4a9453006380a797aff65af",
+      "start": 0,
+      "end": 250
+    },
+    {
+      "chunkId": "BQ02-chunk-005b07e87f124b376eb0b6b0",
+      "start": 0,
+      "end": 454
+    },
+    {
+      "chunkId": "BQ02-chunk-6c27917eac84baf1c3d35a52",
+      "start": 0,
+      "end": 495
+    },
+    {
+      "chunkId": "BQ02-chunk-35ffcae5fff04e4a5e608236",
+      "start": 0,
+      "end": 331
+    },
+    {
+      "chunkId": "BQ02-chunk-e4c98645f64edac7eeaf5c8a",
+      "start": 0,
+      "end": 626
+    },
+    {
+      "chunkId": "BQ02-chunk-120ed3c1f264efa8e90c7072",
+      "start": 0,
+      "end": 489
+    },
+    {
+      "chunkId": "BQ02-chunk-5f71728375d7b9b25a799b48",
+      "start": 0,
+      "end": 748
+    },
+    {
+      "chunkId": "BQ02-chunk-024039e1733887d3c8100403",
+      "start": 0,
+      "end": 763
+    },
+    {
+      "chunkId": "BQ02-chunk-c6acf89d490ea91fbf01d369",
+      "start": 0,
+      "end": 763
+    },
+    {
+      "chunkId": "BQ02-chunk-a2cc4a5023bcc83a5abb308a",
+      "start": 0,
+      "end": 552
+    },
+    {
+      "chunkId": "BQ02-chunk-f47a1942f9f62cfb78534540",
+      "start": 0,
+      "end": 327
+    },
+    {
+      "chunkId": "BQ02-chunk-ec1b9eeebd1ed5e717205a8e",
+      "start": 0,
+      "end": 506
+    },
+    {
+      "chunkId": "BQ02-chunk-8b15cfef8986448b0f3bcd83",
+      "start": 0,
+      "end": 254
+    },
+    {
+      "chunkId": "BQ02-chunk-8fd87423375f608d529c5a31",
+      "start": 0,
+      "end": 565
+    },
+    {
+      "chunkId": "BQ02-chunk-9dd00ccf9808e8a7a65372d7",
+      "start": 0,
+      "end": 207
+    },
+    {
+      "chunkId": "BQ02-chunk-f36566a8429a69bb331da9f0",
+      "start": 0,
+      "end": 297
+    },
+    {
+      "chunkId": "TV01-chunk-251f0c48fc452de0c089b4fb",
+      "start": 0,
+      "end": 423
+    },
+    {
+      "chunkId": "TV01-chunk-a7ad90e396293a5eeb5502ab",
+      "start": 0,
+      "end": 366
+    },
+    {
+      "chunkId": "TV01-chunk-6faf95c67cd4d209234dc299",
+      "start": 0,
+      "end": 551
+    },
+    {
+      "chunkId": "TV01-chunk-5d8dee3a0d24b7312db7b546",
+      "start": 0,
+      "end": 320
+    },
+    {
+      "chunkId": "TV01-chunk-fdedad3d075b3fd91662540d",
+      "start": 0,
+      "end": 532
+    },
+    {
+      "chunkId": "TV01-chunk-cbd74e552675df3a9e48d9b8",
+      "start": 0,
+      "end": 341
+    },
+    {
+      "chunkId": "TV01-chunk-f534b2107c891f9e8e03a1dc",
+      "start": 0,
+      "end": 380
+    },
+    {
+      "chunkId": "TV01-chunk-6a60d0687729d81cb199b1a1",
+      "start": 0,
+      "end": 604
+    },
+    {
+      "chunkId": "TV01-chunk-25a44e03afad0f5070042158",
+      "start": 0,
+      "end": 442
+    },
+    {
+      "chunkId": "TV02-chunk-abe7f26bf7637ab2b58b95e9",
+      "start": 0,
+      "end": 181
+    },
+    {
+      "chunkId": "TV02-chunk-c481daa476e79ed9b90b896f",
+      "start": 0,
+      "end": 488
+    },
+    {
+      "chunkId": "TV02-chunk-ed11ab9417b3c4744b80ebf9",
+      "start": 0,
+      "end": 193
+    },
+    {
+      "chunkId": "TV02-chunk-4891c48b408fef0c9d013234",
+      "start": 0,
+      "end": 300
+    },
+    {
+      "chunkId": "TV02-chunk-b144a0acb92f3196119cb6c5",
+      "start": 0,
+      "end": 212
+    },
+    {
+      "chunkId": "TV02-chunk-20eea8a1f02ec9505c997b4f",
+      "start": 0,
+      "end": 396
+    },
+    {
+      "chunkId": "TV03-chunk-e94d415ae7d36d9f4f5ee076",
+      "start": 0,
+      "end": 657
+    },
+    {
+      "chunkId": "TV03-chunk-c938dd16743a3aa4f67a76ce",
+      "start": 0,
+      "end": 768
+    },
+    {
+      "chunkId": "TV03-chunk-5cdd3560964fd021d9f66feb",
+      "start": 0,
+      "end": 940
+    },
+    {
+      "chunkId": "TV03-chunk-2c919aaaaaf4658f3b41f9de",
+      "start": 0,
+      "end": 610
+    },
+    {
+      "chunkId": "TV03-chunk-4da8a06a6cfea19594b16d30",
+      "start": 0,
+      "end": 766
+    },
+    {
+      "chunkId": "TV03-chunk-63ca7fb60deeedcc110485a5",
+      "start": 0,
+      "end": 694
+    },
+    {
+      "chunkId": "TV03-chunk-2cd1596f19a359d225a13b3d",
+      "start": 0,
+      "end": 516
+    },
+    {
+      "chunkId": "TV03-chunk-989c0b8fb07242cc2577ec1f",
+      "start": 0,
+      "end": 308
+    },
+    {
+      "chunkId": "TV03-chunk-6630050afa62d1c7d976e802",
+      "start": 0,
+      "end": 215
+    },
+    {
+      "chunkId": "TV03-chunk-2294d7fa568c35d16d8dd56c",
+      "start": 0,
+      "end": 736
+    },
+    {
+      "chunkId": "TV03-chunk-1547aa2db851c1feddf86fba",
+      "start": 0,
+      "end": 555
+    },
+    {
+      "chunkId": "TV03-chunk-c629ad1c0bd2d8f365785360",
+      "start": 0,
+      "end": 452
+    },
+    {
+      "chunkId": "TV03-chunk-469b1818b78f6df3e0f72515",
+      "start": 0,
+      "end": 329
+    },
+    {
+      "chunkId": "TV03-chunk-e16768abd1158d0748e0c775",
+      "start": 0,
+      "end": 671
+    },
+    {
+      "chunkId": "TV03-chunk-6adcd573a73dc74dd40a5eb0",
+      "start": 0,
+      "end": 606
+    },
+    {
+      "chunkId": "TV03-chunk-6376977b5d611d6e972af88e",
+      "start": 0,
+      "end": 574
+    },
+    {
+      "chunkId": "TV03-chunk-9744603994de28ebdb02b9e0",
+      "start": 0,
+      "end": 740
+    },
+    {
+      "chunkId": "TV03-chunk-ad4a11b0da0d6e1bb7e18266",
+      "start": 0,
+      "end": 579
+    },
+    {
+      "chunkId": "TV03-chunk-ab1831ae86227ba6f39b131c",
+      "start": 0,
+      "end": 285
+    },
+    {
+      "chunkId": "TV03-chunk-42de58306f7af45d4aa32ba8",
+      "start": 0,
+      "end": 541
+    },
+    {
+      "chunkId": "TV03-chunk-a0c76675aa93770ab84bb9ad",
+      "start": 0,
+      "end": 674
+    },
+    {
+      "chunkId": "TV03-chunk-d0dcd06c1b245ee7eb3bbb7f",
+      "start": 0,
+      "end": 222
+    },
+    {
+      "chunkId": "TV04-chunk-958fb1ed266122cbb619550c",
+      "start": 0,
+      "end": 410
+    },
+    {
+      "chunkId": "TV04-chunk-a44f2417398f01dfa34c52f1",
+      "start": 0,
+      "end": 193
+    },
+    {
+      "chunkId": "TV04-chunk-3ecf09374b88defe969e9560",
+      "start": 0,
+      "end": 278
+    },
+    {
+      "chunkId": "TV04-chunk-93129e7b37f1cf46b3b462c4",
+      "start": 0,
+      "end": 202
+    },
+    {
+      "chunkId": "TV04-chunk-73a754cddb51467371a8f91b",
+      "start": 0,
+      "end": 275
+    },
+    {
+      "chunkId": "TV04-chunk-c666d7454c5cbe540a8b38b4",
+      "start": 0,
+      "end": 447
+    },
+    {
+      "chunkId": "TV04-chunk-3bc45ad4ad29c35edf1c97e2",
+      "start": 0,
+      "end": 224
+    },
+    {
+      "chunkId": "TV04-chunk-b9e0a0e6522232bf0394932e",
+      "start": 0,
+      "end": 496
+    },
+    {
+      "chunkId": "TV05-chunk-b0c3a7e54b3d86bde876827e",
+      "start": 0,
+      "end": 724
+    },
+    {
+      "chunkId": "TV05-chunk-0aebce5f37e710606586b498",
+      "start": 0,
+      "end": 338
+    },
+    {
+      "chunkId": "TV05-chunk-a23e4ccf1952589304d00ecc",
+      "start": 0,
+      "end": 358
+    },
+    {
+      "chunkId": "TV05-chunk-58687f1d7d77c279d5ba2f58",
+      "start": 0,
+      "end": 343
+    },
+    {
+      "chunkId": "TV05-chunk-da626683254dbe325d9b9bee",
+      "start": 0,
+      "end": 334
+    },
+    {
+      "chunkId": "TV05-chunk-c7bd3d6f8b1f36224f7305b4",
+      "start": 0,
+      "end": 308
+    },
+    {
+      "chunkId": "TV05-chunk-ead8adb186750763828e6d8b",
+      "start": 0,
+      "end": 316
+    },
+    {
+      "chunkId": "TV05-chunk-ca51faef968ba7000da82903",
+      "start": 0,
+      "end": 487
+    },
+    {
+      "chunkId": "TV05-chunk-ecc881a8ccbb671ce05c540b",
+      "start": 0,
+      "end": 532
+    },
+    {
+      "chunkId": "TV05-chunk-c10326822701328f22d162e4",
+      "start": 0,
+      "end": 282
+    },
+    {
+      "chunkId": "TV05-chunk-0db0bb2e7632494b0d21e37d",
+      "start": 0,
+      "end": 343
+    },
+    {
+      "chunkId": "TV05-chunk-8bf3b11675757f4c671c9e4f",
+      "start": 0,
+      "end": 479
+    },
+    {
+      "chunkId": "TV05-chunk-ff3d6dd7a4979d65d343e820",
+      "start": 0,
+      "end": 363
+    },
+    {
+      "chunkId": "TV05-chunk-5a1e9cf9833386c23047d260",
+      "start": 0,
+      "end": 335
+    },
+    {
+      "chunkId": "TV05-chunk-af8f6385e324ab02e915cbb4",
+      "start": 0,
+      "end": 325
+    },
+    {
+      "chunkId": "TV05-chunk-d6327b86353929d7f37593e0",
+      "start": 0,
+      "end": 171
+    },
+    {
+      "chunkId": "PT01-chunk-2e2aed6d6836e14222c31a9b",
+      "start": 0,
+      "end": 339
+    },
+    {
+      "chunkId": "PT01-chunk-fcceeacef258f81369c2eceb",
+      "start": 0,
+      "end": 142
+    },
+    {
+      "chunkId": "PT02-chunk-6dc1927121f3b3f8932245f0",
+      "start": 0,
+      "end": 302
+    },
+    {
+      "chunkId": "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e",
+      "start": 0,
+      "end": 644
+    },
+    {
+      "chunkId": "PT02-chunk-359b4279d418cf748a053bd1",
+      "start": 0,
+      "end": 223
+    },
+    {
+      "chunkId": "PT03-chunk-6f636370e94c9eca49d9017c",
+      "start": 0,
+      "end": 1511
+    },
+    {
+      "chunkId": "PT03-chunk-d8ab34d5faa3fca4d921f9a5",
+      "start": 0,
+      "end": 828
+    },
+    {
+      "chunkId": "PT03-chunk-d8ab34d5faa3fca4d921f9a5",
+      "start": 828,
+      "end": 1685
+    },
+    {
+      "chunkId": "PT03-chunk-eb5b1f4e5ade4b27926b70ab",
+      "start": 0,
+      "end": 1391
+    },
+    {
+      "chunkId": "PT03-chunk-890d02f3a9d16ecfdd516344",
+      "start": 0,
+      "end": 1469
+    },
+    {
+      "chunkId": "PT03-chunk-ca856bcf2d59c25a926bd8a8",
+      "start": 0,
+      "end": 1197
+    },
+    {
+      "chunkId": "PT03-chunk-c182f0d83c61a0e77d9618fa",
+      "start": 0,
+      "end": 1195
+    },
+    {
+      "chunkId": "PT03-chunk-c0d1fa37c266a9ec38b27ab2",
+      "start": 0,
+      "end": 1194
+    },
+    {
+      "chunkId": "PT03-chunk-f60b659a1abd2ee04d9693a0",
+      "start": 0,
+      "end": 1195
+    },
+    {
+      "chunkId": "PT03-chunk-901c6ee67c3a1d1896ca843d",
+      "start": 0,
+      "end": 1195
+    },
+    {
+      "chunkId": "PT03-chunk-a73ffe9a3045e886bfd3c73d",
+      "start": 0,
+      "end": 1191
+    },
+    {
+      "chunkId": "PT03-chunk-5d9cf682e47d9ffef753492d",
+      "start": 0,
+      "end": 1195
+    },
+    {
+      "chunkId": "PT03-chunk-a34e4c5d52cdddaa33937de2",
+      "start": 0,
+      "end": 1192
+    },
+    {
+      "chunkId": "PT03-chunk-3acf7f71a81919de9555d49e",
+      "start": 0,
+      "end": 1198
+    },
+    {
+      "chunkId": "PT03-chunk-281dbefef5c34fc3f5a4b5b9",
+      "start": 0,
+      "end": 1196
+    },
+    {
+      "chunkId": "PT03-chunk-c5037c4a0517c18ba31d40ce",
+      "start": 0,
+      "end": 1196
+    },
+    {
+      "chunkId": "PT03-chunk-1b63a00b374c05be1d21e26e",
+      "start": 0,
+      "end": 1193
+    },
+    {
+      "chunkId": "PT03-chunk-c91461563324ee9c986e3681",
+      "start": 0,
+      "end": 1198
+    },
+    {
+      "chunkId": "PT03-chunk-ae4abe52987b3ee4121f80aa",
+      "start": 0,
+      "end": 1198
+    },
+    {
+      "chunkId": "PT03-chunk-d04416631aa1ff1091e60377",
+      "start": 0,
+      "end": 1195
+    },
+    {
+      "chunkId": "PT03-chunk-12a096ff2b70b1e9b14e1de5",
+      "start": 0,
+      "end": 1195
+    },
+    {
+      "chunkId": "PT03-chunk-0753f169b0a91543b7ebd295",
+      "start": 0,
+      "end": 1198
+    },
+    {
+      "chunkId": "PT03-chunk-41353da4db8444a4e29cc249",
+      "start": 0,
+      "end": 1194
+    },
+    {
+      "chunkId": "PT03-chunk-bffe1307f2ddbff15b1438e8",
+      "start": 0,
+      "end": 1199
+    },
+    {
+      "chunkId": "PT03-chunk-1c267ebe73d2ecfd61c6b283",
+      "start": 0,
+      "end": 1196
+    },
+    {
+      "chunkId": "PT03-chunk-7514a798f7cca2d29527ff15",
+      "start": 0,
+      "end": 1202
+    },
+    {
+      "chunkId": "PT03-chunk-70eb844e41a172cdc874ea9e",
+      "start": 0,
+      "end": 1198
+    },
+    {
+      "chunkId": "PT03-chunk-b8c718cd4d62493484112a82",
+      "start": 0,
+      "end": 1198
+    },
+    {
+      "chunkId": "PT03-chunk-ab7aa060d671f0b6c920f86b",
+      "start": 0,
+      "end": 1197
+    },
+    {
+      "chunkId": "PT03-chunk-8d26b9aa8eb9c996cd54fbfe",
+      "start": 0,
+      "end": 1197
+    },
+    {
+      "chunkId": "PT03-chunk-c8b8441412404928065f1780",
+      "start": 0,
+      "end": 1196
+    },
+    {
+      "chunkId": "PT03-chunk-f908a40e1ef1512ea80cc836",
+      "start": 0,
+      "end": 1196
+    },
+    {
+      "chunkId": "PT03-chunk-ad1320ffc1b32befc4a7673a",
+      "start": 0,
+      "end": 1196
+    },
+    {
+      "chunkId": "PT03-chunk-90ccd487633e48c0ce2eb4a1",
+      "start": 0,
+      "end": 1202
+    },
+    {
+      "chunkId": "PT03-chunk-f09202f80eb2b7a5531a1003",
+      "start": 0,
+      "end": 1198
+    },
+    {
+      "chunkId": "PT03-chunk-e258a7284cdc6730554a758a",
+      "start": 0,
+      "end": 1197
+    },
+    {
+      "chunkId": "PT03-chunk-f5f6e2e8b98c47ce20dd4662",
+      "start": 0,
+      "end": 1193
+    },
+    {
+      "chunkId": "PT03-chunk-d54edc4edc23cbe6ba02780c",
+      "start": 0,
+      "end": 1195
+    },
+    {
+      "chunkId": "PT03-chunk-d77bb7447dfcaa66c4a362fc",
+      "start": 0,
+      "end": 1193
+    },
+    {
+      "chunkId": "PT03-chunk-14e8a33d407365dbea2ad99c",
+      "start": 0,
+      "end": 1196
+    },
+    {
+      "chunkId": "PT03-chunk-1ecbca01cc0ea0bf129bafec",
+      "start": 0,
+      "end": 1194
+    },
+    {
+      "chunkId": "PT03-chunk-655578172cf1e3dc64020fa7",
+      "start": 0,
+      "end": 1200
+    },
+    {
+      "chunkId": "PT03-chunk-363580afcf353e570055ca43",
+      "start": 0,
+      "end": 1199
+    },
+    {
+      "chunkId": "PT03-chunk-a55731f4a1f5f423ab2320ae",
+      "start": 0,
+      "end": 1195
+    },
+    {
+      "chunkId": "PT03-chunk-eaed1f1af2e3a3f6b5ab73da",
+      "start": 0,
+      "end": 1195
+    },
+    {
+      "chunkId": "PT03-chunk-03690a4d7f4f121148f9d633",
+      "start": 0,
+      "end": 1198
+    },
+    {
+      "chunkId": "PT03-chunk-11c6b9329f18722d176c4058",
+      "start": 0,
+      "end": 1193
+    },
+    {
+      "chunkId": "PT03-chunk-8a10a33d98b9910d049b11c6",
+      "start": 0,
+      "end": 1199
+    },
+    {
+      "chunkId": "PT03-chunk-a2bdc6e10802b47ee0b2b725",
+      "start": 0,
+      "end": 1197
+    },
+    {
+      "chunkId": "PT03-chunk-89fcc8c22247c624dd8f6133",
+      "start": 0,
+      "end": 1197
+    },
+    {
+      "chunkId": "PT03-chunk-4f8f727d4d45ecd5d92f4624",
+      "start": 0,
+      "end": 1194
+    },
+    {
+      "chunkId": "PT03-chunk-1a4356956779fa5c4ad31c19",
+      "start": 0,
+      "end": 1199
+    },
+    {
+      "chunkId": "PT03-chunk-6f3c93c3433f97bd3fe76fb2",
+      "start": 0,
+      "end": 1197
+    },
+    {
+      "chunkId": "PT03-chunk-74fcb9070ca60a167415c1c4",
+      "start": 0,
+      "end": 1196
+    },
+    {
+      "chunkId": "PT03-chunk-3b782b21051bbbc42ebccb43",
+      "start": 0,
+      "end": 1195
+    },
+    {
+      "chunkId": "PT03-chunk-f8652e8a06c9d84fc8e5cc56",
+      "start": 0,
+      "end": 1196
+    },
+    {
+      "chunkId": "PT03-chunk-0c009f83f86c19831a8c2f5f",
+      "start": 0,
+      "end": 1195
+    },
+    {
+      "chunkId": "PT03-chunk-a0f05c657bc16c19bec7628e",
+      "start": 0,
+      "end": 1198
+    },
+    {
+      "chunkId": "PT03-chunk-6f241c42caceb423012e1a5b",
+      "start": 0,
+      "end": 1195
+    },
+    {
+      "chunkId": "PT03-chunk-b2d72f646fbf316952fdf17c",
+      "start": 0,
+      "end": 1200
+    },
+    {
+      "chunkId": "PT03-chunk-291c12f00e997d37a484d556",
+      "start": 0,
+      "end": 1197
+    },
+    {
+      "chunkId": "PT03-chunk-2e47d51499a4ce230e083431",
+      "start": 0,
+      "end": 1198
+    },
+    {
+      "chunkId": "PT03-chunk-c74c2dd086e8db549da020cb",
+      "start": 0,
+      "end": 1195
+    },
+    {
+      "chunkId": "PT03-chunk-7a0ba04e5abe38cb855f5ccc",
+      "start": 0,
+      "end": 1198
+    },
+    {
+      "chunkId": "PT03-chunk-f3bcde1bce0e06de930ed9e7",
+      "start": 0,
+      "end": 1196
+    },
+    {
+      "chunkId": "PT03-chunk-4a66ef39162ed5e389ed41b0",
+      "start": 0,
+      "end": 1215
+    },
+    {
+      "chunkId": "PT03-chunk-1d64e742130a185bb95f0d22",
+      "start": 0,
+      "end": 1238
+    },
+    {
+      "chunkId": "PT03-chunk-d4ffc828940a6a7365cbd3ea",
+      "start": 0,
+      "end": 1533
+    },
+    {
+      "chunkId": "PT03-chunk-8c459aa65f140e3d093d123a",
+      "start": 0,
+      "end": 1502
+    },
+    {
+      "chunkId": "PT03-chunk-5e6c60e976317fe0991c048d",
+      "start": 0,
+      "end": 1550
+    },
+    {
+      "chunkId": "PT03-chunk-d6a7831e13a6e2393f73f896",
+      "start": 0,
+      "end": 1500
+    },
+    {
+      "chunkId": "PT03-chunk-d2dbb1e402df2236ef6e656e",
+      "start": 0,
+      "end": 1511
+    },
+    {
+      "chunkId": "PT03-chunk-4be1b73972c6f750d764f7c8",
+      "start": 0,
+      "end": 1072
+    },
+    {
+      "chunkId": "PT03-chunk-66653c52261f837e7cbc25e0",
+      "start": 0,
+      "end": 1072
+    },
+    {
+      "chunkId": "PT03-chunk-58730757c8ada18f04e7f5f4",
+      "start": 0,
+      "end": 1240
+    },
+    {
+      "chunkId": "PT03-chunk-6966bda9fe68df1a48e38eb1",
+      "start": 0,
+      "end": 1337
+    },
+    {
+      "chunkId": "PT03-chunk-4a2c8181c1e3830ff0ccf9f4",
+      "start": 0,
+      "end": 1223
+    },
+    {
+      "chunkId": "PT03-chunk-40c037bf5edb16e9c940d883",
+      "start": 0,
+      "end": 1255
+    },
+    {
+      "chunkId": "PT03-chunk-06a2d1ac571315448ba2fe7e",
+      "start": 0,
+      "end": 1297
+    },
+    {
+      "chunkId": "PT03-chunk-9367910dd6e472bf840f6b67",
+      "start": 0,
+      "end": 1061
+    },
+    {
+      "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-01",
+      "start": 0,
+      "end": 382
+    },
+    {
+      "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-02",
+      "start": 0,
+      "end": 577
+    },
+    {
+      "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-03",
+      "start": 0,
+      "end": 362
+    },
+    {
+      "chunkId": "POL-PAYMENT-7d364bbed38f-01",
+      "start": 0,
+      "end": 196
+    },
+    {
+      "chunkId": "POL-PAYMENT-7d364bbed38f-02",
+      "start": 0,
+      "end": 318
+    },
+    {
+      "chunkId": "POL-PAYMENT-7d364bbed38f-03",
+      "start": 0,
+      "end": 209
+    },
+    {
+      "chunkId": "POL-SHIPPING-e49d82207cc1-01",
+      "start": 0,
+      "end": 547
+    },
+    {
+      "chunkId": "POL-SHIPPING-e49d82207cc1-02",
+      "start": 0,
+      "end": 515
+    },
+    {
+      "chunkId": "POL-SHIPPING-e49d82207cc1-03",
+      "start": 0,
+      "end": 222
+    }
+  ]
+}

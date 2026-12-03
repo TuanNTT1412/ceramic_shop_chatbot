@@ -1,0 +1,56 @@
+{
+  "sourceId": "TV05",
+  "format": "html",
+  "status": "passed",
+  "topics": [
+    "K04"
+  ],
+  "inputRecords": 43,
+  "outputDecisions": 44,
+  "splitParents": 1,
+  "counts": {
+    "SELECTED": 19,
+    "HOLD": 0,
+    "EXCLUDED": 25
+  },
+  "reasonCounts": {
+    "care_conditions": 1,
+    "category_or_design_detail": 4,
+    "commercial_content": 2,
+    "context_only": 19,
+    "gift_and_use": 18
+  },
+  "selectedCoverage": {
+    "product_purpose": 17,
+    "quality_checks": 17,
+    "recipient_gift": 18
+  },
+  "tables": [],
+  "policyVersion": 3,
+  "policySha256": "74ec79a98f6500f0138e0883df50464be74f547c7b08873d2832cfdf6797c3ba",
+  "inputs": {
+    "rawSha256": "cf83ad58fcd1ae76dccbfc1e9af90c34113e724f50a3edecd13aa117bae64d09",
+    "extractedSha256": "6d1ab3c6acd8dc30b9ebc4f1ae044ea8a80ad13d62d07586c916f53c1f440f51",
+    "extractionOutputSha256": {
+      "extracted.jsonl": "6d1ab3c6acd8dc30b9ebc4f1ae044ea8a80ad13d62d07586c916f53c1f440f51",
+      "readable.md": "f9258184d966977cb5a064972ed6a6405dbd4c247d3024226927a6c8850ff1a8",
+      "manifest.json": "7d27665f125f1a19e501f3998d9b9460c7efa35ecbec9b203dff5f2385b0ec66",
+      "TV05_quality_report.json": "84398af5ebf5e533b711c3da5daab9fa6bd01dd1bc0c84c685630384f1011fdf"
+    },
+    "cleanedSha256": "bc9c6048723c47849ec1571497d91235b78310eca254c97e59dd66aaa53f78a2"
+  },
+  "checks": {
+    "allParentsAccountedFor": true,
+    "unchangedRawAndExtraction": true,
+    "provenance": true,
+    "selectedContextDependencies": true,
+    "tablesPreserved": true,
+    "jsonlRoundTrip": true
+  },
+  "outputSha256": {
+    "selected.jsonl": "7bbc30332e9fa10779f4d1385edbda84abf2075690490349c50801ca059ac34e",
+    "hold.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "excluded.jsonl": "7fa0419d5ec613615bc87e4bc9dc7f2b6acc4d72a9b3f7cd190eba2c87f5a665",
+    "selected-readable.md": "768317dcc9350f3327d8034cd8ec2e90912b88eeee60d2f5963eac7d18feb51d"
+  }
+}

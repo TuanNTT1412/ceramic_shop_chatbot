@@ -1,0 +1,843 @@
+{
+  "status": "passed",
+  "kgVersion": "kg-v1-3316b40e76112304ccd0",
+  "queryCount": 8,
+  "queries": {
+    "ceramic_type": {
+      "rowCount": 2,
+      "rows": [
+        {
+          "entity": "CeramicType:bone-china",
+          "relation": "HAS_MATERIAL",
+          "object": "Material:bone-ash",
+          "valueJson": null,
+          "claimId": "claim-4360491e9c173f0dc1b224e2",
+          "statement": "Tro xương là thành phần của sứ xương truyền thống theo mô tả nguồn.",
+          "claimType": "domain",
+          "polarity": "positive",
+          "scope": "bone_china_traditional",
+          "conditions": [],
+          "answerConstraints": [
+            "general_ceramics_only",
+            "links_are_provenance_only",
+            "no_clay_or_glaze_safety_inference"
+          ],
+          "chunkId": "KT05-chunk-cf4026664cf237de4bbbd877",
+          "sourceId": "KT05",
+          "locators": [
+            {
+              "pdfPage": 5,
+              "printedPage": 4,
+              "blockIndex": 13
+            }
+          ]
+        },
+        {
+          "entity": "CeramicType:bone-china",
+          "relation": "VARIANT_OF",
+          "object": "CeramicType:porcelain",
+          "valueJson": null,
+          "claimId": "claim-cd1c3cf321a3ecebb9a2b895",
+          "statement": "Nguồn mô tả sứ xương là một dạng sứ trong mờ truyền thống.",
+          "claimType": "domain",
+          "polarity": "positive",
+          "scope": "bone_china_traditional",
+          "conditions": [],
+          "answerConstraints": [
+            "general_ceramics_only",
+            "links_are_provenance_only",
+            "no_clay_or_glaze_safety_inference"
+          ],
+          "chunkId": "KT05-chunk-cf4026664cf237de4bbbd877",
+          "sourceId": "KT05",
+          "locators": [
+            {
+              "pdfPage": 5,
+              "printedPage": 4,
+              "blockIndex": 13
+            }
+          ]
+        }
+      ]
+    },
+    "glaze_care": {
+      "rowCount": 1,
+      "rows": [
+        {
+          "entity": "Glaze:glaze",
+          "relation": "HAS_CARE_INSTRUCTION",
+          "object": null,
+          "valueJson": "\"Lưu ý hao mòn bề mặt do chất tẩy mạnh\"",
+          "claimId": "claim-66e8ea012640b2f315bd375f",
+          "statement": "Tiếp xúc lặp với chất tẩy mạnh có thể thay đổi vẻ ngoài của một số men dù món đồ dùng được với máy rửa bát.",
+          "claimType": "recommendation",
+          "polarity": "positive",
+          "scope": "dishwasher_safe_glaze_appearance",
+          "conditions": [
+            "một số men",
+            "phạm vi nói về vẻ ngoài",
+            "tiếp xúc lặp với chất tẩy mạnh"
+          ],
+          "answerConstraints": [
+            "do_not_infer_other_makers_claims",
+            "follow_product_care",
+            "links_are_provenance_only",
+            "no_clay_or_glaze_safety_inference"
+          ],
+          "chunkId": "BQ02-chunk-6f434cbad11b03084e25a77f",
+          "sourceId": "BQ02",
+          "locators": [
+            {
+              "elementIndex": 320
+            }
+          ]
+        }
+      ]
+    },
+    "style": {
+      "rowCount": 6,
+      "rows": [
+        {
+          "entity": "Style:modern",
+          "relation": "HAS_SELECTION_CRITERION",
+          "object": null,
+          "valueJson": "{\"criterion\":\"kiểu dáng\",\"example\":\"Hình khối độc đáo (kim cương, trụ)\"}",
+          "claimId": "claim-4b2b96ed01f894a75ceda762",
+          "statement": "TV01 gợi ý kiểu dáng Hình khối độc đáo (kim cương, trụ) cho bình hoa trong nội thất Hiện đại.",
+          "claimType": "recommendation",
+          "polarity": "positive",
+          "scope": "tv01_vase_style_examples",
+          "conditions": [
+            "chỉ áp dụng cho bình hoa",
+            "tùy thẩm mỹ"
+          ],
+          "answerConstraints": [
+            "aesthetics_as_preference",
+            "links_are_provenance_only",
+            "no_clay_or_glaze_safety_inference",
+            "vase_only"
+          ],
+          "chunkId": "TV01-chunk-25a44e03afad0f5070042158",
+          "sourceId": "TV01",
+          "locators": [
+            {
+              "elementIndex": 696
+            }
+          ]
+        },
+        {
+          "entity": "Style:modern",
+          "relation": "HAS_SELECTION_CRITERION",
+          "object": null,
+          "valueJson": "{\"criterion\":\"men hoặc trang trí\",\"example\":\"Men hỏa biến\"}",
+          "claimId": "claim-d9a5679e5e006ae9b24bee5f",
+          "statement": "TV01 gợi ý men hoặc trang trí Men hỏa biến cho bình hoa trong nội thất Hiện đại.",
+          "claimType": "recommendation",
+          "polarity": "positive",
+          "scope": "tv01_vase_style_examples",
+          "conditions": [
+            "chỉ áp dụng cho bình hoa",
+            "tùy thẩm mỹ"
+          ],
+          "answerConstraints": [
+            "aesthetics_as_preference",
+            "links_are_provenance_only",
+            "no_clay_or_glaze_safety_inference",
+            "vase_only"
+          ],
+          "chunkId": "TV01-chunk-25a44e03afad0f5070042158",
+          "sourceId": "TV01",
+          "locators": [
+            {
+              "elementIndex": 696
+            }
+          ]
+        },
+        {
+          "entity": "Style:modern",
+          "relation": "HAS_SELECTION_CRITERION",
+          "object": null,
+          "valueJson": "{\"criterion\":\"vị trí\",\"example\":\"Kệ Tivi, bàn trà đá Marble.\"}",
+          "claimId": "claim-e5b87daaabaac75827c288ca",
+          "statement": "TV01 gợi ý vị trí Kệ Tivi, bàn trà đá Marble. cho bình hoa trong nội thất Hiện đại.",
+          "claimType": "recommendation",
+          "polarity": "positive",
+          "scope": "tv01_vase_style_examples",
+          "conditions": [
+            "chỉ áp dụng cho bình hoa",
+            "tùy thẩm mỹ"
+          ],
+          "answerConstraints": [
+            "aesthetics_as_preference",
+            "links_are_provenance_only",
+            "no_clay_or_glaze_safety_inference",
+            "vase_only"
+          ],
+          "chunkId": "TV01-chunk-25a44e03afad0f5070042158",
+          "sourceId": "TV01",
+          "locators": [
+            {
+              "elementIndex": 696
+            }
+          ]
+        },
+        {
+          "entity": "Glaze:white-glaze",
+          "relation": "SUITABLE_FOR",
+          "object": "Style:modern",
+          "valueJson": null,
+          "claimId": "claim-c1bcc8114b79de620da0b94d",
+          "statement": "Men trắng là một gợi ý cho đồ trang trí theo phong cách hiện đại.",
+          "claimType": "recommendation",
+          "polarity": "positive",
+          "scope": "modern_decorative_glaze",
+          "conditions": [
+            "tùy thẩm mỹ",
+            "đồ trang trí"
+          ],
+          "answerConstraints": [
+            "aesthetic_guidance_only",
+            "commercial_editorial_not_expert_validation",
+            "links_are_provenance_only",
+            "no_clay_or_glaze_safety_inference"
+          ],
+          "chunkId": "KT06-chunk-a96c583029cb1a8d2ed41aa0",
+          "sourceId": "KT06",
+          "locators": [
+            {
+              "elementIndex": 631
+            }
+          ]
+        },
+        {
+          "entity": "Glaze:reactive-firing-glaze",
+          "relation": "SUITABLE_FOR",
+          "object": "Style:modern",
+          "valueJson": null,
+          "claimId": "claim-ccb8f0595e0884e4503b37f3",
+          "statement": "Men hỏa biến là một lựa chọn thẩm mỹ cho bình hoa nội thất hiện đại.",
+          "claimType": "recommendation",
+          "polarity": "positive",
+          "scope": "modern_vase_glaze",
+          "conditions": [
+            "bình hoa",
+            "tùy thẩm mỹ"
+          ],
+          "answerConstraints": [
+            "aesthetics_as_preference",
+            "links_are_provenance_only",
+            "no_clay_or_glaze_safety_inference",
+            "vase_only"
+          ],
+          "chunkId": "TV01-chunk-fdedad3d075b3fd91662540d",
+          "sourceId": "TV01",
+          "locators": [
+            {
+              "elementIndex": 608
+            }
+          ]
+        },
+        {
+          "entity": "Glaze:reactive-firing-glaze",
+          "relation": "SUITABLE_FOR",
+          "object": "Style:modern",
+          "valueJson": null,
+          "claimId": "claim-d297ac3e8799a96342540a55",
+          "statement": "Men hỏa biến là một gợi ý cho đồ trang trí theo phong cách hiện đại.",
+          "claimType": "recommendation",
+          "polarity": "positive",
+          "scope": "modern_decorative_glaze",
+          "conditions": [
+            "tùy thẩm mỹ",
+            "đồ trang trí"
+          ],
+          "answerConstraints": [
+            "aesthetic_guidance_only",
+            "commercial_editorial_not_expert_validation",
+            "links_are_provenance_only",
+            "no_clay_or_glaze_safety_inference"
+          ],
+          "chunkId": "KT06-chunk-a96c583029cb1a8d2ed41aa0",
+          "sourceId": "KT06",
+          "locators": [
+            {
+              "elementIndex": 631
+            }
+          ]
+        }
+      ]
+    },
+    "selection": {
+      "rowCount": 2,
+      "rows": [
+        {
+          "entity": "Usage:cup-selection",
+          "relation": "HAS_SELECTION_CRITERION",
+          "object": null,
+          "valueJson": "\"Đồ uống ưa thích và dung tích\"",
+          "claimId": "claim-13bc0c3f8a9225af0ad79b86",
+          "statement": "Khi chọn cốc làm quà, cân nhắc đồ uống người nhận thường dùng để chọn dung tích.",
+          "claimType": "recommendation",
+          "polarity": "positive",
+          "scope": "gift_cup_capacity",
+          "conditions": [
+            "chọn cốc làm quà",
+            "tùy người nhận"
+          ],
+          "answerConstraints": [
+            "cup_advice_applies_to_cups_only",
+            "links_are_provenance_only",
+            "recipient_preferences_not_universal"
+          ],
+          "chunkId": "TV04-chunk-3ecf09374b88defe969e9560",
+          "sourceId": "TV04",
+          "locators": [
+            {
+              "elementIndex": 583
+            }
+          ]
+        },
+        {
+          "entity": "Usage:cup-selection",
+          "relation": "HAS_SELECTION_CRITERION",
+          "object": null,
+          "valueJson": "\"Sở thích về tay cầm\"",
+          "claimId": "claim-48b54da6a0a5ed62a22e35a9",
+          "statement": "Khi chọn cốc làm quà, cân nhắc cách người nhận cầm cốc và có thích tay cầm hay không.",
+          "claimType": "recommendation",
+          "polarity": "positive",
+          "scope": "gift_cup_handle",
+          "conditions": [
+            "chọn cốc làm quà",
+            "tùy người nhận"
+          ],
+          "answerConstraints": [
+            "cup_advice_applies_to_cups_only",
+            "links_are_provenance_only",
+            "recipient_preferences_not_universal"
+          ],
+          "chunkId": "TV04-chunk-73a754cddb51467371a8f91b",
+          "sourceId": "TV04",
+          "locators": [
+            {
+              "elementIndex": 587
+            }
+          ]
+        }
+      ]
+    },
+    "five_elements": {
+      "rowCount": 5,
+      "rows": [
+        {
+          "entity": "Element:wood",
+          "relation": "CONTROLS",
+          "object": "Element:earth",
+          "valueJson": null,
+          "claimId": "claim-a67eeafe0fe519003ec85868",
+          "statement": "Theo quan niệm ngũ hành của PT02, Mộc khắc Thổ.",
+          "claimType": "traditional",
+          "polarity": "positive",
+          "scope": "pt02_traditional_five_elements",
+          "conditions": [
+            "quan niệm truyền thống"
+          ],
+          "answerConstraints": [
+            "illustrations_not_scientific_mechanisms",
+            "links_are_provenance_only",
+            "no_cross_source_harmonization",
+            "traditional_belief_only"
+          ],
+          "chunkId": "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e",
+          "sourceId": "PT02",
+          "locators": [
+            {
+              "elementIndex": 290
+            }
+          ]
+        },
+        {
+          "entity": "Element:wood",
+          "relation": "GENERATES",
+          "object": "Element:fire",
+          "valueJson": null,
+          "claimId": "claim-1b584b54f14f71d68e57f401",
+          "statement": "Theo quan niệm ngũ hành của PT02, Mộc sinh Hỏa.",
+          "claimType": "traditional",
+          "polarity": "positive",
+          "scope": "pt02_traditional_five_elements",
+          "conditions": [
+            "quan niệm truyền thống"
+          ],
+          "answerConstraints": [
+            "illustrations_not_scientific_mechanisms",
+            "links_are_provenance_only",
+            "no_cross_source_harmonization",
+            "traditional_belief_only"
+          ],
+          "chunkId": "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e",
+          "sourceId": "PT02",
+          "locators": [
+            {
+              "elementIndex": 279
+            }
+          ]
+        },
+        {
+          "entity": "Element:wood",
+          "relation": "HAS_COLOR_CORRESPONDENCE",
+          "object": "Color:xanh-la-cay",
+          "valueJson": null,
+          "claimId": "claim-ae36c15ddf70b7c6f791759f",
+          "statement": "PT02 ghi màu xanh lá cây cho hành Mộc (bảng màu theo hành).",
+          "claimType": "traditional",
+          "polarity": "positive",
+          "scope": "pt02_element_palette",
+          "conditions": [
+            "bảng màu theo hành",
+            "quan niệm truyền thống"
+          ],
+          "answerConstraints": [
+            "answer_only_table_columns_element_and_colour",
+            "illustrations_not_scientific_mechanisms",
+            "links_are_provenance_only",
+            "no_cross_source_harmonization",
+            "traditional_belief_only"
+          ],
+          "chunkId": "PT02-chunk-359b4279d418cf748a053bd1",
+          "sourceId": "PT02",
+          "locators": [
+            {
+              "elementIndex": 346
+            }
+          ]
+        },
+        {
+          "entity": "Element:wood",
+          "relation": "HAS_COLOR_CORRESPONDENCE",
+          "object": "Color:lam-luc",
+          "valueJson": null,
+          "claimId": "claim-bab46a664f5c5fd645e22600",
+          "statement": "PT01 ghi màu lam lục cho hành Mộc (cặp Colour/Movement).",
+          "claimType": "traditional",
+          "polarity": "positive",
+          "scope": "pt01_colour_movement",
+          "conditions": [
+            "cặp Colour/Movement",
+            "quan niệm truyền thống"
+          ],
+          "answerConstraints": [
+            "answer_only_table_rows_colour_and_movement",
+            "links_are_provenance_only",
+            "no_cross_source_harmonization",
+            "traditional_belief_only"
+          ],
+          "chunkId": "PT01-chunk-fcceeacef258f81369c2eceb",
+          "sourceId": "PT01",
+          "locators": [
+            {
+              "pdfPage": 64,
+              "printedPage": 35,
+              "blockIndex": 4
+            },
+            {
+              "pdfPage": 64,
+              "printedPage": 35,
+              "blockIndex": 4
+            }
+          ]
+        },
+        {
+          "entity": "Element:wood",
+          "relation": "HAS_COLOR_CORRESPONDENCE",
+          "object": "Color:xanh-la-cay",
+          "valueJson": null,
+          "claimId": "claim-cb8a56a874e42936756c5829",
+          "statement": "PT03 ghi màu xanh lá cây cho hành Mộc (màu bản mệnh).",
+          "claimType": "traditional",
+          "polarity": "positive",
+          "scope": "pt03_nap_am_own_element_palette",
+          "conditions": [
+            "màu bản mệnh",
+            "quan niệm truyền thống"
+          ],
+          "answerConstraints": [
+            "links_are_provenance_only",
+            "lunar_year_with_tet_boundary",
+            "no_cross_source_harmonization",
+            "no_fortune_or_destiny_inference",
+            "traditional_belief_only"
+          ],
+          "chunkId": "PT03-chunk-8c459aa65f140e3d093d123a",
+          "sourceId": "PT03",
+          "locators": [
+            {
+              "elementIndex": 1165
+            }
+          ]
+        }
+      ]
+    },
+    "trace_evidence": {
+      "rowCount": 4,
+      "rows": [
+        {
+          "entity": "CeramicType:stoneware",
+          "relation": "GUARANTEES_USE",
+          "object": "Usage:oven",
+          "valueJson": null,
+          "claimId": "claim-4ebccd41f95e35d9164f783e",
+          "statement": "Riêng việc làm từ stoneware không bảo đảm món đồ dùng được trong lò nướng.",
+          "claimType": "domain",
+          "polarity": "negative",
+          "scope": "stoneware_oven_use",
+          "conditions": [
+            "chỉ biết chất liệu stoneware"
+          ],
+          "answerConstraints": [
+            "do_not_infer_other_makers_claims",
+            "follow_product_care",
+            "links_are_provenance_only",
+            "no_clay_or_glaze_safety_inference"
+          ],
+          "chunkId": "BQ02-chunk-b6bd4393aa3d30f68d154b2b",
+          "sourceId": "BQ02",
+          "locators": [
+            {
+              "elementIndex": 332
+            }
+          ]
+        },
+        {
+          "entity": "CeramicType:stoneware",
+          "relation": "HAS_BASE_MATERIAL_OPTION",
+          "object": "Material:stoneware-clay",
+          "valueJson": null,
+          "claimId": "claim-1c2a6246401a035b81b80638",
+          "statement": "Đất stoneware là một lựa chọn nền của thân stoneware được mô tả.",
+          "claimType": "domain",
+          "polarity": "positive",
+          "scope": "stoneware_base_options",
+          "conditions": [
+            "có thể dùng đất stoneware và/hoặc fireclay"
+          ],
+          "answerConstraints": [
+            "general_ceramics_only",
+            "links_are_provenance_only",
+            "material_description_not_production_recipe",
+            "no_clay_or_glaze_safety_inference"
+          ],
+          "chunkId": "KT05-chunk-e43c8bcd280470d3351b52d9",
+          "sourceId": "KT05",
+          "locators": [
+            {
+              "pdfPage": 5,
+              "printedPage": 4,
+              "blockIndex": 14
+            }
+          ]
+        },
+        {
+          "entity": "CeramicType:stoneware",
+          "relation": "HAS_BASE_MATERIAL_OPTION",
+          "object": "Material:fireclay",
+          "valueJson": null,
+          "claimId": "claim-1de5d8902f4a5429d0fc5a0b",
+          "statement": "Fireclay là một lựa chọn nền của thân stoneware được mô tả.",
+          "claimType": "domain",
+          "polarity": "positive",
+          "scope": "stoneware_base_options",
+          "conditions": [
+            "có thể dùng đất stoneware và/hoặc fireclay"
+          ],
+          "answerConstraints": [
+            "general_ceramics_only",
+            "links_are_provenance_only",
+            "material_description_not_production_recipe",
+            "no_clay_or_glaze_safety_inference"
+          ],
+          "chunkId": "KT05-chunk-e43c8bcd280470d3351b52d9",
+          "sourceId": "KT05",
+          "locators": [
+            {
+              "pdfPage": 5,
+              "printedPage": 4,
+              "blockIndex": 14
+            }
+          ]
+        },
+        {
+          "entity": "CeramicType:stoneware",
+          "relation": "HAS_PROPERTY",
+          "object": null,
+          "valueJson": "\"Có thể dùng lò vi sóng theo hướng dẫn riêng của Ice & Dust Pottery\"",
+          "claimId": "claim-de7c7f920ebe84938d3d3073",
+          "statement": "Ice & Dust Pottery mô tả đa số cốc và đồ uống stoneware tiêu chuẩn của hãng dùng được trong lò vi sóng, trừ khi ghi chú khác.",
+          "claimType": "domain",
+          "polarity": "positive",
+          "scope": "ice_dust_standard_stoneware_microwave",
+          "conditions": [
+            "cốc hoặc đồ uống stoneware tiêu chuẩn của Ice & Dust Pottery",
+            "trừ khi hãng ghi chú khác"
+          ],
+          "answerConstraints": [
+            "do_not_infer_other_makers_claims",
+            "follow_product_care",
+            "ice_and_dust_pottery_only",
+            "links_are_provenance_only",
+            "no_clay_or_glaze_safety_inference"
+          ],
+          "chunkId": "BQ02-chunk-4dffbda94cd3af1c73675d2f",
+          "sourceId": "BQ02",
+          "locators": [
+            {
+              "elementIndex": 323
+            }
+          ]
+        }
+      ]
+    },
+    "multisource": {
+      "rowCount": 4,
+      "rows": [
+        {
+          "entity": "CeramicType:decorative-ceramics",
+          "relation": "HAS_CARE_INSTRUCTION",
+          "object": "CareAction:stable-display",
+          "valueJson": null,
+          "claimId": "claim-c9933388686a615e44f640b3",
+          "statement": "Đặt đồ gốm trang trí trên bề mặt vững khi trưng bày.",
+          "claimType": "recommendation",
+          "polarity": "positive",
+          "scope": "decorative_display_placement",
+          "conditions": [
+            "khi trưng bày đồ gốm trang trí"
+          ],
+          "answerConstraints": [
+            "decorative_ceramics_only",
+            "decorative_display_or_product_specific_care",
+            "follow_product_care",
+            "links_are_provenance_only",
+            "no_clay_or_glaze_safety_inference",
+            "recipient_preferences_not_universal",
+            "supplemental_evidence",
+            "verify_product_food_contact_and_use"
+          ],
+          "chunkId": "BQ01-chunk-def428340b21c5dd3a3c271d",
+          "sourceId": "BQ01",
+          "locators": [
+            {
+              "elementIndex": 176
+            }
+          ]
+        },
+        {
+          "entity": "CeramicType:decorative-ceramics",
+          "relation": "HAS_CARE_INSTRUCTION",
+          "object": "CareAction:stable-display",
+          "valueJson": null,
+          "claimId": "claim-c9933388686a615e44f640b3",
+          "statement": "Đặt đồ gốm trang trí trên bề mặt vững khi trưng bày.",
+          "claimType": "recommendation",
+          "polarity": "positive",
+          "scope": "decorative_display_placement",
+          "conditions": [
+            "khi trưng bày đồ gốm trang trí"
+          ],
+          "answerConstraints": [
+            "decorative_ceramics_only",
+            "decorative_display_or_product_specific_care",
+            "follow_product_care",
+            "links_are_provenance_only",
+            "no_clay_or_glaze_safety_inference",
+            "recipient_preferences_not_universal",
+            "supplemental_evidence",
+            "verify_product_food_contact_and_use"
+          ],
+          "chunkId": "TV05-chunk-ff3d6dd7a4979d65d343e820",
+          "sourceId": "TV05",
+          "locators": [
+            {
+              "elementIndex": 302
+            }
+          ]
+        },
+        {
+          "entity": "Glaze:glaze",
+          "relation": "HAS_PURPOSE",
+          "object": "Usage:decoration",
+          "valueJson": null,
+          "claimId": "claim-985ab262afb7119cd7f1e2d9",
+          "statement": "Men gốm có vai trò trang trí trên bề mặt đồ gốm.",
+          "claimType": "domain",
+          "polarity": "positive",
+          "scope": "ceramic_surface_decoration",
+          "conditions": [
+            "bề mặt đồ gốm"
+          ],
+          "answerConstraints": [
+            "aesthetic_guidance_only",
+            "commercial_editorial_not_expert_validation",
+            "do_not_infer_other_makers_claims",
+            "follow_product_care",
+            "links_are_provenance_only",
+            "no_clay_or_glaze_safety_inference"
+          ],
+          "chunkId": "BQ02-chunk-005b07e87f124b376eb0b6b0",
+          "sourceId": "BQ02",
+          "locators": [
+            {
+              "elementIndex": 360
+            }
+          ]
+        },
+        {
+          "entity": "Glaze:glaze",
+          "relation": "HAS_PURPOSE",
+          "object": "Usage:decoration",
+          "valueJson": null,
+          "claimId": "claim-985ab262afb7119cd7f1e2d9",
+          "statement": "Men gốm có vai trò trang trí trên bề mặt đồ gốm.",
+          "claimType": "domain",
+          "polarity": "positive",
+          "scope": "ceramic_surface_decoration",
+          "conditions": [
+            "bề mặt đồ gốm"
+          ],
+          "answerConstraints": [
+            "aesthetic_guidance_only",
+            "commercial_editorial_not_expert_validation",
+            "do_not_infer_other_makers_claims",
+            "follow_product_care",
+            "links_are_provenance_only",
+            "no_clay_or_glaze_safety_inference"
+          ],
+          "chunkId": "KT06-chunk-ba5aaa5d88da31a51304c997",
+          "sourceId": "KT06",
+          "locators": [
+            {
+              "elementIndex": 579
+            }
+          ]
+        }
+      ]
+    },
+    "nap_am_chain": {
+      "rowCount": 4,
+      "rows": [
+        {
+          "entity": "CanChi:giap-ty",
+          "napAm": "NapAm:hai-trung-kim",
+          "element": "Element:metal",
+          "relation": "HAS_ELEMENT",
+          "claimId": "claim-4c8635e8433a239654811ca4",
+          "statement": "Theo PT03, Nạp Âm Hải Trung Kim thuộc hành Kim.",
+          "conditions": [
+            "không áp dụng cho cung mệnh",
+            "mốc mùng 1 Tết",
+            "theo phương pháp truyền thống của PT03"
+          ],
+          "answerConstraints": [
+            "links_are_provenance_only",
+            "lunar_year_with_tet_boundary",
+            "no_cross_source_harmonization",
+            "no_fortune_or_destiny_inference",
+            "traditional_belief_only"
+          ],
+          "scope": "pt03_nap_am_element",
+          "chunkId": "PT03-chunk-c182f0d83c61a0e77d9618fa",
+          "sourceId": "PT03",
+          "locators": [
+            {
+              "elementIndex": 664
+            }
+          ]
+        },
+        {
+          "entity": "CanChi:giap-ty",
+          "napAm": "NapAm:hai-trung-kim",
+          "element": "Element:metal",
+          "relation": "HAS_ELEMENT",
+          "claimId": "claim-4c8635e8433a239654811ca4",
+          "statement": "Theo PT03, Nạp Âm Hải Trung Kim thuộc hành Kim.",
+          "conditions": [
+            "không áp dụng cho cung mệnh",
+            "mốc mùng 1 Tết",
+            "theo phương pháp truyền thống của PT03"
+          ],
+          "answerConstraints": [
+            "links_are_provenance_only",
+            "lunar_year_with_tet_boundary",
+            "no_cross_source_harmonization",
+            "no_fortune_or_destiny_inference",
+            "traditional_belief_only"
+          ],
+          "scope": "pt03_nap_am_element",
+          "chunkId": "PT03-chunk-ca856bcf2d59c25a926bd8a8",
+          "sourceId": "PT03",
+          "locators": [
+            {
+              "elementIndex": 664
+            }
+          ]
+        },
+        {
+          "entity": "CanChi:giap-ty",
+          "napAm": "NapAm:hai-trung-kim",
+          "element": "Element:metal",
+          "relation": "HAS_ELEMENT",
+          "claimId": "claim-4c8635e8433a239654811ca4",
+          "statement": "Theo PT03, Nạp Âm Hải Trung Kim thuộc hành Kim.",
+          "conditions": [
+            "không áp dụng cho cung mệnh",
+            "mốc mùng 1 Tết",
+            "theo phương pháp truyền thống của PT03"
+          ],
+          "answerConstraints": [
+            "links_are_provenance_only",
+            "lunar_year_with_tet_boundary",
+            "no_cross_source_harmonization",
+            "no_fortune_or_destiny_inference",
+            "traditional_belief_only"
+          ],
+          "scope": "pt03_nap_am_element",
+          "chunkId": "PT03-chunk-d4ffc828940a6a7365cbd3ea",
+          "sourceId": "PT03",
+          "locators": [
+            {
+              "elementIndex": 1165
+            }
+          ]
+        },
+        {
+          "entity": "CanChi:giap-ty",
+          "napAm": "NapAm:hai-trung-kim",
+          "element": "Element:metal",
+          "relation": "HAS_NAP_AM",
+          "claimId": "claim-b5d2c2b736698f2041be5ace",
+          "statement": "Theo bảng PT03, Can Chi Giáp Tý mang Nạp Âm Hải Trung Kim.",
+          "conditions": [
+            "không áp dụng cho cung mệnh",
+            "mốc mùng 1 Tết",
+            "theo phương pháp truyền thống của PT03"
+          ],
+          "answerConstraints": [
+            "links_are_provenance_only",
+            "lunar_year_with_tet_boundary",
+            "no_cross_source_harmonization",
+            "no_fortune_or_destiny_inference",
+            "traditional_belief_only"
+          ],
+          "scope": "pt03_nap_am_cycle",
+          "chunkId": "PT03-chunk-ca856bcf2d59c25a926bd8a8",
+          "sourceId": "PT03",
+          "locators": [
+            {
+              "elementIndex": 664
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

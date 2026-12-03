@@ -1,0 +1,6 @@
+# Install the CPU build of PyTorch 2.15.0 for the target Python/platform.
+-r requirements.txt
+transformers==5.22.2
+huggingface-hub==1.33.0
+fastapi==0.139.2
+uvicorn==0.49.0

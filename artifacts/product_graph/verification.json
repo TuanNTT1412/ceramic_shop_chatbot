@@ -1,0 +1,282 @@
+{
+  "status": "passed",
+  "domainVersion": "kg-v1-3316b40e76112304ccd0",
+  "namespace": "ceramic_shop_chatbot_product",
+  "domainBefore": {
+    "nodes": 511,
+    "relationships": 811,
+    "sha256": "74538bbad8837ce02be18a8286d5a7fe8fc64927697ad8054a5fc26ffa3f190d"
+  },
+  "productSha256": "06e1a192cea49552183a93d2ab76a23e5677a86d0ff75dbc7937ff9439ae7ec5",
+  "domainAfter": {
+    "nodes": 511,
+    "relationships": 811,
+    "sha256": "74538bbad8837ce02be18a8286d5a7fe8fc64927697ad8054a5fc26ffa3f190d"
+  },
+  "counts": {
+    "nodes": {
+      "CPKGAttributeType": 11,
+      "CPKGAttributeValue": 42,
+      "CPKGCategory": 6,
+      "CPKGProduct": 56,
+      "CPKGProductVariant": 76
+    },
+    "relationships": {
+      "BELONGS_TO_CATEGORY": 56,
+      "BELONGS_TO_TYPE": 42,
+      "HAS_ATTRIBUTE": 417,
+      "HAS_VARIANT": 76,
+      "MAPS_TO": 28
+    }
+  },
+  "assignments": {
+    "PRODUCT": 133,
+    "VARIANT": 284
+  },
+  "mappings": 28,
+  "unmappedValues": 14,
+  "productsWithoutProductAssignments": 21,
+  "productsWithoutAnyAssignments": 21,
+  "inactiveProducts": 0,
+  "activeProductsWithProductAssignments": 35,
+  "outboxStatusReadOnly": {
+    "PENDING": 70
+  },
+  "internal": {
+    "ceramic_type": {
+      "variants": 35,
+      "examples": [
+        {
+          "productId": "023d3028-efec-857c-a078-c30db551c17e",
+          "variantId": "888b12c7-1813-8fd1-a35e-a77621301f55",
+          "productName": "Gác Muỗng Mặt Cong",
+          "variantName": "Stoneware xanh ngọc bóng",
+          "indexedIsActive": true,
+          "category": "Gốm bàn ăn"
+        },
+        {
+          "productId": "0eb64b8a-7bfd-807a-a4af-4e543eb3b367",
+          "variantId": "abf1ce82-b06e-8db1-a0a3-421e48ce1608",
+          "productName": "Ly Không Quai Mặt Trời",
+          "variantName": "Stoneware nâu bóng",
+          "indexedIsActive": true,
+          "category": "Ấm trà, cốc & ly gốm"
+        },
+        {
+          "productId": "0eb64b8a-7bfd-807a-a4af-4e543eb3b367",
+          "variantId": "daa841cb-0f18-84ca-ac19-dfd1163b335d",
+          "productName": "Ly Không Quai Mặt Trời",
+          "variantName": "Stoneware vàng mờ",
+          "indexedIsActive": true,
+          "category": "Ấm trà, cốc & ly gốm"
+        }
+      ]
+    },
+    "glaze": {
+      "variants": 5,
+      "examples": [
+        {
+          "productId": "023d3028-efec-857c-a078-c30db551c17e",
+          "variantId": "888b12c7-1813-8fd1-a35e-a77621301f55",
+          "productName": "Gác Muỗng Mặt Cong",
+          "variantName": "Stoneware xanh ngọc bóng",
+          "indexedIsActive": true,
+          "category": "Gốm bàn ăn"
+        },
+        {
+          "productId": "3992cb12-254f-8579-a290-955b24bd2b8b",
+          "variantId": "0a8a8155-d7f3-8b08-af46-8d1040da6f1a",
+          "productName": "Bát Mì Miệng Rộng",
+          "variantName": "Men ngọc xanh bóng",
+          "indexedIsActive": true,
+          "category": "Gốm bàn ăn"
+        },
+        {
+          "productId": "45b6833d-c0c8-82d6-a5cb-389f361dfbdf",
+          "variantId": "f0bb881a-ee1e-8e17-aac6-20cd0927494c",
+          "productName": "Cốc Trà Chân Thấp",
+          "variantName": "Men ngọc xanh bóng",
+          "indexedIsActive": true,
+          "category": "Ấm trà, cốc & ly gốm"
+        }
+      ]
+    },
+    "color_style_space": {
+      "variants": 2,
+      "examples": [
+        {
+          "productId": "4fc3d880-c415-8c57-a53b-7346168444c3",
+          "variantId": "8acabd36-16ac-8084-ab73-7c4e3b30c16e",
+          "productName": "Bộ trà Hiên Nhà",
+          "variantName": "Stoneware men ngọc xanh bóng",
+          "indexedIsActive": true,
+          "category": "Ấm trà, cốc & ly gốm"
+        },
+        {
+          "productId": "e3ede6fe-b8ce-836e-afa8-424261d57a10",
+          "variantId": "17a5e334-0b8d-8d65-acad-3b4e8ab47f78",
+          "productName": "Bình hoa Vai Tròn",
+          "variantName": "Men ngọc xanh bóng",
+          "indexedIsActive": true,
+          "category": "Bình Hoa & Lộc Bình Phong Thủy"
+        }
+      ]
+    },
+    "same_variant": {
+      "variants": 1,
+      "examples": [
+        {
+          "productId": "e3ede6fe-b8ce-836e-afa8-424261d57a10",
+          "variantId": "17a5e334-0b8d-8d65-acad-3b4e8ab47f78",
+          "productName": "Bình hoa Vai Tròn",
+          "variantName": "Men ngọc xanh bóng",
+          "indexedIsActive": true,
+          "category": "Bình Hoa & Lộc Bình Phong Thủy"
+        }
+      ]
+    },
+    "must_not_mix_variants": {
+      "variants": 0,
+      "examples": []
+    },
+    "unmapped_value": {
+      "variants": 5,
+      "examples": [
+        {
+          "productId": "108709d1-0a88-8d43-ab49-bf4ca4fa0930",
+          "variantId": "efb78748-5899-8c75-a863-4a7cb643ddd8",
+          "productName": "Bộ trà Viền Lam",
+          "variantName": "Sứ nền trắng viền lam",
+          "indexedIsActive": true,
+          "category": "Ấm trà, cốc & ly gốm"
+        },
+        {
+          "productId": "3e415b72-1892-8b26-a54b-9ec759e22419",
+          "variantId": "5153f486-e62b-8cc1-a4a0-e6c77cf19a05",
+          "productName": "Ly Quai Sọc Lam",
+          "variantName": "Sứ nền trắng sọc lam",
+          "indexedIsActive": true,
+          "category": "Ấm trà, cốc & ly gốm"
+        },
+        {
+          "productId": "49ce1256-3ebb-84f5-ac71-97bfe425b31d",
+          "variantId": "c277b9bb-7d36-86ba-a478-b64a5fdf0c5f",
+          "productName": "Hũ Trưng Bày Cổ Ngắn",
+          "variantName": "Sứ nền trắng họa tiết lam",
+          "indexedIsActive": true,
+          "category": "Gốm trang trí & phụ kiện"
+        }
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "entityId": "CeramicType:stoneware",
+      "entityRole": "SUBJECT",
+      "claimId": "claim-1c2a6246401a035b81b80638",
+      "predicate": "HAS_BASE_MATERIAL_OPTION",
+      "polarity": "positive",
+      "scope": "stoneware_base_options",
+      "conditions": [
+        "có thể dùng đất stoneware và/hoặc fireclay"
+      ],
+      "answerConstraints": [
+        "general_ceramics_only",
+        "links_are_provenance_only",
+        "material_description_not_production_recipe",
+        "no_clay_or_glaze_safety_inference"
+      ],
+      "chunkId": "KT05-chunk-e43c8bcd280470d3351b52d9",
+      "sourceId": "KT05",
+      "locators": "[{\"blockIndex\":14,\"boundingBox\":[396.0,334.646,554.991,601.849],\"pdfPage\":5,\"printedPage\":4,\"textLocations\":[{\"boundingBox\":[405.0,334.646,554.99,346.5],\"rawBlockIndex\":2,\"rawLineIndex\":0},{\"boundingBox\":[396.0,349.646,554.959,361.5],\"rawBlockIndex\":2,\"rawLineIndex\":1},{\"boundingBox\":[396.0,364.646,554.991,376.5],\"rawBlockIndex\":2,\"rawLineIndex\":2},{\"boundingBox\":[396.0,379.65,554.959,391.504],\"rawBlockIndex\":2,\"rawLineIndex\":3},{\"boundingBox\":[396.0,394.646,554.959,406.5],\"rawBlockIndex\":2,\"rawLineIndex\":4},{\"boundingBox\":[396.0,409.646,554.97,421.5],\"rawBlockIndex\":2,\"rawLineIndex\":5},{\"boundingBox\":[396.0,424.646,552.0,436.5],\"rawBlockIndex\":2,\"rawLineIndex\":6},{\"boundingBox\":[396.0,439.646,554.98,451.5],\"rawBlockIndex\":2,\"rawLineIndex\":7},{\"boundingBox\":[396.0,454.65,554.959,466.504],\"rawBlockIndex\":2,\"rawLineIndex\":8},{\"boundingBox\":[396.0,469.646,554.948,481.5],\"rawBlockIndex\":2,\"rawLineIndex\":9},{\"boundingBox\":[396.0,484.646,554.959,496.5],\"rawBlockIndex\":2,\"rawLineIndex\":10},{\"boundingBox\":[396.0,499.65,554.981,511.504],\"rawBlockIndex\":2,\"rawLineIndex\":11},{\"boundingBox\":[396.0,514.645,554.988,527.046],\"rawBlockIndex\":2,\"rawLineIndex\":12},{\"boundingBox\":[396.0,529.645,554.959,541.5],\"rawBlockIndex\":2,\"rawLineIndex\":13},{\"boundingBox\":[396.0,544.645,554.97,556.5],\"rawBlockIndex\":2,\"rawLineIndex\":14},{\"boundingBox\":[396.0,559.645,554.959,571.5],\"rawBlockIndex\":2,\"rawLineIndex\":15},{\"boundingBox\":[396.0,574.645,554.991,586.5],\"rawBlockIndex\":2,\"rawLineIndex\":16},{\"boundingBox\":[396.0,588.301,519.574,601.849],\"rawBlockIndex\":2,\"rawLineIndex\":17}]}]"
+    },
+    {
+      "entityId": "CeramicType:stoneware",
+      "entityRole": "SUBJECT",
+      "claimId": "claim-1de5d8902f4a5429d0fc5a0b",
+      "predicate": "HAS_BASE_MATERIAL_OPTION",
+      "polarity": "positive",
+      "scope": "stoneware_base_options",
+      "conditions": [
+        "có thể dùng đất stoneware và/hoặc fireclay"
+      ],
+      "answerConstraints": [
+        "general_ceramics_only",
+        "links_are_provenance_only",
+        "material_description_not_production_recipe",
+        "no_clay_or_glaze_safety_inference"
+      ],
+      "chunkId": "KT05-chunk-e43c8bcd280470d3351b52d9",
+      "sourceId": "KT05",
+      "locators": "[{\"blockIndex\":14,\"boundingBox\":[396.0,334.646,554.991,601.849],\"pdfPage\":5,\"printedPage\":4,\"textLocations\":[{\"boundingBox\":[405.0,334.646,554.99,346.5],\"rawBlockIndex\":2,\"rawLineIndex\":0},{\"boundingBox\":[396.0,349.646,554.959,361.5],\"rawBlockIndex\":2,\"rawLineIndex\":1},{\"boundingBox\":[396.0,364.646,554.991,376.5],\"rawBlockIndex\":2,\"rawLineIndex\":2},{\"boundingBox\":[396.0,379.65,554.959,391.504],\"rawBlockIndex\":2,\"rawLineIndex\":3},{\"boundingBox\":[396.0,394.646,554.959,406.5],\"rawBlockIndex\":2,\"rawLineIndex\":4},{\"boundingBox\":[396.0,409.646,554.97,421.5],\"rawBlockIndex\":2,\"rawLineIndex\":5},{\"boundingBox\":[396.0,424.646,552.0,436.5],\"rawBlockIndex\":2,\"rawLineIndex\":6},{\"boundingBox\":[396.0,439.646,554.98,451.5],\"rawBlockIndex\":2,\"rawLineIndex\":7},{\"boundingBox\":[396.0,454.65,554.959,466.504],\"rawBlockIndex\":2,\"rawLineIndex\":8},{\"boundingBox\":[396.0,469.646,554.948,481.5],\"rawBlockIndex\":2,\"rawLineIndex\":9},{\"boundingBox\":[396.0,484.646,554.959,496.5],\"rawBlockIndex\":2,\"rawLineIndex\":10},{\"boundingBox\":[396.0,499.65,554.981,511.504],\"rawBlockIndex\":2,\"rawLineIndex\":11},{\"boundingBox\":[396.0,514.645,554.988,527.046],\"rawBlockIndex\":2,\"rawLineIndex\":12},{\"boundingBox\":[396.0,529.645,554.959,541.5],\"rawBlockIndex\":2,\"rawLineIndex\":13},{\"boundingBox\":[396.0,544.645,554.97,556.5],\"rawBlockIndex\":2,\"rawLineIndex\":14},{\"boundingBox\":[396.0,559.645,554.959,571.5],\"rawBlockIndex\":2,\"rawLineIndex\":15},{\"boundingBox\":[396.0,574.645,554.991,586.5],\"rawBlockIndex\":2,\"rawLineIndex\":16},{\"boundingBox\":[396.0,588.301,519.574,601.849],\"rawBlockIndex\":2,\"rawLineIndex\":17}]}]"
+    },
+    {
+      "entityId": "CeramicType:stoneware",
+      "entityRole": "SUBJECT",
+      "claimId": "claim-4ebccd41f95e35d9164f783e",
+      "predicate": "GUARANTEES_USE",
+      "polarity": "negative",
+      "scope": "stoneware_oven_use",
+      "conditions": [
+        "chỉ biết chất liệu stoneware"
+      ],
+      "answerConstraints": [
+        "do_not_infer_other_makers_claims",
+        "follow_product_care",
+        "links_are_provenance_only",
+        "no_clay_or_glaze_safety_inference"
+      ],
+      "chunkId": "BQ02-chunk-b6bd4393aa3d30f68d154b2b",
+      "sourceId": "BQ02",
+      "locators": "[{\"elementIndex\":332,\"selector\":\"html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(3) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(23)\",\"tag\":\"p\"}]"
+    }
+  ],
+  "customer": {
+    "internalCandidatePairs": 76,
+    "availablePairs": 73,
+    "availableProducts": 56,
+    "glazeMenNgocAvailablePairs": 5
+  },
+  "import": {
+    "changes": {
+      "nodes_created": 191,
+      "relationships_created": 619,
+      "nodes_deleted": 0,
+      "relationships_deleted": 0,
+      "properties_set": 1980
+    },
+    "productSha256": "06e1a192cea49552183a93d2ab76a23e5677a86d0ff75dbc7937ff9439ae7ec5",
+    "domain": {
+      "nodes": 511,
+      "relationships": 811,
+      "sha256": "74538bbad8837ce02be18a8286d5a7fe8fc64927697ad8054a5fc26ffa3f190d"
+    }
+  },
+  "repeat": {
+    "changes": {
+      "nodes_created": 0,
+      "relationships_created": 0,
+      "nodes_deleted": 0,
+      "relationships_deleted": 0,
+      "properties_set": 0
+    },
+    "productSha256": "06e1a192cea49552183a93d2ab76a23e5677a86d0ff75dbc7937ff9439ae7ec5",
+    "domain": {
+      "nodes": 511,
+      "relationships": 811,
+      "sha256": "74538bbad8837ce02be18a8286d5a7fe8fc64927697ad8054a5fc26ffa3f190d"
+    }
+  },
+  "documentedCypher": [
+    {
+      "p.name": "Bình hoa Vai Tròn",
+      "v.variantName": "Men ngọc xanh bóng"
+    }
+  ],
+  "tests": {
+    "passed": 43,
+    "failed": 0,
+    "skipped": 0,
+    "productGraph": 4
+  }
+}

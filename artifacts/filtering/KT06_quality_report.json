@@ -1,0 +1,55 @@
+{
+  "sourceId": "KT06",
+  "format": "html",
+  "status": "passed",
+  "topics": [
+    "K01"
+  ],
+  "inputRecords": 31,
+  "outputDecisions": 38,
+  "splitParents": 6,
+  "counts": {
+    "SELECTED": 13,
+    "HOLD": 8,
+    "EXCLUDED": 17
+  },
+  "reasonCounts": {
+    "consumer_basics": 13,
+    "context_only": 10,
+    "editorial_filler": 2,
+    "mixed_or_advanced": 2,
+    "specialized_production": 5,
+    "uncertain_claim": 6
+  },
+  "selectedCoverage": {
+    "glaze_basics": 13
+  },
+  "tables": [],
+  "policyVersion": 3,
+  "policySha256": "d612348d48bcb413db253a4b88dcad831a05befecbc1dac0a62c1ff0beb81d92",
+  "inputs": {
+    "rawSha256": "ef7a0b7c28e5bf61a46ce208e769d243d3999097b617560fddfef7ed1193a638",
+    "extractedSha256": "89f4454997fb674a6abfb27c2ad66c3bb42cb41df998f1ad9898304594857594",
+    "extractionOutputSha256": {
+      "extracted.jsonl": "89f4454997fb674a6abfb27c2ad66c3bb42cb41df998f1ad9898304594857594",
+      "readable.md": "abecea108c9313872624e0f33bc3ed8e9ce42c1d5b28d3949fb114884f1dd955",
+      "manifest.json": "4f53801d2f12a0a683cf143f65d718d91158010faf843857bba002ef171f6e0b",
+      "KT06_quality_report.json": "67f5747b98f12ea9e280d5599526b6dcd3dac49dc9a931d10185d61741e04927"
+    },
+    "cleanedSha256": "4919838612c60ae4bb82d951f922388db4be560c1670b8e79347259f8699bbd9"
+  },
+  "checks": {
+    "allParentsAccountedFor": true,
+    "unchangedRawAndExtraction": true,
+    "provenance": true,
+    "selectedContextDependencies": true,
+    "tablesPreserved": true,
+    "jsonlRoundTrip": true
+  },
+  "outputSha256": {
+    "selected.jsonl": "5e051ed4dd2a3d36d1530ee3e901726f21465c953d35fd1882b264fb0fc6dd48",
+    "hold.jsonl": "bc1be526aa223c2d03740842e6493391c377ff319fdf920a21415f52f78beacd",
+    "excluded.jsonl": "c8b85c6b3b4a9bb5c600d961897794df76c7c4d10cd47cf4c63a2480efefe94b",
+    "selected-readable.md": "007c0730b0e2a0e910c6b21ca62e822a8728bee3b3acd53745c760d1c39bbe94"
+  }
+}

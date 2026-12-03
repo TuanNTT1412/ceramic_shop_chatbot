@@ -1,0 +1,35 @@
+{
+  "sourceId": "PT02",
+  "format": "html",
+  "status": "passed",
+  "inputRecords": 35,
+  "outputRecords": 35,
+  "layoutSuppressedRecords": 0,
+  "duplicateCandidates": 0,
+  "actions": {
+    "normalize_whitespace": 1
+  },
+  "extractionFlags": {},
+  "flagDispositions": {},
+  "htmlExtractionWarnings": [],
+  "checks": {
+    "rawAndExtractionUnchanged": true,
+    "allRecordsAccountedFor": true,
+    "tableGeometryPreserved": true,
+    "jsonlRoundTrip": true
+  },
+  "inputs": {
+    "rawSha256": "06a25cbcd339ea587ed676c7de116ba133cb39c76a9df53b5cfdeb3ed6f614e7",
+    "extractedSha256": "dba6f0550e0985d6b06cd3bb4b5c0a0b946abf2bb1622e8f9486e78be7befc1a",
+    "extractionOutputSha256": {
+      "extracted.jsonl": "dba6f0550e0985d6b06cd3bb4b5c0a0b946abf2bb1622e8f9486e78be7befc1a",
+      "readable.md": "b2895170a098ea280859badd642c369d9540db9bd6f7e083cc83f389885565c2",
+      "manifest.json": "761f7a8e2c17a83e494f8bfb1af55ce1f608baf7312fb4bf1a6e2f0433c19be9",
+      "PT02_quality_report.json": "ec3d5c2a560dbb5a953b51ad302cbee14f8934346a56033fc2f59c8a8c05d1bf"
+    }
+  },
+  "outputSha256": {
+    "cleaned.jsonl": "6b0da1743e11ed4687f9545bd8858aa578446a3de082e52f126892d315965433",
+    "readable.md": "3e1fd58f5002db3abdebb5b80d33e217fabc4ae114729218ffe5d7da1333b8db"
+  }
+}

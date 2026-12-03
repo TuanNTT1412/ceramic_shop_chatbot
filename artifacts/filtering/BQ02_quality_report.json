@@ -1,0 +1,62 @@
+{
+  "sourceId": "BQ02",
+  "format": "html",
+  "status": "passed",
+  "topics": [
+    "K02"
+  ],
+  "inputRecords": 167,
+  "outputDecisions": 168,
+  "splitParents": 1,
+  "counts": {
+    "SELECTED": 44,
+    "HOLD": 20,
+    "EXCLUDED": 104
+  },
+  "reasonCounts": {
+    "advanced_restoration": 16,
+    "brand_care": 2,
+    "care_conditions": 28,
+    "commercial_content": 17,
+    "context_only": 6,
+    "editorial_filler": 50,
+    "safety_boundaries": 14,
+    "source_condition_unclear": 8,
+    "store_policy": 15,
+    "uncertain_claim": 12
+  },
+  "selectedCoverage": {
+    "appliances_and_maker_scope": 11,
+    "common_defects": 25,
+    "food_contact_constraints": 12,
+    "handling_and_thermal_shock": 4
+  },
+  "tables": [],
+  "policyVersion": 3,
+  "policySha256": "bc7cefb349c1759dc60ea475ebdcab87d085bd24dbb511f638590a11054e8483",
+  "inputs": {
+    "rawSha256": "9d7b8f4ecece2bedbebef194f7dd1d86c8b95485f093a7842c34c0eb482ad38e",
+    "extractedSha256": "9f1000f1e5a730783492098044501c9da2eb5472544048769f22d16914ce6661",
+    "extractionOutputSha256": {
+      "extracted.jsonl": "9f1000f1e5a730783492098044501c9da2eb5472544048769f22d16914ce6661",
+      "readable.md": "c05c8838eb314f1ab0a87007b4336216e43e2b1305154e96efcd2b3f8c81b7da",
+      "manifest.json": "fc614c5718685d6a5a133cebfafbcc6383d712155051d41a5b024a6b312fcc43",
+      "BQ02_quality_report.json": "3d334f18a5406e285fdc56e969fff164b7afb366eec7600063d5f077ab6b109d"
+    },
+    "cleanedSha256": "ba8afc0db6e207df1fb4e466a2e6972d8c6a8f1b085aeda1f6387bf4602165a4"
+  },
+  "checks": {
+    "allParentsAccountedFor": true,
+    "unchangedRawAndExtraction": true,
+    "provenance": true,
+    "selectedContextDependencies": true,
+    "tablesPreserved": true,
+    "jsonlRoundTrip": true
+  },
+  "outputSha256": {
+    "selected.jsonl": "e97750eae965a3238e44d43998babde8b8a1d71fbd1353c40ad85a2fbe9360a1",
+    "hold.jsonl": "08e3a8442d4f2520e316f5ad6505966b18e6cb3a2f843a2dec8dea630abe86f4",
+    "excluded.jsonl": "85d00bd54436d57072684056f7114edefe4eb9d29f951a03c5154f722b5fce70",
+    "selected-readable.md": "5f4ad0a610047fe5058b35b39bc202662874bcd1964094532fc2cfad0145ee00"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "before": {
+    "PENDING": 70
+  },
+  "after": {
+    "PROCESSED": 70
+  },
+  "catalog": {
+    "nodes": {
+      "CPKGAttributeType": 11,
+      "CPKGAttributeValue": 42,
+      "CPKGCategory": 6,
+      "CPKGProduct": 56,
+      "CPKGProductVariant": 76
+    },
+    "relationships": {
+      "BELONGS_TO_CATEGORY": 56,
+      "BELONGS_TO_TYPE": 42,
+      "HAS_ATTRIBUTE": 417,
+      "HAS_VARIANT": 76,
+      "MAPS_TO": 28
+    }
+  },
+  "productSha256": "06e1a192cea49552183a93d2ab76a23e5677a86d0ff75dbc7937ff9439ae7ec5",
+  "domain": {
+    "nodes": 511,
+    "relationships": 811,
+    "sha256": "74538bbad8837ce02be18a8286d5a7fe8fc64927697ad8054a5fc26ffa3f190d"
+  },
+  "neo4jTotalNodes": 738,
+  "neo4jTotalRelationships": 1430,
+  "syncMetadataNodes": 36,
+  "aggregateVersionsVerified": 35,
+  "successfulGraphTransactions": 70,
+  "attempts": {
+    "1": 70
+  },
+  "isolatedTests": {
+    "chatbot": 47,
+    "backend": 5
+  }
+}

@@ -1,0 +1,532 @@
+{
+  "duplicate": [
+    {
+      "claimId": "claim-05c3b52ac22dd619983cae6a",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-1ab341e6efa3915563641517",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-1adae48127fc428fe08fa6b8",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-21747ae472fbb39150dd45a4",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-230f33c8a65739b80059f21f",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-26d3a67388e7ab5aae90fe10",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-3095b074cdc9c5015667cb3e",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-3984acd20f208faf6db9ad68",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-47660a6e6605d61f3e89b05c",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-48215d8a8d9dd7115c6ca37f",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-4c8635e8433a239654811ca4",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-67120b0cdac86968812566f2",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-6c4ddaa3c4ee4393dd4c90bb",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-76a497e3191dce5c4cf4a532",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-848fbc5f30e6ad998c631072",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-9830b24ce4fa65be694d18a4",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-985ab262afb7119cd7f1e2d9",
+      "sources": [
+        "BQ02",
+        "KT06"
+      ],
+      "candidateCount": 2,
+      "evidenceCount": 2
+    },
+    {
+      "claimId": "claim-a4cf32eb6995e3a8f91aaf9d",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-a6d716cf55da9c30bc3baa3e",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-a92d86e0758fe5f3756137f4",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-bf0d817fba754dd2ec955240",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-c7ae7e41f040e3dd071c1b82",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-c9933388686a615e44f640b3",
+      "sources": [
+        "BQ01",
+        "TV05"
+      ],
+      "candidateCount": 2,
+      "evidenceCount": 2
+    },
+    {
+      "claimId": "claim-cf386e3803801c96ee0c8116",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-d1c69542d47846f6126662ed",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-d57efd915fe081afade8ce88",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-d608ddd33d3f678803e9bf52",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-e0c9b22e2a303a9bde9dcfa3",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-e7358dbf0e6a6f24de3ccf5c",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-e92219ed346d782635767341",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-f9273dbcbbe03775837ba095",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    },
+    {
+      "claimId": "claim-ff01baaaeea9b0e9aedb10d9",
+      "sources": [
+        "PT03"
+      ],
+      "candidateCount": 3,
+      "evidenceCount": 3
+    }
+  ],
+  "alias": {
+    "approvedForms": 34,
+    "entitiesWithAliases": 30
+  },
+  "complementary": {
+    "independentlyScopedPalettes": {
+      "Element:earth": {
+        "PT01": [
+          "Color:vang"
+        ],
+        "PT02": [
+          "Color:nau",
+          "Color:vang"
+        ],
+        "PT03": [
+          "Color:nau-dat",
+          "Color:vang"
+        ]
+      },
+      "Element:fire": {
+        "PT01": [
+          "Color:do"
+        ],
+        "PT02": [
+          "Color:cam",
+          "Color:do",
+          "Color:hong",
+          "Color:tim"
+        ],
+        "PT03": [
+          "Color:cam",
+          "Color:do",
+          "Color:hong",
+          "Color:tim"
+        ]
+      },
+      "Element:metal": {
+        "PT01": [
+          "Color:trang"
+        ],
+        "PT02": [
+          "Color:bac",
+          "Color:trang",
+          "Color:xam"
+        ],
+        "PT03": [
+          "Color:anh-kim",
+          "Color:ghi",
+          "Color:trang",
+          "Color:xam"
+        ]
+      },
+      "Element:water": {
+        "PT01": [
+          "Color:den"
+        ],
+        "PT02": [
+          "Color:den",
+          "Color:xanh-da-troi"
+        ],
+        "PT03": [
+          "Color:den",
+          "Color:xanh-nuoc-bien"
+        ]
+      },
+      "Element:wood": {
+        "PT01": [
+          "Color:lam-luc"
+        ],
+        "PT02": [
+          "Color:xanh-la-cay"
+        ],
+        "PT03": [
+          "Color:xanh-la-cay"
+        ]
+      }
+    },
+    "decision": "retain_each_palette"
+  },
+  "differentScope": [
+    {
+      "claimIds": [
+        "claim-16e7b20f9230757a237c16f9",
+        "claim-58d583bc537c313c7d123b6f",
+        "claim-73586c54ca75daddfa8b8790"
+      ],
+      "sources": [
+        "PT01",
+        "PT02",
+        "PT03"
+      ],
+      "scopes": [
+        "pt01_colour_movement",
+        "pt02_element_palette",
+        "pt03_nap_am_own_element_palette"
+      ],
+      "decision": "keep_separate"
+    },
+    {
+      "claimIds": [
+        "claim-1f2252598cb65a7f5e72986c",
+        "claim-6580bf7c0db813588603ed3d",
+        "claim-acb3b6d5a50dff70a0615272"
+      ],
+      "sources": [
+        "PT01",
+        "PT02",
+        "PT03"
+      ],
+      "scopes": [
+        "pt01_colour_movement",
+        "pt02_element_palette",
+        "pt03_nap_am_own_element_palette"
+      ],
+      "decision": "keep_separate"
+    },
+    {
+      "claimIds": [
+        "claim-1fe3ae3b5abed1c98bc00dea",
+        "claim-8f367853aa82a50580090409"
+      ],
+      "sources": [
+        "PT02",
+        "PT03"
+      ],
+      "scopes": [
+        "pt02_element_palette",
+        "pt03_nap_am_own_element_palette"
+      ],
+      "decision": "keep_separate"
+    },
+    {
+      "claimIds": [
+        "claim-21666de312e76c98783a0586",
+        "claim-25135aced0374f99b28bb553",
+        "claim-8aab9a036784908892d7b065"
+      ],
+      "sources": [
+        "PT01",
+        "PT02",
+        "PT03"
+      ],
+      "scopes": [
+        "pt01_colour_movement",
+        "pt02_element_palette",
+        "pt03_nap_am_own_element_palette"
+      ],
+      "decision": "keep_separate"
+    },
+    {
+      "claimIds": [
+        "claim-2b176924bde59fce0620338a",
+        "claim-549ed369af127c0ea2984734"
+      ],
+      "sources": [
+        "PT02",
+        "PT03"
+      ],
+      "scopes": [
+        "pt02_element_palette",
+        "pt03_nap_am_own_element_palette"
+      ],
+      "decision": "keep_separate"
+    },
+    {
+      "claimIds": [
+        "claim-35fbfcb4ec81ce13346d1467",
+        "claim-f98d85d294f5c223b32e9fd3"
+      ],
+      "sources": [
+        "PT02",
+        "PT03"
+      ],
+      "scopes": [
+        "pt02_element_palette",
+        "pt03_nap_am_own_element_palette"
+      ],
+      "decision": "keep_separate"
+    },
+    {
+      "claimIds": [
+        "claim-68a6dc8554f6e9fc1de15a1f",
+        "claim-8b0f3d888bbaff29546cebb4"
+      ],
+      "sources": [
+        "PT02",
+        "PT03"
+      ],
+      "scopes": [
+        "pt02_element_palette",
+        "pt03_nap_am_own_element_palette"
+      ],
+      "decision": "keep_separate"
+    },
+    {
+      "claimIds": [
+        "claim-ae36c15ddf70b7c6f791759f",
+        "claim-cb8a56a874e42936756c5829"
+      ],
+      "sources": [
+        "PT02",
+        "PT03"
+      ],
+      "scopes": [
+        "pt02_element_palette",
+        "pt03_nap_am_own_element_palette"
+      ],
+      "decision": "keep_separate"
+    },
+    {
+      "claimIds": [
+        "claim-c121059243ff264dff271dc9",
+        "claim-c14366bd9d7f6bdf3bda67ca",
+        "claim-c39c027fa90f65652c76d619"
+      ],
+      "sources": [
+        "PT01",
+        "PT02",
+        "PT03"
+      ],
+      "scopes": [
+        "pt01_colour_movement",
+        "pt02_element_palette",
+        "pt03_nap_am_own_element_palette"
+      ],
+      "decision": "keep_separate"
+    },
+    {
+      "claimIds": [
+        "claim-ccb8f0595e0884e4503b37f3",
+        "claim-d297ac3e8799a96342540a55"
+      ],
+      "sources": [
+        "KT06",
+        "TV01"
+      ],
+      "scopes": [
+        "modern_decorative_glaze",
+        "modern_vase_glaze"
+      ],
+      "decision": "keep_separate"
+    }
+  ],
+  "inconsistency": [],
+  "unresolved": [
+    {
+      "term": "sành",
+      "target": "CeramicType:stoneware",
+      "decision": "Unresolved",
+      "reason": "KT05 dùng thuật ngữ tiếng Anh. Corpus duyệt chưa gắn sành với stoneware bằng định nghĩa tương đương."
+    },
+    {
+      "term": "gốm đất nung",
+      "target": "CeramicType:earthenware",
+      "decision": "Unresolved",
+      "reason": "Tạm giữ nhãn tiếng Anh vì phạm vi sử dụng của thuật ngữ tiếng Việt có thể rộng hơn."
+    },
+    {
+      "term": "reactive glazes",
+      "target": "Glaze:reactive-firing-glaze",
+      "decision": "Unresolved",
+      "reason": "TV03 #46 mô tả nhóm hiệu ứng, KT06 mô tả men hỏa biến. Chưa đủ căn cứ hợp nhất hai phạm vi."
+    },
+    {
+      "term": "men ngọc lục bảo",
+      "target": "Glaze:men-ngoc",
+      "decision": "Unresolved",
+      "reason": "TV01 #27 dùng tên màu men trong tư vấn bình hoa. KT06 #22 mô tả men ngọc trong mục riêng."
+    }
+  ]
+}

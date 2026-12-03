@@ -1,0 +1,1363 @@
+{
+  "version": 3,
+  "reasons": {
+    "consumer_basics": "Kiến thức phổ thông phù hợp mục đích mua sắm trong phạm vi đã chỉ rõ.",
+    "care_conditions": "Hướng dẫn chăm sóc có điều kiện áp dụng hoặc kiểm tra theo sản phẩm.",
+    "brand_care": "Hướng dẫn của nhà sản xuất dành riêng cho nhóm đồ gốm được nêu trong nguồn.",
+    "safety_boundaries": "Giữ cảnh báo và điều kiện của nguồn về công năng, tiếp xúc thực phẩm hoặc thiết bị.",
+    "style_guidance": "Gợi ý thẩm mỹ tham khảo trong bối cảnh và loại sản phẩm của nguồn.",
+    "gift_and_use": "Tiêu chí chọn theo người nhận, công dụng, không gian hoặc sở thích.",
+    "traditional_framework": "Khái niệm, bảng hoặc quy ước tra cứu theo quan niệm truyền thống của nguồn.",
+    "scoped_table": "Bảng nguyên vẹn. Chỉ dùng các hàng hay cột đã giới hạn trong answerConstraints.",
+    "uncertain_claim": "Phát biểu thương mại, độ an toàn hoặc đặc tính cần xác minh thêm.",
+    "source_condition_unclear": "Điều kiện áp dụng hoặc bối cảnh chưa đủ rõ để dùng riêng.",
+    "inconsistent_year_wording": "Nguồn gọi cột năm là dương lịch ở đoạn này nhưng hướng dẫn lấy Tết âm lịch làm mốc. Giữ nguyên để rà soát.",
+    "mixed_commercial_table": "Giữ đủ ô và locator của bảng có cột dẫn mua hàng. Dùng bảng màu khác của nguồn cho phạm vi hiện tại.",
+    "mixed_or_advanced": "Đoạn pha trộn hoặc quá chi tiết, cần tách và đối chiếu thêm trước khi sử dụng.",
+    "commercial_content": "Giá, ưu đãi, quảng bá thương hiệu, sản phẩm cụ thể hoặc lời mời mua.",
+    "store_policy": "Điều kiện giao nhận, bảo hành, đổi trả hoặc chính sách riêng của cửa hàng nguồn.",
+    "editorial_filler": "Nhãn, lời dẫn, điều hướng hoặc đoạn dẫn dắt thiếu kiến thức độc lập.",
+    "specialized_production": "Phối liệu, công thức, vận hành lò hoặc hướng dẫn chế tác vượt phạm vi mua sắm.",
+    "advanced_restoration": "Hướng dẫn phục chế, vật liệu sửa chữa hoặc quy trình chuyên sâu.",
+    "category_or_design_detail": "Mẹo chuyên biệt theo danh mục, dịp hoặc kỹ thuật thiết kế ngoài phạm vi khái quát.",
+    "advanced_feng_shui": "Phong thủy theo hướng nhà, linh vật, luận mệnh hoặc bối cảnh vượt phạm vi ngũ hành cơ bản.",
+    "reposted_source_passage": "Nội dung lặp tại vị trí khác trong cùng RAW. Vị trí thứ hai được lưu để truy vết.",
+    "context_only": "Tiêu đề hoặc chú thích dùng để định vị, không phải đơn vị kiến thức độc lập.",
+    "document_furniture": "Đầu trang, chân trang, nhãn hoặc mục lục được giữ trong dấu vết xử lý.",
+    "visual_review": "Cần xem hình hoặc kiểm tra nội dung thể hiện trực quan.",
+    "unresolved_extraction": "Glyph hoặc dấu ngắt còn ảnh hưởng khả năng đọc và cần đối chiếu RAW."
+  },
+  "sources": {
+    "KT05": {
+      "scope": "general_ceramics_reference",
+      "answerConstraints": [
+        "general_ceramics_only",
+        "no_clay_or_glaze_safety_inference"
+      ],
+      "groups": [
+        {
+          "orders": "25-26,34,40",
+          "status": "SELECTED",
+          "reason": "consumer_basics",
+          "coverage": [
+            "materials_and_classes"
+          ]
+        },
+        {
+          "orders": "63,359",
+          "status": "SELECTED",
+          "reason": "consumer_basics",
+          "coverage": [
+            "forming_and_firing"
+          ]
+        },
+        {
+          "orders": "423",
+          "status": "SELECTED",
+          "reason": "consumer_basics",
+          "coverage": [
+            "glaze_basics"
+          ]
+        },
+        {
+          "orders": "42",
+          "status": "HOLD",
+          "reason": "mixed_or_advanced"
+        },
+        {
+          "orders": "14-16,18,20,28-29",
+          "status": "EXCLUDED",
+          "reason": "editorial_filler"
+        },
+        {
+          "status": "SELECTED",
+          "reason": "consumer_basics",
+          "coverage": [
+            "materials_and_classes"
+          ],
+          "orders": "33,35",
+          "reviewNote": "Bổ sung giải thích nguồn gốc và khác biệt của đất sét.",
+          "verifiedWrap": "Đối chiếu ảnh PDF 5 và bbox của record. Dấu gạch là dấu ngắt ở cuối dòng in, các từ còn đọc rõ và nội dung giữ nguyên theo nguồn."
+        },
+        {
+          "status": "SELECTED",
+          "reason": "consumer_basics",
+          "coverage": [
+            "forming_and_firing"
+          ],
+          "orders": "64",
+          "reviewNote": "Giữ liên hệ giữa cách tạo hình và kết cấu bề mặt.",
+          "verifiedWrap": "Đối chiếu ảnh PDF 7 và bbox của record. Dấu gạch là dấu ngắt ở cuối dòng in, các từ còn đọc rõ và nội dung giữ nguyên theo nguồn."
+        },
+        {
+          "status": "SELECTED",
+          "reason": "consumer_basics",
+          "coverage": [
+            "forming_and_firing"
+          ],
+          "orders": "367",
+          "reviewNote": "Mô tả khái quát kỹ thuật in dấu trên đất, không cần thông số vận hành."
+        }
+      ],
+      "splits": {
+        "27": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "consumer_basics",
+            "coverage": [
+              "forming_and_firing"
+            ]
+          },
+          {
+            "before": "When you place a lump",
+            "status": "EXCLUDED",
+            "reason": "specialized_production",
+            "coverage": []
+          }
+        ],
+        "48": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "consumer_basics",
+            "coverage": [
+              "forming_and_firing"
+            ]
+          },
+          {
+            "before": "Pinch and coil construction are",
+            "status": "EXCLUDED",
+            "reason": "specialized_production",
+            "coverage": []
+          }
+        ],
+        "224": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "consumer_basics",
+            "coverage": [
+              "forming_and_firing"
+            ]
+          },
+          {
+            "before": "For producing large quantities",
+            "status": "EXCLUDED",
+            "reason": "specialized_production",
+            "coverage": []
+          }
+        ],
+        "41": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "consumer_basics",
+            "coverage": [
+              "materials_and_classes"
+            ],
+            "reviewNote": "Bổ sung đặc điểm ở điều kiện nung thấp, giữ nguyên điều kiện trong câu.",
+            "verifiedWrap": "Đối chiếu ảnh PDF 5 và bbox của record. Dấu gạch là dấu ngắt ở cuối dòng in, các từ còn đọc rõ và nội dung giữ nguyên theo nguồn."
+          },
+          {
+            "before": "Traditional earthenware",
+            "status": "EXCLUDED",
+            "reason": "specialized_production",
+            "coverage": [],
+            "reviewNote": "Phần tiếp theo trình bày phối liệu của xương gốm."
+          }
+        ],
+        "43": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "consumer_basics",
+            "coverage": [
+              "materials_and_classes"
+            ],
+            "reviewNote": "Hai câu đầu nêu màu và độ trong có điều kiện của porcelain.",
+            "verifiedWrap": "Đối chiếu ảnh PDF 5 và bbox của record. Dấu gạch là dấu ngắt ở cuối dòng in, các từ còn đọc rõ và nội dung giữ nguyên theo nguồn."
+          },
+          {
+            "before": "True bone",
+            "status": "SELECTED",
+            "reason": "consumer_basics",
+            "coverage": [
+              "materials_and_classes"
+            ],
+            "requiredContextOrders": [
+              39
+            ],
+            "reviewNote": "Giữ nguyên câu mô tả sứ xương truyền thống và tro xương trong mục Claybodies.",
+            "verifiedWrap": "Đối chiếu ảnh RAW PDF 5 (trang in 4). Dấu gạch trong porcelain nằm ở cuối dòng in."
+          },
+          {
+            "before": "Bone china bodies are",
+            "status": "EXCLUDED",
+            "reason": "specialized_production",
+            "reviewNote": "Điều kiện chống cong vênh khi nung và ví dụ cone 10 thuộc quy trình chuyên sâu."
+          }
+        ],
+        "49": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "consumer_basics",
+            "coverage": [
+              "forming_and_firing"
+            ],
+            "reviewNote": "Câu đầu minh họa khả năng tạo hình bằng cuộn đất."
+          },
+          {
+            "before": "Coiling is the only",
+            "status": "EXCLUDED",
+            "reason": "specialized_production",
+            "coverage": []
+          }
+        ],
+        "50": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "consumer_basics",
+            "coverage": [
+              "forming_and_firing"
+            ],
+            "reviewNote": "Giữ khái quát hai phương pháp làm tấm đất."
+          },
+          {
+            "before": "The soft-",
+            "status": "EXCLUDED",
+            "reason": "specialized_production",
+            "coverage": []
+          }
+        ],
+        "54": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "consumer_basics",
+            "coverage": [
+              "forming_and_firing"
+            ],
+            "reviewNote": "Giữ vai trò của nhào đất trong chuẩn bị vật liệu.",
+            "verifiedWrap": "Đối chiếu ảnh PDF 7 và bbox của record. Dấu gạch là dấu ngắt ở cuối dòng in, các từ còn đọc rõ và nội dung giữ nguyên theo nguồn."
+          },
+          {
+            "before": "Do not ever",
+            "status": "EXCLUDED",
+            "reason": "specialized_production",
+            "coverage": []
+          }
+        ],
+        "425": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "consumer_basics",
+            "coverage": [
+              "glaze_basics"
+            ],
+            "reviewNote": "Giữ các đặc tính bề mặt và độ trong trong cùng ngữ cảnh.",
+            "verifiedWrap": "Đối chiếu ảnh PDF 34 và bbox của record. Dấu gạch là dấu ngắt ở cuối dòng in, các từ còn đọc rõ và nội dung giữ nguyên theo nguồn."
+          },
+          {
+            "before": "The most transparent",
+            "status": "HOLD",
+            "reason": "source_condition_unclear",
+            "coverage": [],
+            "reviewNote": "Đoạn cuối nối qua trang PDF 35."
+          }
+        ],
+        "560": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "consumer_basics",
+            "coverage": [
+              "forming_and_firing"
+            ],
+            "reviewNote": "Giữ mô tả nung chuyển gốm thô thành sản phẩm bền, giữ điều kiện của tác giả."
+          },
+          {
+            "before": "Understanding what",
+            "status": "HOLD",
+            "reason": "visual_review",
+            "coverage": []
+          }
+        ],
+        "44": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "consumer_basics",
+            "coverage": [
+              "materials_and_classes"
+            ],
+            "requiredContextOrders": [
+              39,
+              40
+            ],
+            "constraints": [
+              "material_description_not_production_recipe"
+            ],
+            "reviewNote": "Câu đầu của RAW PDF 5 nêu nguyên liệu nền và các thành phần có thể bổ sung, không kèm tỷ lệ."
+          },
+          {
+            "before": "Whiteness is rarely an issue",
+            "status": "HOLD",
+            "reason": "mixed_or_advanced",
+            "reviewNote": "Giữ phần còn lại để rà soát vì bàn lựa chọn phối liệu theo đặc tính tạo hình và nung."
+          }
+        ]
+      },
+      "fallback": "specialized_production",
+      "extractedSha256": "0ba610a842f18674a7241d165ccc7ef0775a1a8df2d7584616d70bc5c8edfb3a",
+      "revision": 3
+    },
+    "KT06": {
+      "scope": "glaze_description_and_aesthetic_choice",
+      "answerConstraints": [
+        "aesthetic_guidance_only",
+        "no_clay_or_glaze_safety_inference",
+        "commercial_editorial_not_expert_validation"
+      ],
+      "groups": [
+        {
+          "orders": "10-11,13,16,27,30",
+          "status": "SELECTED",
+          "reason": "consumer_basics",
+          "coverage": [
+            "glaze_basics"
+          ]
+        },
+        {
+          "orders": "5,8,14",
+          "status": "HOLD",
+          "reason": "uncertain_claim"
+        },
+        {
+          "orders": "17,20",
+          "status": "EXCLUDED",
+          "reason": "specialized_production"
+        },
+        {
+          "orders": "2,6",
+          "status": "EXCLUDED",
+          "reason": "editorial_filler"
+        },
+        {
+          "status": "HOLD",
+          "reason": "mixed_or_advanced",
+          "coverage": [],
+          "orders": "23",
+          "reviewNote": "Giọng quảng bá và lời khẳng định ưu điểm vượt trội đi chung với ví dụ công dụng, cần đối chiếu thêm."
+        },
+        {
+          "status": "SELECTED",
+          "reason": "consumer_basics",
+          "coverage": [
+            "glaze_basics"
+          ],
+          "orders": "4",
+          "reviewNote": "Giữ liền định nghĩa, nhóm nguyên liệu khái quát và câu mô tả nung để đại từ có đối tượng."
+        }
+      ],
+      "splits": {
+        "19": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "consumer_basics",
+            "coverage": [
+              "glaze_basics"
+            ]
+          },
+          {
+            "before": "Loại men này được chế tạo",
+            "status": "EXCLUDED",
+            "reason": "specialized_production",
+            "coverage": []
+          }
+        ],
+        "22": [
+          {
+            "before": null,
+            "status": "HOLD",
+            "reason": "mixed_or_advanced",
+            "coverage": [],
+            "reviewNote": "RAW DOM 614 gộp sắc xanh ngọc bích hoặc xanh lam và cơ chế FeO/Fe2+ trong cùng một câu. Giữ HOLD để bảo toàn câu."
+          },
+          {
+            "before": "Đây là một loại men",
+            "status": "SELECTED",
+            "reason": "consumer_basics",
+            "coverage": [
+              "glaze_basics"
+            ],
+            "requiredContextOrders": [
+              21
+            ],
+            "reviewNote": "RAW DOM 612 là tiêu đề Men ngọc, xác định chủ ngữ của câu mở đầu bằng «Đây»."
+          },
+          {
+            "before": "Men ngọc có khả năng",
+            "status": "HOLD",
+            "reason": "uncertain_claim",
+            "coverage": []
+          }
+        ],
+        "25": [
+          {
+            "before": null,
+            "status": "EXCLUDED",
+            "reason": "specialized_production",
+            "coverage": []
+          },
+          {
+            "before": "Các sắc thái màu sắc",
+            "status": "SELECTED",
+            "reason": "consumer_basics",
+            "coverage": [
+              "glaze_basics"
+            ]
+          }
+        ],
+        "29": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "consumer_basics",
+            "coverage": [
+              "glaze_basics"
+            ]
+          },
+          {
+            "before": "Nếu bạn đang tìm kiếm",
+            "status": "HOLD",
+            "reason": "uncertain_claim",
+            "coverage": []
+          }
+        ],
+        "26": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "consumer_basics",
+            "coverage": [
+              "glaze_basics"
+            ],
+            "reviewNote": "Giữ giải thích về biến thiên hình thức của men hỏa biến."
+          },
+          {
+            "before": "Quá trình này cũng",
+            "status": "EXCLUDED",
+            "reason": "specialized_production",
+            "coverage": []
+          }
+        ],
+        "31": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "consumer_basics",
+            "coverage": [
+              "glaze_basics"
+            ],
+            "reviewNote": "Giữ nguyên tắc xem xét đặc điểm, công dụng và không gian."
+          },
+          {
+            "before": "Đồng thời",
+            "status": "HOLD",
+            "reason": "uncertain_claim",
+            "coverage": [],
+            "reviewNote": "Phần sau suy rộng về độ bền và thời gian sử dụng."
+          }
+        ]
+      },
+      "extractedSha256": "89f4454997fb674a6abfb27c2ad66c3bb42cb41df998f1ad9898304594857594",
+      "revision": 3
+    },
+    "BQ01": {
+      "scope": "decorative_ceramics_only",
+      "answerConstraints": [
+        "decorative_ceramics_only",
+        "no_clay_or_glaze_safety_inference",
+        "follow_product_care"
+      ],
+      "groups": [
+        {
+          "orders": "2,6,9-10,12-13",
+          "status": "SELECTED",
+          "reason": "care_conditions",
+          "coverage": [
+            "handling_and_thermal_shock"
+          ]
+        },
+        {
+          "orders": "17,19,21,25-26,29",
+          "status": "SELECTED",
+          "reason": "care_conditions",
+          "coverage": [
+            "cleaning_and_storage"
+          ]
+        },
+        {
+          "orders": "31",
+          "status": "EXCLUDED",
+          "reason": "commercial_content"
+        }
+      ],
+      "splits": {
+        "7": [
+          {
+            "before": null,
+            "status": "HOLD",
+            "reason": "source_condition_unclear",
+            "coverage": []
+          },
+          {
+            "before": "Đối với các loại đèn",
+            "status": "EXCLUDED",
+            "reason": "category_or_design_detail",
+            "coverage": []
+          }
+        ],
+        "28": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "care_conditions",
+            "coverage": [
+              "cleaning_and_storage"
+            ]
+          },
+          {
+            "before": "Nếu phát hiện vết nứt",
+            "status": "HOLD",
+            "reason": "uncertain_claim",
+            "coverage": []
+          }
+        ],
+        "34": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "care_conditions",
+            "coverage": [
+              "cleaning_and_storage"
+            ]
+          },
+          {
+            "before": "Nếu bạn đang tìm kiếm",
+            "status": "EXCLUDED",
+            "reason": "commercial_content",
+            "coverage": []
+          }
+        ]
+      },
+      "extractedSha256": "2fbd5d1e9588591f43c45a4e6288a37d01714a46bfb99382cc9d735b74bcf3c2",
+      "revision": 1
+    },
+    "BQ02": {
+      "scope": "handmade_ceramics_under_stated_conditions",
+      "answerConstraints": [
+        "follow_product_care",
+        "no_clay_or_glaze_safety_inference",
+        "do_not_infer_other_makers_claims"
+      ],
+      "groups": [
+        {
+          "orders": "15-17,20,22-24,28-29",
+          "status": "SELECTED",
+          "reason": "care_conditions",
+          "coverage": [
+            "appliances_and_maker_scope"
+          ]
+        },
+        {
+          "orders": "31-33,35",
+          "status": "SELECTED",
+          "reason": "care_conditions",
+          "coverage": [
+            "handling_and_thermal_shock"
+          ]
+        },
+        {
+          "orders": "45,51-52,55-56,65-66,73-76",
+          "status": "SELECTED",
+          "reason": "care_conditions",
+          "coverage": [
+            "common_defects"
+          ]
+        },
+        {
+          "orders": "69-70,85,95,101-103,128",
+          "status": "SELECTED",
+          "reason": "safety_boundaries",
+          "coverage": [
+            "food_contact_constraints",
+            "common_defects"
+          ]
+        },
+        {
+          "orders": "112",
+          "status": "SELECTED",
+          "reason": "care_conditions",
+          "coverage": [
+            "common_defects"
+          ]
+        },
+        {
+          "orders": "19,26",
+          "status": "SELECTED",
+          "reason": "brand_care",
+          "coverage": [
+            "appliances_and_maker_scope"
+          ],
+          "scope": "ice_and_dust_pottery_only",
+          "constraints": [
+            "ice_and_dust_pottery_only"
+          ]
+        },
+        {
+          "orders": "4-5,86,147-158,162",
+          "status": "EXCLUDED",
+          "reason": "commercial_content"
+        },
+        {
+          "orders": "130-137,139-141,143-146",
+          "status": "EXCLUDED",
+          "reason": "store_policy"
+        },
+        {
+          "orders": "105-110,113-117,124-127,129",
+          "status": "EXCLUDED",
+          "reason": "advanced_restoration"
+        },
+        {
+          "orders": "1-3,7-9,14,30,34,37,43,46,50,53-54,59-63,72,77-79,84,87-94,96-98,104,111,118,121-123,159-161,163-167",
+          "status": "EXCLUDED",
+          "reason": "editorial_filler"
+        },
+        {
+          "orders": "6,10,12,36,38,42,44,49,68,80,82,100",
+          "status": "HOLD",
+          "reason": "uncertain_claim"
+        },
+        {
+          "orders": "41,64,71",
+          "status": "EXCLUDED",
+          "reason": "context_only"
+        },
+        {
+          "orders": "11,13,27,47-48,57",
+          "status": "HOLD",
+          "reason": "source_condition_unclear"
+        },
+        {
+          "orders": "99",
+          "status": "HOLD",
+          "reason": "source_condition_unclear"
+        },
+        {
+          "status": "SELECTED",
+          "reason": "care_conditions",
+          "coverage": [
+            "common_defects"
+          ],
+          "orders": "40",
+          "requiredContextOrders": [
+            39
+          ],
+          "reviewNote": "Liên kết với đoạn giới thiệu vitrification đã được duyệt."
+        },
+        {
+          "status": "SELECTED",
+          "reason": "care_conditions",
+          "coverage": [
+            "common_defects"
+          ],
+          "orders": "39",
+          "reviewNote": "Câu dẫn xác định tên quá trình mà record 40 giải thích."
+        },
+        {
+          "status": "SELECTED",
+          "reason": "safety_boundaries",
+          "coverage": [
+            "food_contact_constraints",
+            "common_defects"
+          ],
+          "orders": "67",
+          "requiredContextOrders": [
+            66
+          ],
+          "reviewNote": "Đọc cùng ngữ cảnh vết rạn mặt trong ở record 66."
+        },
+        {
+          "status": "SELECTED",
+          "reason": "safety_boundaries",
+          "coverage": [
+            "food_contact_constraints"
+          ],
+          "orders": "81,83",
+          "requiredContextOrders": [
+            81,
+            83,
+            85
+          ],
+          "reviewNote": "Giữ nhóm cảnh báo về thôi nhiễm kèm điều kiện và hướng dẫn của nguồn."
+        },
+        {
+          "status": "SELECTED",
+          "reason": "safety_boundaries",
+          "coverage": [
+            "common_defects"
+          ],
+          "orders": "119-120",
+          "requiredContextOrders": [
+            112
+          ],
+          "reviewNote": "Đọc cùng ví dụ tái sử dụng làm vật trang trí hoặc đồ đựng khô."
+        },
+        {
+          "orders": "142",
+          "status": "SELECTED",
+          "reason": "care_conditions",
+          "constraints": [
+            "supplemental_evidence",
+            "no_warranty_inference"
+          ],
+          "reviewNote": "Hai câu về hao mòn, thay đổi nhiệt độ và va đập bổ sung cho hướng dẫn bảo quản. Các điều khoản bảo hành vẫn bị loại."
+        }
+      ],
+      "splits": {
+        "58": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "safety_boundaries",
+            "coverage": [
+              "food_contact_constraints"
+            ],
+            "reviewNote": "Giữ cảnh báo có điều kiện về bề mặt tiếp xúc thực phẩm."
+          },
+          {
+            "before": "That’s why",
+            "status": "EXCLUDED",
+            "reason": "commercial_content",
+            "coverage": []
+          }
+        ]
+      },
+      "extractedSha256": "9f1000f1e5a730783492098044501c9da2eb5472544048769f22d16914ce6661",
+      "revision": 3
+    },
+    "TV01": {
+      "scope": "vase_selection_and_aesthetic_examples_only",
+      "answerConstraints": [
+        "vase_only",
+        "aesthetics_as_preference",
+        "no_clay_or_glaze_safety_inference"
+      ],
+      "groups": [
+        {
+          "orders": "5-6,9,11,17,25,27,33",
+          "status": "SELECTED",
+          "reason": "style_guidance",
+          "coverage": [
+            "ceramic_style",
+            "size_colour_and_shape",
+            "product_purpose"
+          ]
+        },
+        {
+          "orders": "19,37",
+          "status": "HOLD",
+          "reason": "mixed_or_advanced"
+        },
+        {
+          "orders": "13-14,21-22,29-30,38-40",
+          "status": "EXCLUDED",
+          "reason": "commercial_content"
+        },
+        {
+          "orders": "35",
+          "status": "EXCLUDED",
+          "reason": "editorial_filler"
+        }
+      ],
+      "splits": {
+        "2": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "style_guidance",
+            "coverage": [
+              "ceramic_style"
+            ]
+          },
+          {
+            "before": "Để giúp bạn biến",
+            "status": "EXCLUDED",
+            "reason": "commercial_content",
+            "coverage": []
+          }
+        ]
+      },
+      "extractedSha256": "2512f1a75108b0dc9eec36a798962e8cd69211bfe2823e2f07ae3a915bf12e06",
+      "revision": 1
+    },
+    "TV02": {
+      "scope": "ceramic_home_decor_and_everyday_use_examples",
+      "answerConstraints": [
+        "aesthetics_as_preference",
+        "examples_are_not_universal"
+      ],
+      "groups": [
+        {
+          "orders": "4,12",
+          "status": "SELECTED",
+          "reason": "style_guidance",
+          "coverage": [
+            "ceramic_style",
+            "product_purpose"
+          ]
+        },
+        {
+          "orders": "13",
+          "status": "EXCLUDED",
+          "reason": "commercial_content"
+        }
+      ],
+      "splits": {
+        "2": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "style_guidance",
+            "coverage": [
+              "ceramic_style"
+            ]
+          },
+          {
+            "before": "At Ceramix",
+            "status": "EXCLUDED",
+            "reason": "commercial_content",
+            "coverage": []
+          }
+        ],
+        "6": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "gift_and_use",
+            "coverage": [
+              "product_purpose"
+            ]
+          },
+          {
+            "before": "Invest in a set",
+            "status": "EXCLUDED",
+            "reason": "commercial_content",
+            "coverage": []
+          }
+        ],
+        "8": [
+          {
+            "before": null,
+            "status": "EXCLUDED",
+            "reason": "commercial_content",
+            "coverage": []
+          },
+          {
+            "before": "Place a ceramic sculpture",
+            "status": "SELECTED",
+            "reason": "style_guidance",
+            "coverage": [
+              "size_colour_and_shape"
+            ]
+          }
+        ],
+        "10": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "style_guidance",
+            "coverage": [
+              "ceramic_style",
+              "product_purpose"
+            ]
+          },
+          {
+            "before": "Ceramix offers",
+            "status": "EXCLUDED",
+            "reason": "commercial_content",
+            "coverage": []
+          }
+        ]
+      },
+      "extractedSha256": "08b69e5fc3f0ca6bfad27023eb55b807a77fa8c16db84cb898071f9823ea9769",
+      "revision": 1
+    },
+    "TV03": {
+      "scope": "ceramic_living_room_aesthetic_examples",
+      "answerConstraints": [
+        "aesthetics_as_preference",
+        "living_room_only",
+        "no_clay_or_glaze_safety_inference"
+      ],
+      "groups": [
+        {
+          "orders": "5-6,11-13,15-18,20-23,27,30-32,36-37,41,43,45-48,55,58-59,61,63-66,68-74,81-82,84,92-94,96-99,108",
+          "status": "SELECTED",
+          "reason": "style_guidance",
+          "coverage": [
+            "ceramic_style",
+            "size_colour_and_shape",
+            "product_purpose"
+          ]
+        },
+        {
+          "orders": "38",
+          "status": "EXCLUDED",
+          "reason": "editorial_filler"
+        },
+        {
+          "orders": "50-52,60,76,86-90",
+          "status": "EXCLUDED",
+          "reason": "category_or_design_detail"
+        },
+        {
+          "orders": "100,105-107",
+          "status": "EXCLUDED",
+          "reason": "commercial_content"
+        },
+        {
+          "orders": "101-103",
+          "status": "EXCLUDED",
+          "reason": "reposted_source_passage"
+        },
+        {
+          "orders": "104",
+          "status": "EXCLUDED",
+          "reason": "context_only"
+        },
+        {
+          "status": "EXCLUDED",
+          "reason": "editorial_filler",
+          "coverage": [],
+          "orders": "2,7",
+          "reviewNote": "Byline và câu giới thiệu bố cục bài không chứa hướng dẫn."
+        },
+        {
+          "status": "SELECTED",
+          "reason": "style_guidance",
+          "coverage": [
+            "ceramic_style",
+            "size_colour_and_shape"
+          ],
+          "orders": "25-26,54",
+          "reviewNote": "Các ví dụ về đường nét và chiều cao được giữ trong phạm vi phòng khách."
+        },
+        {
+          "orders": "77",
+          "status": "SELECTED",
+          "reason": "style_guidance",
+          "coverage": [
+            "size_colour_and_shape"
+          ],
+          "requiredContextOrders": [
+            75
+          ],
+          "constraints": [
+            "dubai_living_room_as_source_example"
+          ],
+          "reviewNote": "Giữ đủ ba câu đối chiếu tỷ lệ cho phòng lớn, bề mặt rộng và căn hộ."
+        },
+        {
+          "orders": "78",
+          "status": "SELECTED",
+          "reason": "style_guidance",
+          "coverage": [
+            "size_colour_and_shape"
+          ],
+          "requiredContextOrders": [
+            75
+          ],
+          "constraints": [
+            "dubai_living_room_as_source_example"
+          ],
+          "reviewNote": "Giữ điều kiện ánh nắng mạnh hoặc vị trí gần cửa sổ cùng gợi ý thử chỗ đặt trong ngày và tránh lối đi đông."
+        },
+        {
+          "orders": "79",
+          "status": "SELECTED",
+          "reason": "style_guidance",
+          "coverage": [
+            "size_colour_and_shape"
+          ],
+          "requiredContextOrders": [
+            75
+          ],
+          "constraints": [
+            "dubai_living_room_as_source_example"
+          ],
+          "reviewNote": "Giữ câu nguyên vẹn, gồm phạm vi phòng khách Dubai và các tiêu chí kiến trúc, khoảng cách nhìn, ánh sáng."
+        }
+      ],
+      "splits": {},
+      "extractedSha256": "aeab77bfbcf75d2a74de431e2d043bc9d3e5f466c7f8999d47318102d5d14e56",
+      "revision": 3
+    },
+    "TV04": {
+      "scope": "ceramic_gift_and_cup_specific_examples",
+      "answerConstraints": [
+        "recipient_preferences_not_universal",
+        "cup_advice_applies_to_cups_only"
+      ],
+      "groups": [
+        {
+          "orders": "3,4,25,29,32,34,38,39",
+          "status": "SELECTED",
+          "reason": "gift_and_use",
+          "coverage": [
+            "recipient_gift",
+            "product_purpose"
+          ]
+        },
+        {
+          "orders": "5,10,16,18,35,42",
+          "status": "EXCLUDED",
+          "reason": "commercial_content"
+        },
+        {
+          "orders": "11-15,17,19-20",
+          "status": "EXCLUDED",
+          "reason": "category_or_design_detail"
+        },
+        {
+          "orders": "2,6,22,36-37,40-41,43",
+          "status": "EXCLUDED",
+          "reason": "editorial_filler"
+        },
+        {
+          "orders": "7,23-24,26,28,30,33",
+          "status": "EXCLUDED",
+          "reason": "context_only"
+        },
+        {
+          "status": "SELECTED",
+          "reason": "gift_and_use",
+          "coverage": [
+            "recipient_gift"
+          ],
+          "orders": "8",
+          "constraints": [
+            "author_gift_preference_only"
+          ],
+          "reviewNote": "Giữ liên kết tới câu dẫn hoặc nhãn ngay trước đoạn ở RAW.",
+          "requiredContextOrders": [
+            7
+          ]
+        },
+        {
+          "status": "EXCLUDED",
+          "reason": "editorial_filler",
+          "coverage": [],
+          "orders": "9",
+          "reviewNote": "Câu giới thiệu bài không thêm tiêu chí lựa chọn."
+        },
+        {
+          "orders": "27",
+          "status": "SELECTED",
+          "reason": "gift_and_use",
+          "coverage": [
+            "recipient_gift",
+            "product_purpose"
+          ],
+          "requiredContextOrders": [
+            26
+          ],
+          "reviewNote": "Giữ liên kết tới câu dẫn hoặc nhãn ngay trước đoạn ở RAW."
+        },
+        {
+          "orders": "31",
+          "status": "SELECTED",
+          "reason": "gift_and_use",
+          "coverage": [
+            "recipient_gift",
+            "product_purpose"
+          ],
+          "requiredContextOrders": [
+            30
+          ],
+          "reviewNote": "Giữ liên kết tới câu dẫn hoặc nhãn ngay trước đoạn ở RAW."
+        }
+      ],
+      "splits": {},
+      "extractedSha256": "994c6dedc125e9386c50c5352157ad0e4533ffd2cb3f8434fbfda6bb6d647100",
+      "revision": 3
+    },
+    "TV05": {
+      "scope": "ceramic_gift_and_product_fit",
+      "answerConstraints": [
+        "recipient_preferences_not_universal",
+        "verify_product_food_contact_and_use"
+      ],
+      "groups": [
+        {
+          "orders": "2-4,6,11,13,15,17,19,21,25-26,29,32-33,38,40",
+          "status": "SELECTED",
+          "reason": "gift_and_use",
+          "coverage": [
+            "recipient_gift",
+            "product_purpose",
+            "quality_checks"
+          ]
+        },
+        {
+          "orders": "22",
+          "status": "EXCLUDED",
+          "reason": "commercial_content"
+        },
+        {
+          "orders": "8,30,41-42",
+          "status": "EXCLUDED",
+          "reason": "category_or_design_detail"
+        },
+        {
+          "orders": "35",
+          "status": "SELECTED",
+          "reason": "care_conditions",
+          "requiredContextOrders": [
+            34
+          ],
+          "constraints": [
+            "supplemental_evidence",
+            "decorative_display_or_product_specific_care"
+          ],
+          "reviewNote": "Bằng chứng bổ sung trong mục đồ lưu niệm. Giữ điều kiện riêng cho bình cắm nước, cốc, bát và bộ trà."
+        }
+      ],
+      "splits": {
+        "43": [
+          {
+            "before": null,
+            "status": "SELECTED",
+            "reason": "gift_and_use",
+            "coverage": [
+              "recipient_gift"
+            ]
+          },
+          {
+            "before": "Hãy cho Vietclay",
+            "status": "EXCLUDED",
+            "reason": "commercial_content",
+            "coverage": []
+          }
+        ]
+      },
+      "extractedSha256": "6d1ab3c6acd8dc30b9ebc4f1ae044ea8a80ad13d62d07586c916f53c1f440f51",
+      "revision": 3
+    },
+    "PT01": {
+      "scope": "hong_kong_traditional_five_elements_colours",
+      "answerConstraints": [
+        "traditional_belief_only",
+        "no_cross_source_harmonization"
+      ],
+      "groups": [
+        {
+          "orders": "3",
+          "status": "SELECTED",
+          "reason": "traditional_framework",
+          "coverage": [
+            "element_colours"
+          ]
+        },
+        {
+          "orders": "4",
+          "status": "SELECTED",
+          "reason": "scoped_table",
+          "coverage": [
+            "element_colours"
+          ],
+          "constraints": [
+            "answer_only_table_rows_colour_and_movement"
+          ],
+          "tableRows": [
+            1,
+            2
+          ]
+        },
+        {
+          "orders": "5-11,16-18,24",
+          "status": "EXCLUDED",
+          "reason": "advanced_feng_shui"
+        },
+        {
+          "orders": "23",
+          "status": "EXCLUDED",
+          "reason": "editorial_filler"
+        }
+      ],
+      "splits": {},
+      "extractedSha256": "cc71418a850aa65ad3964daf1fbd3b47e5787d3a6c0b59c8e8c6d8bdcced5ae2",
+      "revision": 1
+    },
+    "PT02": {
+      "scope": "traditional_five_elements_relations_and_colours",
+      "answerConstraints": [
+        "traditional_belief_only",
+        "no_cross_source_harmonization",
+        "illustrations_not_scientific_mechanisms"
+      ],
+      "groups": [
+        {
+          "orders": "4",
+          "status": "SELECTED",
+          "reason": "traditional_framework",
+          "coverage": [
+            "five_elements"
+          ]
+        },
+        {
+          "orders": "7-16",
+          "status": "SELECTED",
+          "reason": "traditional_framework",
+          "coverage": [
+            "generation_and_control"
+          ]
+        },
+        {
+          "orders": "33",
+          "status": "SELECTED",
+          "reason": "scoped_table",
+          "coverage": [
+            "element_colours"
+          ],
+          "constraints": [
+            "answer_only_table_columns_element_and_colour"
+          ],
+          "tableColumns": [
+            1,
+            2
+          ]
+        },
+        {
+          "orders": "18-32",
+          "status": "EXCLUDED",
+          "reason": "advanced_feng_shui"
+        },
+        {
+          "orders": "2,6,17,34-35",
+          "status": "EXCLUDED",
+          "reason": "editorial_filler"
+        }
+      ],
+      "splits": {},
+      "extractedSha256": "dba6f0550e0985d6b06cd3bb4b5c0a0b946abf2bb1622e8f9486e78be7befc1a",
+      "revision": 1
+    },
+    "PT03": {
+      "scope": "traditional_lunar_nap_am_method",
+      "answerConstraints": [
+        "traditional_belief_only",
+        "lunar_year_with_tet_boundary",
+        "no_cross_source_harmonization",
+        "no_fortune_or_destiny_inference"
+      ],
+      "groups": [
+        {
+          "orders": "2,4,7-8,12,13-14,16-17,19-23,29-30,32,34,36",
+          "status": "SELECTED",
+          "reason": "traditional_framework",
+          "coverage": [
+            "can_chi_and_nap_am",
+            "lunar_year_lookup",
+            "element_colours"
+          ],
+          "requiredContextOrders": [
+            14,
+            19,
+            20,
+            21,
+            23,
+            36
+          ]
+        },
+        {
+          "orders": "11",
+          "status": "HOLD",
+          "reason": "inconsistent_year_wording"
+        },
+        {
+          "orders": "26",
+          "status": "HOLD",
+          "reason": "mixed_commercial_table"
+        },
+        {
+          "orders": "27",
+          "status": "HOLD",
+          "reason": "uncertain_claim"
+        },
+        {
+          "orders": "5,35",
+          "status": "EXCLUDED",
+          "reason": "commercial_content"
+        },
+        {
+          "orders": "9,25,31,33",
+          "status": "EXCLUDED",
+          "reason": "advanced_feng_shui"
+        }
+      ],
+      "splits": {},
+      "extractedSha256": "b85f9ad7c10c6fe6e85c94297be7b166107300d4fb829d2cd78bb1ce69977d10",
+      "revision": 1
+    }
+  },
+  "coverageByTopic": {
+    "K01": [
+      "materials_and_classes",
+      "glaze_basics",
+      "forming_and_firing"
+    ],
+    "K02": [
+      "appliances_and_maker_scope",
+      "cleaning_and_storage",
+      "common_defects",
+      "food_contact_constraints",
+      "handling_and_thermal_shock"
+    ],
+    "K03": [
+      "ceramic_style",
+      "size_colour_and_shape"
+    ],
+    "K04": [
+      "product_purpose",
+      "quality_checks",
+      "recipient_gift"
+    ],
+    "K05": [
+      "can_chi_and_nap_am",
+      "element_colours",
+      "five_elements",
+      "generation_and_control",
+      "lunar_year_lookup"
+    ]
+  },
+  "coverageLimitations": {
+    "K01": [
+      "KT05 bổ sung sứ xương và nguyên liệu nền của stoneware; phần chuyên sâu vẫn tách riêng. Câu về màu men ngọc còn ở HOLD vì đi cùng cơ chế hóa học.",
+      "Danh mục chưa có một mô tả đầy đủ xuyên suốt từ chuẩn bị đất tới hoàn thiện sản phẩm."
+    ],
+    "K02": [
+      "Điều kiện máy rửa bát và lò vi sóng phụ thuộc sản phẩm. Một số phát biểu rộng của BQ02 vẫn ở HOLD."
+    ],
+    "K05": [
+      "Các bảng giữ nguyên nội dung theo từng nguồn. Bảng PT03 có cột gợi ý mua hàng vẫn ở HOLD."
+    ]
+  }
+}

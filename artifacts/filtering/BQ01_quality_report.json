@@ -1,0 +1,56 @@
+{
+  "sourceId": "BQ01",
+  "format": "html",
+  "status": "passed",
+  "topics": [
+    "K02"
+  ],
+  "inputRecords": 34,
+  "outputDecisions": 37,
+  "splitParents": 3,
+  "counts": {
+    "SELECTED": 14,
+    "HOLD": 2,
+    "EXCLUDED": 21
+  },
+  "reasonCounts": {
+    "care_conditions": 14,
+    "category_or_design_detail": 1,
+    "commercial_content": 2,
+    "context_only": 18,
+    "source_condition_unclear": 1,
+    "uncertain_claim": 1
+  },
+  "selectedCoverage": {
+    "cleaning_and_storage": 8,
+    "handling_and_thermal_shock": 6
+  },
+  "tables": [],
+  "policyVersion": 1,
+  "policySha256": "44704dfbcd98e51e23054a7a64ffb2027f46fc86f8053f12164cb449477f6775",
+  "inputs": {
+    "rawSha256": "7a8d596635756b04c24731e304b6b50770d39ff4a3d34046e65a444011d19b02",
+    "extractedSha256": "2fbd5d1e9588591f43c45a4e6288a37d01714a46bfb99382cc9d735b74bcf3c2",
+    "extractionOutputSha256": {
+      "extracted.jsonl": "2fbd5d1e9588591f43c45a4e6288a37d01714a46bfb99382cc9d735b74bcf3c2",
+      "readable.md": "d1c029582a2cee87794ee1ea292855c6ff8c06968eb72dbde71335fc3bd53ff5",
+      "manifest.json": "54397390c8f2a97aa46c6294a231c5b331bef2f561ce1554f6f00d0e1c1febb6",
+      "BQ01_quality_report.json": "4eaa99791e6895d880a1f89d0ae225f6ec8878fab7c743473efdfae7ccdbf263"
+    },
+    "cleanedSha256": "ffd77011aafec5a5a8bc8f87f89a4e6c72f08f1a7e8b764a5cb176a3feff539f"
+  },
+  "checks": {
+    "allParentsAccountedFor": true,
+    "unchangedRawAndExtraction": true,
+    "provenance": true,
+    "selectedContextDependencies": true,
+    "tablesPreserved": true,
+    "jsonlRoundTrip": true
+  },
+  "outputSha256": {
+    "selected.jsonl": "df2cfd110aec79120aff764689fa4dbef4fdf7c25052da57678662959976d3df",
+    "hold.jsonl": "e68d39dacff334e63f48e02d28beaa778c4fea6ae5bedc06844dff69a8354847",
+    "excluded.jsonl": "eb914f1e0bf57c42e7830782dfba7f1fefb52006615ddbbb95bc8d4230eb0bdf",
+    "selected-readable.md": "2053e684708c7d749831a20597da04153371f4c417838fc34923b937c61bb48e"
+  }
+}

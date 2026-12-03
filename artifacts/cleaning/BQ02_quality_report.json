@@ -1,0 +1,33 @@
+{
+  "sourceId": "BQ02",
+  "format": "html",
+  "status": "passed",
+  "inputRecords": 167,
+  "outputRecords": 167,
+  "layoutSuppressedRecords": 0,
+  "duplicateCandidates": 0,
+  "actions": {},
+  "extractionFlags": {},
+  "flagDispositions": {},
+  "htmlExtractionWarnings": [],
+  "checks": {
+    "rawAndExtractionUnchanged": true,
+    "allRecordsAccountedFor": true,
+    "tableGeometryPreserved": true,
+    "jsonlRoundTrip": true
+  },
+  "inputs": {
+    "rawSha256": "9d7b8f4ecece2bedbebef194f7dd1d86c8b95485f093a7842c34c0eb482ad38e",
+    "extractedSha256": "9f1000f1e5a730783492098044501c9da2eb5472544048769f22d16914ce6661",
+    "extractionOutputSha256": {
+      "extracted.jsonl": "9f1000f1e5a730783492098044501c9da2eb5472544048769f22d16914ce6661",
+      "readable.md": "c05c8838eb314f1ab0a87007b4336216e43e2b1305154e96efcd2b3f8c81b7da",
+      "manifest.json": "fc614c5718685d6a5a133cebfafbcc6383d712155051d41a5b024a6b312fcc43",
+      "BQ02_quality_report.json": "3d334f18a5406e285fdc56e969fff164b7afb366eec7600063d5f077ab6b109d"
+    }
+  },
+  "outputSha256": {
+    "cleaned.jsonl": "ba8afc0db6e207df1fb4e466a2e6972d8c6a8f1b085aeda1f6387bf4602165a4",
+    "readable.md": "248e1c4ad86d5619023bee124860178a947491681ccfdda4e692bb781f9ab86b"
+  }
+}

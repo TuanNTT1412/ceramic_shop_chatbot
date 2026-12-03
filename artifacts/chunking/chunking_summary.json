@@ -1,0 +1,442 @@
+{
+  "kbVersion": "kb-v1-b60a14119e27e7f770ed",
+  "status": "passed",
+  "config": {
+    "filteringVersion": 3,
+    "minTargetTokens": 200,
+    "maxTargetTokens": 400,
+    "maxTokens": 576,
+    "tokenizer": {
+      "method": "huggingface_tokenizers",
+      "packageVersion": "0.23.3",
+      "name": "BAAI/bge-m3",
+      "revision": "57aacf8560157b7c1d4f771ce1a199877aeeec74",
+      "fileSha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+      "addSpecialTokens": true
+    },
+    "contextBundles": {
+      "BQ02": [
+        [
+          81,
+          83
+        ]
+      ],
+      "PT03": [
+        [
+          14,
+          19,
+          20,
+          21,
+          23,
+          36
+        ]
+      ]
+    }
+  },
+  "statistics": {
+    "selectedRecords": 228,
+    "coveredRecords": 228,
+    "eligibleProseCharacters": 45795,
+    "coveredProseCharacters": 45795,
+    "coveredTableCells": 424,
+    "coveredTableRows": 79,
+    "chunks": 208,
+    "withContext": 90,
+    "tableChunks": 68,
+    "tokens": {
+      "min": 25,
+      "max": 513,
+      "mean": 224.26,
+      "median": 153.0,
+      "distribution": {
+        "belowTarget": 122,
+        "withinTarget": 75,
+        "aboveTarget": 11
+      },
+      "overLimit": 0
+    },
+    "sources": {
+      "KT06": {
+        "selectedRecords": 13,
+        "coveredRecords": 13,
+        "eligibleProseCharacters": 4371,
+        "coveredProseCharacters": 4371,
+        "coveredTableCells": 0,
+        "coveredTableRows": 0,
+        "chunks": 10,
+        "withContext": 1,
+        "tableChunks": 0,
+        "tokens": {
+          "min": 89,
+          "max": 280,
+          "mean": 160.1,
+          "median": 155.5,
+          "distribution": {
+            "belowTarget": 8,
+            "withinTarget": 2,
+            "aboveTarget": 0
+          },
+          "overLimit": 0
+        }
+      },
+      "KT05": {
+        "selectedRecords": 23,
+        "coveredRecords": 23,
+        "eligibleProseCharacters": 5648,
+        "coveredProseCharacters": 5648,
+        "coveredTableCells": 0,
+        "coveredTableRows": 0,
+        "chunks": 16,
+        "withContext": 2,
+        "tableChunks": 0,
+        "tokens": {
+          "min": 25,
+          "max": 355,
+          "mean": 110.94,
+          "median": 99.5,
+          "distribution": {
+            "belowTarget": 15,
+            "withinTarget": 1,
+            "aboveTarget": 0
+          },
+          "overLimit": 0
+        }
+      },
+      "BQ01": {
+        "selectedRecords": 14,
+        "coveredRecords": 14,
+        "eligibleProseCharacters": 3840,
+        "coveredProseCharacters": 3840,
+        "coveredTableCells": 0,
+        "coveredTableRows": 0,
+        "chunks": 11,
+        "withContext": 0,
+        "tableChunks": 0,
+        "tokens": {
+          "min": 79,
+          "max": 237,
+          "mean": 146.82,
+          "median": 123,
+          "distribution": {
+            "belowTarget": 8,
+            "withinTarget": 3,
+            "aboveTarget": 0
+          },
+          "overLimit": 0
+        }
+      },
+      "BQ02": {
+        "selectedRecords": 44,
+        "coveredRecords": 44,
+        "eligibleProseCharacters": 7104,
+        "coveredProseCharacters": 7104,
+        "coveredTableCells": 0,
+        "coveredTableRows": 0,
+        "chunks": 26,
+        "withContext": 3,
+        "tableChunks": 0,
+        "tokens": {
+          "min": 47,
+          "max": 189,
+          "mean": 109.81,
+          "median": 117.5,
+          "distribution": {
+            "belowTarget": 26,
+            "withinTarget": 0,
+            "aboveTarget": 0
+          },
+          "overLimit": 0
+        }
+      },
+      "TV01": {
+        "selectedRecords": 9,
+        "coveredRecords": 9,
+        "eligibleProseCharacters": 2388,
+        "coveredProseCharacters": 2388,
+        "coveredTableCells": 16,
+        "coveredTableRows": 4,
+        "chunks": 9,
+        "withContext": 0,
+        "tableChunks": 1,
+        "tokens": {
+          "min": 93,
+          "max": 185,
+          "mean": 130.56,
+          "median": 118,
+          "distribution": {
+            "belowTarget": 9,
+            "withinTarget": 0,
+            "aboveTarget": 0
+          },
+          "overLimit": 0
+        }
+      },
+      "TV02": {
+        "selectedRecords": 6,
+        "coveredRecords": 6,
+        "eligibleProseCharacters": 1183,
+        "coveredProseCharacters": 1183,
+        "coveredTableCells": 0,
+        "coveredTableRows": 0,
+        "chunks": 6,
+        "withContext": 0,
+        "tableChunks": 0,
+        "tokens": {
+          "min": 50,
+          "max": 123,
+          "mean": 74.67,
+          "median": 66.5,
+          "distribution": {
+            "belowTarget": 6,
+            "withinTarget": 0,
+            "aboveTarget": 0
+          },
+          "overLimit": 0
+        }
+      },
+      "TV03": {
+        "selectedRecords": 56,
+        "coveredRecords": 56,
+        "eligibleProseCharacters": 9783,
+        "coveredProseCharacters": 9783,
+        "coveredTableCells": 0,
+        "coveredTableRows": 0,
+        "chunks": 22,
+        "withContext": 1,
+        "tableChunks": 0,
+        "tokens": {
+          "min": 53,
+          "max": 212,
+          "mean": 133.18,
+          "median": 141.5,
+          "distribution": {
+            "belowTarget": 21,
+            "withinTarget": 1,
+            "aboveTarget": 0
+          },
+          "overLimit": 0
+        }
+      },
+      "TV04": {
+        "selectedRecords": 11,
+        "coveredRecords": 11,
+        "eligibleProseCharacters": 1859,
+        "coveredProseCharacters": 1859,
+        "coveredTableCells": 0,
+        "coveredTableRows": 0,
+        "chunks": 8,
+        "withContext": 3,
+        "tableChunks": 0,
+        "tokens": {
+          "min": 43,
+          "max": 135,
+          "mean": 78.5,
+          "median": 67.5,
+          "distribution": {
+            "belowTarget": 8,
+            "withinTarget": 0,
+            "aboveTarget": 0
+          },
+          "overLimit": 0
+        }
+      },
+      "TV05": {
+        "selectedRecords": 19,
+        "coveredRecords": 19,
+        "eligibleProseCharacters": 4512,
+        "coveredProseCharacters": 4512,
+        "coveredTableCells": 0,
+        "coveredTableRows": 0,
+        "chunks": 16,
+        "withContext": 1,
+        "tableChunks": 0,
+        "tokens": {
+          "min": 54,
+          "max": 198,
+          "mean": 110.56,
+          "median": 103.5,
+          "distribution": {
+            "belowTarget": 16,
+            "withinTarget": 0,
+            "aboveTarget": 0
+          },
+          "overLimit": 0
+        }
+      },
+      "PT01": {
+        "selectedRecords": 2,
+        "coveredRecords": 2,
+        "eligibleProseCharacters": 316,
+        "coveredProseCharacters": 316,
+        "coveredTableCells": 12,
+        "coveredTableRows": 2,
+        "chunks": 2,
+        "withContext": 0,
+        "tableChunks": 1,
+        "tokens": {
+          "min": 48,
+          "max": 83,
+          "mean": 65.5,
+          "median": 65.5,
+          "distribution": {
+            "belowTarget": 2,
+            "withinTarget": 0,
+            "aboveTarget": 0
+          },
+          "overLimit": 0
+        }
+      },
+      "PT02": {
+        "selectedRecords": 12,
+        "coveredRecords": 12,
+        "eligibleProseCharacters": 721,
+        "coveredProseCharacters": 721,
+        "coveredTableCells": 12,
+        "coveredTableRows": 6,
+        "chunks": 3,
+        "withContext": 0,
+        "tableChunks": 1,
+        "tokens": {
+          "min": 87,
+          "max": 199,
+          "mean": 126.33,
+          "median": 93,
+          "distribution": {
+            "belowTarget": 3,
+            "withinTarget": 0,
+            "aboveTarget": 0
+          },
+          "overLimit": 0
+        }
+      },
+      "PT03": {
+        "selectedRecords": 19,
+        "coveredRecords": 19,
+        "eligibleProseCharacters": 4070,
+        "coveredProseCharacters": 4070,
+        "coveredTableCells": 384,
+        "coveredTableRows": 67,
+        "chunks": 79,
+        "withContext": 79,
+        "tableChunks": 65,
+        "tokens": {
+          "min": 327,
+          "max": 513,
+          "mean": 396.71,
+          "median": 387,
+          "distribution": {
+            "belowTarget": 0,
+            "withinTarget": 68,
+            "aboveTarget": 11
+          },
+          "overLimit": 0
+        }
+      }
+    },
+    "topics": {
+      "K01": {
+        "chunks": 26,
+        "withContext": 3,
+        "tableChunks": 0,
+        "tokens": {
+          "min": 25,
+          "max": 355,
+          "mean": 129.85,
+          "median": 113.5,
+          "distribution": {
+            "belowTarget": 23,
+            "withinTarget": 3,
+            "aboveTarget": 0
+          },
+          "overLimit": 0
+        },
+        "selectedRecords": 36
+      },
+      "K02": {
+        "chunks": 37,
+        "withContext": 3,
+        "tableChunks": 0,
+        "tokens": {
+          "min": 47,
+          "max": 237,
+          "mean": 120.81,
+          "median": 121,
+          "distribution": {
+            "belowTarget": 34,
+            "withinTarget": 3,
+            "aboveTarget": 0
+          },
+          "overLimit": 0
+        },
+        "selectedRecords": 58
+      },
+      "K03": {
+        "chunks": 37,
+        "withContext": 1,
+        "tableChunks": 1,
+        "tokens": {
+          "min": 50,
+          "max": 212,
+          "mean": 123.05,
+          "median": 131,
+          "distribution": {
+            "belowTarget": 36,
+            "withinTarget": 1,
+            "aboveTarget": 0
+          },
+          "overLimit": 0
+        },
+        "selectedRecords": 71
+      },
+      "K04": {
+        "chunks": 61,
+        "withContext": 5,
+        "tableChunks": 1,
+        "tokens": {
+          "min": 43,
+          "max": 212,
+          "mean": 113.93,
+          "median": 108,
+          "distribution": {
+            "belowTarget": 60,
+            "withinTarget": 1,
+            "aboveTarget": 0
+          },
+          "overLimit": 0
+        },
+        "selectedRecords": 101
+      },
+      "K05": {
+        "chunks": 84,
+        "withContext": 79,
+        "tableChunks": 67,
+        "tokens": {
+          "min": 48,
+          "max": 513,
+          "mean": 379.17,
+          "median": 387.0,
+          "distribution": {
+            "belowTarget": 5,
+            "withinTarget": 68,
+            "aboveTarget": 11
+          },
+          "overLimit": 0
+        },
+        "selectedRecords": 33
+      }
+    },
+    "multiTopicCountsOverlap": true
+  },
+  "limitations": {
+    "K01": [
+      "KT05 bổ sung sứ xương và nguyên liệu nền của stoneware; phần chuyên sâu vẫn tách riêng. Câu về màu men ngọc còn ở HOLD vì đi cùng cơ chế hóa học.",
+      "Danh mục chưa có một mô tả đầy đủ xuyên suốt từ chuẩn bị đất tới hoàn thiện sản phẩm."
+    ],
+    "K02": [
+      "Điều kiện máy rửa bát và lò vi sóng phụ thuộc sản phẩm. Một số phát biểu rộng của BQ02 vẫn ở HOLD."
+    ],
+    "K05": [
+      "Các bảng giữ nguyên nội dung theo từng nguồn. Bảng PT03 có cột gợi ý mua hàng vẫn ở HOLD."
+    ]
+  }
+}

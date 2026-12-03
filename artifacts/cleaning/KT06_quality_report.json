@@ -1,0 +1,35 @@
+{
+  "sourceId": "KT06",
+  "format": "html",
+  "status": "passed",
+  "inputRecords": 31,
+  "outputRecords": 31,
+  "layoutSuppressedRecords": 0,
+  "duplicateCandidates": 0,
+  "actions": {
+    "normalize_whitespace": 9
+  },
+  "extractionFlags": {},
+  "flagDispositions": {},
+  "htmlExtractionWarnings": [],
+  "checks": {
+    "rawAndExtractionUnchanged": true,
+    "allRecordsAccountedFor": true,
+    "tableGeometryPreserved": true,
+    "jsonlRoundTrip": true
+  },
+  "inputs": {
+    "rawSha256": "ef7a0b7c28e5bf61a46ce208e769d243d3999097b617560fddfef7ed1193a638",
+    "extractedSha256": "89f4454997fb674a6abfb27c2ad66c3bb42cb41df998f1ad9898304594857594",
+    "extractionOutputSha256": {
+      "extracted.jsonl": "89f4454997fb674a6abfb27c2ad66c3bb42cb41df998f1ad9898304594857594",
+      "readable.md": "abecea108c9313872624e0f33bc3ed8e9ce42c1d5b28d3949fb114884f1dd955",
+      "manifest.json": "4f53801d2f12a0a683cf143f65d718d91158010faf843857bba002ef171f6e0b",
+      "KT06_quality_report.json": "67f5747b98f12ea9e280d5599526b6dcd3dac49dc9a931d10185d61741e04927"
+    }
+  },
+  "outputSha256": {
+    "cleaned.jsonl": "4919838612c60ae4bb82d951f922388db4be560c1670b8e79347259f8699bbd9",
+    "readable.md": "d9178530106a7ecb48d1e88f942dce1647e5e0d17b4bc59257cd7ce09df0a315"
+  }
+}

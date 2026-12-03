@@ -1,0 +1,6 @@
+# Install the CPU or CUDA build of PyTorch separately.
+transformers==5.22.2
+huggingface-hub==1.33.0
+psutil==7.2.2
+numpy==2.5.4
+tokenizers==0.23.3

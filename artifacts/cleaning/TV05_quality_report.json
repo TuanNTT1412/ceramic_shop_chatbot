@@ -1,0 +1,33 @@
+{
+  "sourceId": "TV05",
+  "format": "html",
+  "status": "passed",
+  "inputRecords": 43,
+  "outputRecords": 43,
+  "layoutSuppressedRecords": 0,
+  "duplicateCandidates": 0,
+  "actions": {},
+  "extractionFlags": {},
+  "flagDispositions": {},
+  "htmlExtractionWarnings": [],
+  "checks": {
+    "rawAndExtractionUnchanged": true,
+    "allRecordsAccountedFor": true,
+    "tableGeometryPreserved": true,
+    "jsonlRoundTrip": true
+  },
+  "inputs": {
+    "rawSha256": "cf83ad58fcd1ae76dccbfc1e9af90c34113e724f50a3edecd13aa117bae64d09",
+    "extractedSha256": "6d1ab3c6acd8dc30b9ebc4f1ae044ea8a80ad13d62d07586c916f53c1f440f51",
+    "extractionOutputSha256": {
+      "extracted.jsonl": "6d1ab3c6acd8dc30b9ebc4f1ae044ea8a80ad13d62d07586c916f53c1f440f51",
+      "readable.md": "f9258184d966977cb5a064972ed6a6405dbd4c247d3024226927a6c8850ff1a8",
+      "manifest.json": "7d27665f125f1a19e501f3998d9b9460c7efa35ecbec9b203dff5f2385b0ec66",
+      "TV05_quality_report.json": "84398af5ebf5e533b711c3da5daab9fa6bd01dd1bc0c84c685630384f1011fdf"
+    }
+  },
+  "outputSha256": {
+    "cleaned.jsonl": "bc9c6048723c47849ec1571497d91235b78310eca254c97e59dd66aaa53f78a2",
+    "readable.md": "aeff3fd2167c3f2ecd8fd1f66b864cd6db410d0af670eb72b4ab07e179a7a51f"
+  }
+}

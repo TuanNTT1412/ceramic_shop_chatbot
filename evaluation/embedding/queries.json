@@ -1,0 +1,2005 @@
+[
+  {
+    "queryId": "D01-01",
+    "question": "Men phủ bên ngoài đồ gốm để làm gì?",
+    "datasetId": "D01",
+    "relevantChunkIds": [
+      "KT06-chunk-67c8b635728da584fb59d138"
+    ],
+    "relevance": {
+      "KT06-chunk-67c8b635728da584fb59d138": 2
+    },
+    "evidenceNote": "Vai trò của lớp men; đoạn tổng quan.",
+    "sourceLocators": [
+      {
+        "chunkId": "KT06-chunk-67c8b635728da584fb59d138",
+        "sourceId": "KT06",
+        "headingPath": [
+          "Các Loại Men Gốm Phổ Biến Và Tính Ứng Dụng Trong Các Sản Phẩm Gốm Sứ",
+          "Các loại men gốm được sử dụng phổ biến hiện nay",
+          "Men trắng"
+        ],
+        "recordIds": [
+          "KT06-5ea151747bad6b6558641731",
+          "KT06-4e84085f453ce9618803c441"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D01-02",
+    "question": "Vì sao men rạn có mạng vết nhỏ trên mặt?",
+    "datasetId": "D01",
+    "relevantChunkIds": [
+      "KT06-chunk-01e8a75c5658a2d587a7c543",
+      "BQ02-chunk-e4c98645f64edac7eeaf5c8a"
+    ],
+    "relevance": {
+      "KT06-chunk-01e8a75c5658a2d587a7c543": 2,
+      "BQ02-chunk-e4c98645f64edac7eeaf5c8a": 2
+    },
+    "evidenceNote": "Chênh lệch co giãn men và xương gốm.",
+    "sourceLocators": [
+      {
+        "chunkId": "KT06-chunk-01e8a75c5658a2d587a7c543",
+        "sourceId": "KT06",
+        "headingPath": [
+          "Các Loại Men Gốm Phổ Biến Và Tính Ứng Dụng Trong Các Sản Phẩm Gốm Sứ",
+          "Các loại men gốm được sử dụng phổ biến hiện nay",
+          "Men rạn"
+        ],
+        "recordIds": [
+          "KT06-aee3c8ce8546155f00d46166"
+        ]
+      },
+      {
+        "chunkId": "BQ02-chunk-e4c98645f64edac7eeaf5c8a",
+        "sourceId": "BQ02",
+        "headingPath": [
+          "How to Care for Handmade Pottery (and What to Do When It Breaks)",
+          "What if my handmade pottery develops tiny cracks?",
+          "Crazing: tiny cracks in the glaze"
+        ],
+        "recordIds": [
+          "BQ02-3f90d71c07c97925a819aa75",
+          "BQ02-afd90d35c372fbf10ab7593f",
+          "BQ02-d6779f74c7ecbc86bc38b579"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D01-03",
+    "question": "Men ngọc trông thế nào khi nhìn vào màu và độ bóng?",
+    "datasetId": "D01",
+    "relevantChunkIds": [
+      "KT06-chunk-c23bf0cec1ada1d9ba6510ab"
+    ],
+    "relevance": {
+      "KT06-chunk-c23bf0cec1ada1d9ba6510ab": 2
+    },
+    "evidenceNote": "Màu và vẻ ngoài của men ngọc.",
+    "sourceLocators": [
+      {
+        "chunkId": "KT06-chunk-c23bf0cec1ada1d9ba6510ab",
+        "sourceId": "KT06",
+        "headingPath": [
+          "Các Loại Men Gốm Phổ Biến Và Tính Ứng Dụng Trong Các Sản Phẩm Gốm Sứ",
+          "Các loại men gốm được sử dụng phổ biến hiện nay",
+          "Men ngọc"
+        ],
+        "recordIds": [
+          "KT06-c0dab34533d0c39ef45e06a2-s17b9185c90"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D01-04",
+    "question": "Men hỏa biến có thường đều một màu không?",
+    "datasetId": "D01",
+    "relevantChunkIds": [
+      "KT06-chunk-b5d5d8693ff436d0a3318fc1"
+    ],
+    "relevance": {
+      "KT06-chunk-b5d5d8693ff436d0a3318fc1": 2
+    },
+    "evidenceNote": "Các vệt loang và biến thiên sắc độ.",
+    "sourceLocators": [
+      {
+        "chunkId": "KT06-chunk-b5d5d8693ff436d0a3318fc1",
+        "sourceId": "KT06",
+        "headingPath": [
+          "Các Loại Men Gốm Phổ Biến Và Tính Ứng Dụng Trong Các Sản Phẩm Gốm Sứ",
+          "Các loại men gốm được sử dụng phổ biến hiện nay",
+          "Men hỏa biến"
+        ],
+        "recordIds": [
+          "KT06-f9c606ab59c775e875a9c3e2-s6b8b005bc1",
+          "KT06-e0f676a3e17db768f6a575b8-sa6363de733"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D01-05",
+    "question": "Đất sét hình thành từ đâu trong tự nhiên?",
+    "datasetId": "D01",
+    "relevantChunkIds": [
+      "KT05-chunk-ea07a929ddac847fcb592612"
+    ],
+    "relevance": {
+      "KT05-chunk-ea07a929ddac847fcb592612": 2
+    },
+    "evidenceNote": "Phong hóa đá, phân hủy đá granit và fenspat.",
+    "sourceLocators": [
+      {
+        "chunkId": "KT05-chunk-ea07a929ddac847fcb592612",
+        "sourceId": "KT05",
+        "headingPath": [
+          "Ceramic Arts Handbook",
+          "Clay and Claybodies",
+          "The Nature of Clay",
+          "What Is Clay?"
+        ],
+        "recordIds": [
+          "KT05-36774826d6a250a520d47005",
+          "KT05-1a48028d95dd456b5b21b46e",
+          "KT05-4b2dbc68c907b1034b5e65d0"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D01-06",
+    "question": "Người làm gốm phối đất sét với vật liệu khác để điều chỉnh những đặc tính nào?",
+    "datasetId": "D01",
+    "relevantChunkIds": [
+      "KT05-chunk-bae0187db53b997ed0ac54d3"
+    ],
+    "relevance": {
+      "KT05-chunk-bae0187db53b997ed0ac54d3": 2
+    },
+    "evidenceNote": "Mục tiêu của phối liệu xương gốm.",
+    "sourceLocators": [
+      {
+        "chunkId": "KT05-chunk-bae0187db53b997ed0ac54d3",
+        "sourceId": "KT05",
+        "headingPath": [
+          "Ceramic Arts Handbook",
+          "Clay and Claybodies",
+          "Claybodies"
+        ],
+        "recordIds": [
+          "KT05-849eb509dd0f1de12c727edc",
+          "KT05-e3e688e307c3bdc010b09fe1-s6302d0bf38"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D01-07",
+    "question": "Sứ xương có thêm chất gì vào phối liệu?",
+    "datasetId": "D01",
+    "relevantChunkIds": [
+      "KT05-chunk-cf4026664cf237de4bbbd877"
+    ],
+    "relevance": {
+      "KT05-chunk-cf4026664cf237de4bbbd877": 2
+    },
+    "evidenceNote": "Bone ash trong bone china.",
+    "sourceLocators": [
+      {
+        "chunkId": "KT05-chunk-cf4026664cf237de4bbbd877",
+        "sourceId": "KT05",
+        "headingPath": [
+          "Ceramic Arts Handbook",
+          "Clay and Claybodies",
+          "Claybodies"
+        ],
+        "recordIds": [
+          "KT05-2726990d43df3e4525972087-sd3e801b170",
+          "KT05-2726990d43df3e4525972087-s67933e09e5"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D01-08",
+    "question": "Nguyên liệu nền của stoneware thường là gì?",
+    "datasetId": "D01",
+    "relevantChunkIds": [
+      "KT05-chunk-e43c8bcd280470d3351b52d9"
+    ],
+    "relevance": {
+      "KT05-chunk-e43c8bcd280470d3351b52d9": 2
+    },
+    "evidenceNote": "Natural stoneware clay và fireclay.",
+    "sourceLocators": [
+      {
+        "chunkId": "KT05-chunk-e43c8bcd280470d3351b52d9",
+        "sourceId": "KT05",
+        "headingPath": [
+          "Ceramic Arts Handbook",
+          "Clay and Claybodies",
+          "Claybodies"
+        ],
+        "recordIds": [
+          "KT05-c92d4a1a9114ea9021dde9d2-sc9ff424390"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D01-09",
+    "question": "Nếu tạo hình bằng cách cuộn dây đất thì có bị giới hạn ở đồ tròn không?",
+    "datasetId": "D01",
+    "relevantChunkIds": [
+      "KT05-chunk-65dad965f30c6d3575ee42bd"
+    ],
+    "relevance": {
+      "KT05-chunk-65dad965f30c6d3575ee42bd": 2
+    },
+    "evidenceNote": "Tạo hình bằng cuộn đất.",
+    "sourceLocators": [
+      {
+        "chunkId": "KT05-chunk-65dad965f30c6d3575ee42bd",
+        "sourceId": "KT05",
+        "headingPath": [
+          "Ceramic Arts Handbook",
+          "Handbuilding"
+        ],
+        "recordIds": [
+          "KT05-f4fcc52eb109f8d63b75c185-s27873bae54"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D01-10",
+    "question": "Làm gốm bằng tấm đất mềm và tấm se cứng khác nhau ở chỗ nào?",
+    "datasetId": "D01",
+    "relevantChunkIds": [
+      "KT05-chunk-40bbd6ad83f0dca32070408f"
+    ],
+    "relevance": {
+      "KT05-chunk-40bbd6ad83f0dca32070408f": 2
+    },
+    "evidenceNote": "Soft-slab và stiff-slab mô tả trạng thái tấm.",
+    "sourceLocators": [
+      {
+        "chunkId": "KT05-chunk-40bbd6ad83f0dca32070408f",
+        "sourceId": "KT05",
+        "headingPath": [
+          "Ceramic Arts Handbook",
+          "Handbuilding"
+        ],
+        "recordIds": [
+          "KT05-9df9574cc55afb2ba7822f34-s6302d0bf38"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D01-11",
+    "question": "Men có thể trong hay đục, bóng hay mờ không?",
+    "datasetId": "D01",
+    "relevantChunkIds": [
+      "KT05-chunk-ace6606b06106e0d2bfc89a3"
+    ],
+    "relevance": {
+      "KT05-chunk-ace6606b06106e0d2bfc89a3": 2
+    },
+    "evidenceNote": "Tính trong và bề mặt men.",
+    "sourceLocators": [
+      {
+        "chunkId": "KT05-chunk-ace6606b06106e0d2bfc89a3",
+        "sourceId": "KT05",
+        "headingPath": [
+          "Ceramic Arts Handbook",
+          "Glazes and Glazing",
+          "Introduction to Glazing",
+          "Glaze Transparency and Surface"
+        ],
+        "recordIds": [
+          "KT05-aaf278739bd3fd19c240ab80-s1336320555"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D01-12",
+    "question": "Nung thay đổi độ bền của đồ gốm chưa nung ra sao?",
+    "datasetId": "D01",
+    "relevantChunkIds": [
+      "KT05-chunk-53eda15db069d34352703ff1"
+    ],
+    "relevance": {
+      "KT05-chunk-53eda15db069d34352703ff1": 2
+    },
+    "evidenceNote": "Nung giúp greenware trở thành vật bền.",
+    "sourceLocators": [
+      {
+        "chunkId": "KT05-chunk-53eda15db069d34352703ff1",
+        "sourceId": "KT05",
+        "headingPath": [
+          "Ceramic Arts Handbook",
+          "Kilns and Firing",
+          "The Degrees of Kiln Firing"
+        ],
+        "recordIds": [
+          "KT05-9bba9970a584904ff9727f5e-s327ed1797d"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D02-01",
+    "question": "Cốc vừa lấy từ tủ lạnh, rót nước sôi ngay có dễ nứt không?",
+    "datasetId": "D02",
+    "relevantChunkIds": [
+      "BQ01-chunk-4e8c4a2a955e665b3dfe39cf",
+      "BQ02-chunk-7480a53bb32421bb83dd41a0",
+      "BQ02-chunk-3ebd2c3f53836e36f9ba345b"
+    ],
+    "relevance": {
+      "BQ01-chunk-4e8c4a2a955e665b3dfe39cf": 2,
+      "BQ02-chunk-7480a53bb32421bb83dd41a0": 2,
+      "BQ02-chunk-3ebd2c3f53836e36f9ba345b": 2
+    },
+    "evidenceNote": "Sốc nhiệt khi đổi nhiệt đột ngột; ví dụ nước nóng.",
+    "sourceLocators": [
+      {
+        "chunkId": "BQ01-chunk-4e8c4a2a955e665b3dfe39cf",
+        "sourceId": "BQ01",
+        "headingPath": [
+          "Cách Bảo Quản Và Vệ Sinh Đồ Gốm Trang Trí Để Luôn Bền Đẹp",
+          "1. Cách Bảo Quản Đồ Gốm Trang Trí",
+          "1.1 Tránh để gốm sứ ở nơi có nhiệt độ quá cao"
+        ],
+        "recordIds": [
+          "BQ01-95c01d1dd353dc9f51c80fc9"
+        ]
+      },
+      {
+        "chunkId": "BQ02-chunk-7480a53bb32421bb83dd41a0",
+        "sourceId": "BQ02",
+        "headingPath": [
+          "How to Care for Handmade Pottery (and What to Do When It Breaks)",
+          "What is thermal shock, and why does it matter?"
+        ],
+        "recordIds": [
+          "BQ02-a952ebb6698a9e0e57a14efd",
+          "BQ02-59bc130eadbdd6195559a40d",
+          "BQ02-f4368cecd92aa95cf1da95f8"
+        ]
+      },
+      {
+        "chunkId": "BQ02-chunk-3ebd2c3f53836e36f9ba345b",
+        "sourceId": "BQ02",
+        "headingPath": [
+          "How to Care for Handmade Pottery (and What to Do When It Breaks)",
+          "What is thermal shock, and why does it matter?"
+        ],
+        "recordIds": [
+          "BQ02-a1eb4694015706ed6d6ddc95"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D02-02",
+    "question": "Xếp chồng nhiều món gốm trang trí có dễ làm sứt đồ bên dưới không?",
+    "datasetId": "D02",
+    "relevantChunkIds": [
+      "BQ01-chunk-def428340b21c5dd3a3c271d"
+    ],
+    "relevance": {
+      "BQ01-chunk-def428340b21c5dd3a3c271d": 2
+    },
+    "evidenceNote": "Va đập và áp lực khi chồng đồ.",
+    "sourceLocators": [
+      {
+        "chunkId": "BQ01-chunk-def428340b21c5dd3a3c271d",
+        "sourceId": "BQ01",
+        "headingPath": [
+          "Cách Bảo Quản Và Vệ Sinh Đồ Gốm Trang Trí Để Luôn Bền Đẹp",
+          "1. Cách Bảo Quản Đồ Gốm Trang Trí",
+          "1.2 Hạn chế va chạm mạnh và xếp chồng"
+        ],
+        "recordIds": [
+          "BQ01-709f6615ef0e7368c1930542",
+          "BQ01-dafefddc107e15da9e6eaf92"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D02-03",
+    "question": "Góc trưng gốm hơi ẩm, mình cần lưu ý gì để lớp men không bị ố?",
+    "datasetId": "D02",
+    "relevantChunkIds": [
+      "BQ01-chunk-aea21ad4844e7c93e2ad0b41"
+    ],
+    "relevance": {
+      "BQ01-chunk-aea21ad4844e7c93e2ad0b41": 2
+    },
+    "evidenceNote": "Môi trường khô thoáng và độ ẩm.",
+    "sourceLocators": [
+      {
+        "chunkId": "BQ01-chunk-aea21ad4844e7c93e2ad0b41",
+        "sourceId": "BQ01",
+        "headingPath": [
+          "Cách Bảo Quản Và Vệ Sinh Đồ Gốm Trang Trí Để Luôn Bền Đẹp",
+          "1. Cách Bảo Quản Đồ Gốm Trang Trí",
+          "1.3 Bảo quản đồ gốm sứ trong môi trường khô ráo"
+        ],
+        "recordIds": [
+          "BQ01-e3e8cc338191dab0da4a213f",
+          "BQ01-ada61f6304719e613ffcb69c"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D02-04",
+    "question": "Lau bụi bình trang trí bằng gì để hạn chế xước?",
+    "datasetId": "D02",
+    "relevantChunkIds": [
+      "BQ01-chunk-8d40d40de122da3c36ec639f",
+      "TV05-chunk-ff3d6dd7a4979d65d343e820"
+    ],
+    "relevance": {
+      "BQ01-chunk-8d40d40de122da3c36ec639f": 2,
+      "TV05-chunk-ff3d6dd7a4979d65d343e820": 2
+    },
+    "evidenceNote": "Khăn mềm; đối chiếu chăm sóc đồ trưng bày.",
+    "sourceLocators": [
+      {
+        "chunkId": "BQ01-chunk-8d40d40de122da3c36ec639f",
+        "sourceId": "BQ01",
+        "headingPath": [
+          "Cách Bảo Quản Và Vệ Sinh Đồ Gốm Trang Trí Để Luôn Bền Đẹp",
+          "2. Cách Vệ Sinh Đồ Gốm Trang Trí Đúng Cách",
+          "2.1 Sử dụng khăn mềm, dung dịch tẩy rửa nhẹ"
+        ],
+        "recordIds": [
+          "BQ01-d00fab4e67d795773a9bda17"
+        ]
+      },
+      {
+        "chunkId": "TV05-chunk-ff3d6dd7a4979d65d343e820",
+        "sourceId": "TV05",
+        "headingPath": [
+          "Đồ Lưu Niệm Gốm Sứ: Cách Chọn Quà Đẹp, Ý Nghĩa",
+          "Cách bảo quản đồ lưu niệm gốm"
+        ],
+        "recordIds": [
+          "TV05-bffcfa6fe331f569180d9fe3"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D02-05",
+    "question": "Có nên để đồ gốm trang trí ngâm nước lâu cho dễ rửa không?",
+    "datasetId": "D02",
+    "relevantChunkIds": [
+      "BQ01-chunk-1bb2c8e569064c3f90cb5051"
+    ],
+    "relevance": {
+      "BQ01-chunk-1bb2c8e569064c3f90cb5051": 2
+    },
+    "evidenceNote": "Ngâm lâu và ảnh hưởng lên men.",
+    "sourceLocators": [
+      {
+        "chunkId": "BQ01-chunk-1bb2c8e569064c3f90cb5051",
+        "sourceId": "BQ01",
+        "headingPath": [
+          "Cách Bảo Quản Và Vệ Sinh Đồ Gốm Trang Trí Để Luôn Bền Đẹp",
+          "2. Cách Vệ Sinh Đồ Gốm Trang Trí Đúng Cách",
+          "2.2 Không ngâm đồ gốm sứ quá lâu trong nước"
+        ],
+        "recordIds": [
+          "BQ01-9d03de270f6c95326653a321"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D02-06",
+    "question": "Làm sạch bụi mắc trong hoa văn nổi mà không làm trầy bằng cách nào?",
+    "datasetId": "D02",
+    "relevantChunkIds": [
+      "BQ01-chunk-a9d9d0a46692b3094c1e3c20"
+    ],
+    "relevance": {
+      "BQ01-chunk-a9d9d0a46692b3094c1e3c20": 2
+    },
+    "evidenceNote": "Dụng cụ mềm cho các khe rãnh.",
+    "sourceLocators": [
+      {
+        "chunkId": "BQ01-chunk-a9d9d0a46692b3094c1e3c20",
+        "sourceId": "BQ01",
+        "headingPath": [
+          "Cách Bảo Quản Và Vệ Sinh Đồ Gốm Trang Trí Để Luôn Bền Đẹp",
+          "2. Cách Vệ Sinh Đồ Gốm Trang Trí Đúng Cách",
+          "2.3 Vệ sinh các khe rãnh nhỏ bằng bàn chải lông mềm"
+        ],
+        "recordIds": [
+          "BQ01-ae5b447e4f6b55a4f20aca1c"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D02-07",
+    "question": "Khi dùng máy rửa bát cho món gốm phù hợp, nên xếp thế nào để tránh mẻ?",
+    "datasetId": "D02",
+    "relevantChunkIds": [
+      "BQ02-chunk-569edde89c90889063956ff5"
+    ],
+    "relevance": {
+      "BQ02-chunk-569edde89c90889063956ff5": 2
+    },
+    "evidenceNote": "Chừa khoảng trống giữa các món.",
+    "sourceLocators": [
+      {
+        "chunkId": "BQ02-chunk-569edde89c90889063956ff5",
+        "sourceId": "BQ02",
+        "headingPath": [
+          "How to Care for Handmade Pottery (and What to Do When It Breaks)",
+          "Is handmade pottery dishwasher safe?"
+        ],
+        "recordIds": [
+          "BQ02-cc09a2543ce814109828c821"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D02-08",
+    "question": "Ly có viền ánh kim có thể hâm trong lò vi sóng không?",
+    "datasetId": "D02",
+    "relevantChunkIds": [
+      "BQ02-chunk-fb65297aa102b642ab287b77",
+      "BQ02-chunk-4e42bcb15af47493bdd28799"
+    ],
+    "relevance": {
+      "BQ02-chunk-fb65297aa102b642ab287b77": 2,
+      "BQ02-chunk-4e42bcb15af47493bdd28799": 2
+    },
+    "evidenceNote": "Đồ trang trí kim loại và tia lửa.",
+    "sourceLocators": [
+      {
+        "chunkId": "BQ02-chunk-fb65297aa102b642ab287b77",
+        "sourceId": "BQ02",
+        "headingPath": [
+          "How to Care for Handmade Pottery (and What to Do When It Breaks)",
+          "Can handmade pottery go in the microwave?"
+        ],
+        "recordIds": [
+          "BQ02-9d11f0c593ffae6183f77761"
+        ]
+      },
+      {
+        "chunkId": "BQ02-chunk-4e42bcb15af47493bdd28799",
+        "sourceId": "BQ02",
+        "headingPath": [
+          "How to Care for Handmade Pottery (and What to Do When It Breaks)",
+          "Can handmade pottery go in the microwave?"
+        ],
+        "recordIds": [
+          "BQ02-b792381c320d2982277fd926",
+          "BQ02-56cca7cd179bc7f06e2b5a9d",
+          "BQ02-173ed03d34ce6f0ac809f306"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D02-09",
+    "question": "Chỉ biết cốc làm từ stoneware có đủ để dùng lò nướng không?",
+    "datasetId": "D02",
+    "relevantChunkIds": [
+      "BQ02-chunk-b6bd4393aa3d30f68d154b2b"
+    ],
+    "relevance": {
+      "BQ02-chunk-b6bd4393aa3d30f68d154b2b": 2
+    },
+    "evidenceNote": "Chất liệu không xác nhận công năng lò nướng.",
+    "sourceLocators": [
+      {
+        "chunkId": "BQ02-chunk-b6bd4393aa3d30f68d154b2b",
+        "sourceId": "BQ02",
+        "headingPath": [
+          "How to Care for Handmade Pottery (and What to Do When It Breaks)",
+          "Can handmade pottery go in the oven?"
+        ],
+        "recordIds": [
+          "BQ02-297fd7c2e1ce16605bc7b1d4",
+          "BQ02-531f946a35596c4920fe62da"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D02-10",
+    "question": "Vì sao nhà làm gốm thường chừa chân cốc không phủ men?",
+    "datasetId": "D02",
+    "relevantChunkIds": [
+      "BQ02-chunk-6c27917eac84baf1c3d35a52"
+    ],
+    "relevance": {
+      "BQ02-chunk-6c27917eac84baf1c3d35a52": 2
+    },
+    "evidenceNote": "Tránh men chảy và dính tấm kê lò.",
+    "sourceLocators": [
+      {
+        "chunkId": "BQ02-chunk-6c27917eac84baf1c3d35a52",
+        "sourceId": "BQ02",
+        "headingPath": [
+          "How to Care for Handmade Pottery (and What to Do When It Breaks)",
+          "Why is the bottom of my handmade pottery unglazed?"
+        ],
+        "recordIds": [
+          "BQ02-9b209192653615af15e2275d",
+          "BQ02-0350347b6ec91b767c751d9c"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D02-11",
+    "question": "Đồ uống có tính axit ảnh hưởng gì nếu men có nguy cơ thôi nhiễm?",
+    "datasetId": "D02",
+    "relevantChunkIds": [
+      "BQ02-chunk-c6acf89d490ea91fbf01d369"
+    ],
+    "relevance": {
+      "BQ02-chunk-c6acf89d490ea91fbf01d369": 2
+    },
+    "evidenceNote": "Đồ chua có thể làm tăng một số dạng thôi nhiễm.",
+    "sourceLocators": [
+      {
+        "chunkId": "BQ02-chunk-c6acf89d490ea91fbf01d369",
+        "sourceId": "BQ02",
+        "headingPath": [
+          "How to Care for Handmade Pottery (and What to Do When It Breaks)",
+          "Can chemicals leach out of pottery?"
+        ],
+        "recordIds": [
+          "BQ02-c3460f0ce1cb680a81451cbd"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D02-12",
+    "question": "Cốc gốm vỡ dán lại rồi có thể yên tâm dùng uống nước không?",
+    "datasetId": "D02",
+    "relevantChunkIds": [
+      "BQ02-chunk-f47a1942f9f62cfb78534540",
+      "BQ02-chunk-ec1b9eeebd1ed5e717205a8e",
+      "BQ02-chunk-9dd00ccf9808e8a7a65372d7"
+    ],
+    "relevance": {
+      "BQ02-chunk-f47a1942f9f62cfb78534540": 2,
+      "BQ02-chunk-ec1b9eeebd1ed5e717205a8e": 2,
+      "BQ02-chunk-9dd00ccf9808e8a7a65372d7": 2
+    },
+    "evidenceNote": "Phân biệt sửa ngoại quan với khả năng dùng cho đồ uống.",
+    "sourceLocators": [
+      {
+        "chunkId": "BQ02-chunk-f47a1942f9f62cfb78534540",
+        "sourceId": "BQ02",
+        "headingPath": [
+          "How to Care for Handmade Pottery (and What to Do When It Breaks)",
+          "My favorite mug broke. Can I glue it back together?"
+        ],
+        "recordIds": [
+          "BQ02-96dd9d4b285f7aa9a3bfdeb0"
+        ]
+      },
+      {
+        "chunkId": "BQ02-chunk-ec1b9eeebd1ed5e717205a8e",
+        "sourceId": "BQ02",
+        "headingPath": [
+          "How to Care for Handmade Pottery (and What to Do When It Breaks)",
+          "Is there a food-safe glue for broken ceramic mugs?"
+        ],
+        "recordIds": [
+          "BQ02-390faec13ba4fb9f8bb85357",
+          "BQ02-09e655e84169c7aaa082cfd7",
+          "BQ02-73ea6f341ec48a4072fabfcc"
+        ]
+      },
+      {
+        "chunkId": "BQ02-chunk-9dd00ccf9808e8a7a65372d7",
+        "sourceId": "BQ02",
+        "headingPath": [
+          "How to Care for Handmade Pottery (and What to Do When It Breaks)",
+          "What about kintsugi?"
+        ],
+        "recordIds": [
+          "BQ02-e79dd66c09c4edaeee40e0e5"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D03-01",
+    "question": "Phòng khách tối giản dùng bình hoa dáng nào cho hợp đường nét gọn?",
+    "datasetId": "D03",
+    "relevantChunkIds": [
+      "TV01-chunk-fdedad3d075b3fd91662540d",
+      "TV01-chunk-25a44e03afad0f5070042158"
+    ],
+    "relevance": {
+      "TV01-chunk-fdedad3d075b3fd91662540d": 2,
+      "TV01-chunk-25a44e03afad0f5070042158": 2
+    },
+    "evidenceNote": "Dáng hình học trong nội thất hiện đại.",
+    "sourceLocators": [
+      {
+        "chunkId": "TV01-chunk-fdedad3d075b3fd91662540d",
+        "sourceId": "TV01",
+        "headingPath": [
+          "Cách Chọn Bình Hoa Theo Phong Cách Nội Thất: Hiện Đại, Cổ Điển, Indochine",
+          "Phong Cách Nội Thất Hiện Đại (Modernism): Sự Tối Giản Và Phá Cách",
+          "Đặc điểm bình hoa phù hợp:"
+        ],
+        "recordIds": [
+          "TV01-7988e104c9c47c42bf7a74c9"
+        ]
+      },
+      {
+        "chunkId": "TV01-chunk-25a44e03afad0f5070042158",
+        "sourceId": "TV01",
+        "headingPath": [
+          "Cách Chọn Bình Hoa Theo Phong Cách Nội Thất: Hiện Đại, Cổ Điển, Indochine",
+          "Bảng So Sánh Chiến Lược Chọn Bình Hoa"
+        ],
+        "recordIds": [
+          "TV01-594ce90136920e56cfe6f074"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D03-02",
+    "question": "Nhà theo phong cách Đông Dương thì chọn bình hoa dáng gì?",
+    "datasetId": "D03",
+    "relevantChunkIds": [
+      "TV01-chunk-6a60d0687729d81cb199b1a1",
+      "TV01-chunk-25a44e03afad0f5070042158"
+    ],
+    "relevance": {
+      "TV01-chunk-6a60d0687729d81cb199b1a1": 2,
+      "TV01-chunk-25a44e03afad0f5070042158": 2
+    },
+    "evidenceNote": "Dáng vò, hũ hoặc bó mạ cho Indochine.",
+    "sourceLocators": [
+      {
+        "chunkId": "TV01-chunk-6a60d0687729d81cb199b1a1",
+        "sourceId": "TV01",
+        "headingPath": [
+          "Cách Chọn Bình Hoa Theo Phong Cách Nội Thất: Hiện Đại, Cổ Điển, Indochine",
+          "Phong Cách Nội Thất Indochine (Đông Dương): Bản Giao Hưởng Á - Âu",
+          "Đặc điểm bình hoa phù hợp:"
+        ],
+        "recordIds": [
+          "TV01-85d12097b4c32fc2365a0862"
+        ]
+      },
+      {
+        "chunkId": "TV01-chunk-25a44e03afad0f5070042158",
+        "sourceId": "TV01",
+        "headingPath": [
+          "Cách Chọn Bình Hoa Theo Phong Cách Nội Thất: Hiện Đại, Cổ Điển, Indochine",
+          "Bảng So Sánh Chiến Lược Chọn Bình Hoa"
+        ],
+        "recordIds": [
+          "TV01-594ce90136920e56cfe6f074"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D03-03",
+    "question": "Có thể dùng món gốm nào làm trung tâm trên bàn ăn?",
+    "datasetId": "D03",
+    "relevantChunkIds": [
+      "TV02-chunk-c481daa476e79ed9b90b896f"
+    ],
+    "relevance": {
+      "TV02-chunk-c481daa476e79ed9b90b896f": 2
+    },
+    "evidenceNote": "Bình và bát gốm làm centerpiece.",
+    "sourceLocators": [
+      {
+        "chunkId": "TV02-chunk-c481daa476e79ed9b90b896f",
+        "sourceId": "TV02",
+        "headingPath": [
+          "Decorating with Ceramics: 5 Ways to Style Your Home with Ceramix Pieces",
+          "1. Centerpiece Bowls and Vases"
+        ],
+        "recordIds": [
+          "TV02-71fe30d19be6ea5dc2c201d7"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D03-04",
+    "question": "Muốn đưa gốm lên tường thay vì bày kệ thì có gợi ý nào?",
+    "datasetId": "D03",
+    "relevantChunkIds": [
+      "TV02-chunk-b144a0acb92f3196119cb6c5",
+      "TV03-chunk-989c0b8fb07242cc2577ec1f",
+      "TV03-chunk-6630050afa62d1c7d976e802"
+    ],
+    "relevance": {
+      "TV02-chunk-b144a0acb92f3196119cb6c5": 2,
+      "TV03-chunk-989c0b8fb07242cc2577ec1f": 2,
+      "TV03-chunk-6630050afa62d1c7d976e802": 2
+    },
+    "evidenceNote": "Đĩa hoặc gạch trang trí trên tường.",
+    "sourceLocators": [
+      {
+        "chunkId": "TV02-chunk-b144a0acb92f3196119cb6c5",
+        "sourceId": "TV02",
+        "headingPath": [
+          "Decorating with Ceramics: 5 Ways to Style Your Home with Ceramix Pieces",
+          "4. Wall Art and Hanging Decor"
+        ],
+        "recordIds": [
+          "TV02-8223231c8a96ddd2c20a76d6-sf79ef65187"
+        ]
+      },
+      {
+        "chunkId": "TV03-chunk-989c0b8fb07242cc2577ec1f",
+        "sourceId": "TV03",
+        "headingPath": [
+          "Ceramic Art for Living Rooms: 9 Elegant Styling Ideas",
+          "4. Introduce Ceramic Wall Art"
+        ],
+        "recordIds": [
+          "TV03-b652bef977be7bf089ed8741"
+        ]
+      },
+      {
+        "chunkId": "TV03-chunk-6630050afa62d1c7d976e802",
+        "sourceId": "TV03",
+        "headingPath": [
+          "Ceramic Art for Living Rooms: 9 Elegant Styling Ideas",
+          "4. Introduce Ceramic Wall Art"
+        ],
+        "recordIds": [
+          "TV03-2920cc578dca22088ddff59d"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D03-05",
+    "question": "Bàn trà dùng mỗi ngày thì chọn món gốm dáng ra sao để vẫn tiện sinh hoạt?",
+    "datasetId": "D03",
+    "relevantChunkIds": [
+      "TV03-chunk-63ca7fb60deeedcc110485a5"
+    ],
+    "relevance": {
+      "TV03-chunk-63ca7fb60deeedcc110485a5": 2
+    },
+    "evidenceNote": "Cân đối tỷ lệ, chiều cao và độ vững.",
+    "sourceLocators": [
+      {
+        "chunkId": "TV03-chunk-63ca7fb60deeedcc110485a5",
+        "sourceId": "TV03",
+        "headingPath": [
+          "Ceramic Art for Living Rooms: 9 Elegant Styling Ideas",
+          "Give Every Ceramic Piece a Clear Role",
+          "2. Use Ceramic Art on Coffee Tables"
+        ],
+        "recordIds": [
+          "TV03-abc56498785503bdf1bebcfd",
+          "TV03-58dc2b03ef3c183beee72fa9",
+          "TV03-ba1e07088505a195cf1f2f8b"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D03-06",
+    "question": "Ánh sáng ban ngày và đèn ấm buổi tối làm màu men trông khác nhau ra sao?",
+    "datasetId": "D03",
+    "relevantChunkIds": [
+      "TV03-chunk-2294d7fa568c35d16d8dd56c"
+    ],
+    "relevance": {
+      "TV03-chunk-2294d7fa568c35d16d8dd56c": 2
+    },
+    "evidenceNote": "Thay đổi cảm nhận về màu men theo ánh sáng.",
+    "sourceLocators": [
+      {
+        "chunkId": "TV03-chunk-2294d7fa568c35d16d8dd56c",
+        "sourceId": "TV03",
+        "headingPath": [
+          "Ceramic Art for Living Rooms: 9 Elegant Styling Ideas",
+          "5. Use Glaze to Shape Light and Atmosphere"
+        ],
+        "recordIds": [
+          "TV03-d2930b7dc24e98a6914ec4af",
+          "TV03-0cb74f4377c9325b4f842361",
+          "TV03-06183d5576b27019d0907555",
+          "TV03-3f7928c7bb464a50298a3260"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D03-07",
+    "question": "Bày kín kệ có làm mất điểm nhấn của chiếc bình không?",
+    "datasetId": "D03",
+    "relevantChunkIds": [
+      "TV03-chunk-e16768abd1158d0748e0c775",
+      "TV03-chunk-42de58306f7af45d4aa32ba8"
+    ],
+    "relevance": {
+      "TV03-chunk-e16768abd1158d0748e0c775": 2,
+      "TV03-chunk-42de58306f7af45d4aa32ba8": 2
+    },
+    "evidenceNote": "Khoảng trống để thấy dáng và tránh rối.",
+    "sourceLocators": [
+      {
+        "chunkId": "TV03-chunk-e16768abd1158d0748e0c775",
+        "sourceId": "TV03",
+        "headingPath": [
+          "Ceramic Art for Living Rooms: 9 Elegant Styling Ideas",
+          "9. Use Negative Space as Part of the Design"
+        ],
+        "recordIds": [
+          "TV03-e476a2f58907295c5a599b88",
+          "TV03-e689f339c94603d2eb386978",
+          "TV03-e2f4365d53b241c288747015",
+          "TV03-1a46dbffc2afcdd57f9685bf"
+        ]
+      },
+      {
+        "chunkId": "TV03-chunk-42de58306f7af45d4aa32ba8",
+        "sourceId": "TV03",
+        "headingPath": [
+          "Ceramic Art for Living Rooms: 9 Elegant Styling Ideas",
+          "Common Living Room Styling Mistakes"
+        ],
+        "recordIds": [
+          "TV03-f155f74de20f3d977238f04d",
+          "TV03-47de02e4fdcba3fba01d63c8",
+          "TV03-6058aa49dafd414386e0b42d"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D03-08",
+    "question": "Phòng trần cao và tường rộng, món gốm nhỏ có bị chìm không?",
+    "datasetId": "D03",
+    "relevantChunkIds": [
+      "TV03-chunk-9744603994de28ebdb02b9e0"
+    ],
+    "relevance": {
+      "TV03-chunk-9744603994de28ebdb02b9e0": 2
+    },
+    "evidenceNote": "Tỷ lệ với không gian và khoảng cách nhìn.",
+    "sourceLocators": [
+      {
+        "chunkId": "TV03-chunk-9744603994de28ebdb02b9e0",
+        "sourceId": "TV03",
+        "headingPath": [
+          "Ceramic Art for Living Rooms: 9 Elegant Styling Ideas",
+          "Ceramic Art for Dubai Villas and Apartments"
+        ],
+        "recordIds": [
+          "TV03-af23f89c34d8de689f72109f",
+          "TV03-b201eeda2b1b91ade107d27c",
+          "TV03-59a3261530f11a0e7a7d4abb"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D03-09",
+    "question": "Tặng cốc cho người uống espresso, nên ưu tiên dung tích hay họa tiết trước?",
+    "datasetId": "D03",
+    "relevantChunkIds": [
+      "TV04-chunk-3ecf09374b88defe969e9560",
+      "TV04-chunk-93129e7b37f1cf46b3b462c4"
+    ],
+    "relevance": {
+      "TV04-chunk-3ecf09374b88defe969e9560": 2,
+      "TV04-chunk-93129e7b37f1cf46b3b462c4": 2
+    },
+    "evidenceNote": "Thói quen đồ uống và dung tích trước ngoại quan.",
+    "sourceLocators": [
+      {
+        "chunkId": "TV04-chunk-3ecf09374b88defe969e9560",
+        "sourceId": "TV04",
+        "headingPath": [
+          "How to choose the Perfect Ceramic Gift",
+          "A guide to gifting somebody’s favourite cup"
+        ],
+        "recordIds": [
+          "TV04-369ceb1fd568f2028912328f"
+        ]
+      },
+      {
+        "chunkId": "TV04-chunk-93129e7b37f1cf46b3b462c4",
+        "sourceId": "TV04",
+        "headingPath": [
+          "How to choose the Perfect Ceramic Gift",
+          "A guide to gifting somebody’s favourite cup"
+        ],
+        "recordIds": [
+          "TV04-70fe11d004f529d120f4368e"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D03-10",
+    "question": "Tặng ly có quai thì nên tìm hiểu điều gì về cách cầm của người nhận?",
+    "datasetId": "D03",
+    "relevantChunkIds": [
+      "TV04-chunk-73a754cddb51467371a8f91b"
+    ],
+    "relevance": {
+      "TV04-chunk-73a754cddb51467371a8f91b": 2
+    },
+    "evidenceNote": "Quai và thói quen xỏ ngón, cầm nắm.",
+    "sourceLocators": [
+      {
+        "chunkId": "TV04-chunk-73a754cddb51467371a8f91b",
+        "sourceId": "TV04",
+        "headingPath": [
+          "How to choose the Perfect Ceramic Gift",
+          "A guide to gifting somebody’s favourite cup"
+        ],
+        "recordIds": [
+          "TV04-0810112a0e66939931947d66"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D03-11",
+    "question": "Chọn bộ trà làm quà cho người hay tiếp khách cần xem những gì?",
+    "datasetId": "D03",
+    "relevantChunkIds": [
+      "TV05-chunk-c7bd3d6f8b1f36224f7305b4"
+    ],
+    "relevance": {
+      "TV05-chunk-c7bd3d6f8b1f36224f7305b4": 2
+    },
+    "evidenceNote": "Số người dùng, dung tích ấm, độ vừa tay của quai.",
+    "sourceLocators": [
+      {
+        "chunkId": "TV05-chunk-c7bd3d6f8b1f36224f7305b4",
+        "sourceId": "TV05",
+        "headingPath": [
+          "Đồ Lưu Niệm Gốm Sứ: Cách Chọn Quà Đẹp, Ý Nghĩa",
+          "Gợi ý đồ lưu niệm theo nhu cầu",
+          "Bộ trà"
+        ],
+        "recordIds": [
+          "TV05-41dae657356b720bbff958fa"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D03-12",
+    "question": "Khi chọn món gốm trưng kệ làm quà, kiểm tra đáy và hoàn thiện thế nào?",
+    "datasetId": "D03",
+    "relevantChunkIds": [
+      "TV05-chunk-ecc881a8ccbb671ce05c540b",
+      "TV03-chunk-ad4a11b0da0d6e1bb7e18266"
+    ],
+    "relevance": {
+      "TV05-chunk-ecc881a8ccbb671ce05c540b": 2,
+      "TV03-chunk-ad4a11b0da0d6e1bb7e18266": 2
+    },
+    "evidenceNote": "Mặt đáy vững, hình khối cân bằng, hoàn thiện.",
+    "sourceLocators": [
+      {
+        "chunkId": "TV05-chunk-ecc881a8ccbb671ce05c540b",
+        "sourceId": "TV05",
+        "headingPath": [
+          "Đồ Lưu Niệm Gốm Sứ: Cách Chọn Quà Đẹp, Ý Nghĩa",
+          "Cách kiểm tra chất lượng hoàn thiện"
+        ],
+        "recordIds": [
+          "TV05-51008a5ddc023923fadd12e2"
+        ]
+      },
+      {
+        "chunkId": "TV03-chunk-ad4a11b0da0d6e1bb7e18266",
+        "sourceId": "TV03",
+        "headingPath": [
+          "Ceramic Art for Living Rooms: 9 Elegant Styling Ideas",
+          "Ceramic Art for Dubai Villas and Apartments",
+          "Quality, Safety and Care Considerations"
+        ],
+        "recordIds": [
+          "TV03-35417b634525f43a06b3c33e",
+          "TV03-cd21f94c80cc2e730a5b6e7f"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D04-01",
+    "question": "Ngũ hành trong quan niệm dân gian gồm những hành nào?",
+    "datasetId": "D04",
+    "relevantChunkIds": [
+      "PT02-chunk-6dc1927121f3b3f8932245f0"
+    ],
+    "relevance": {
+      "PT02-chunk-6dc1927121f3b3f8932245f0": 2
+    },
+    "evidenceNote": "Danh sách năm hành.",
+    "sourceLocators": [
+      {
+        "chunkId": "PT02-chunk-6dc1927121f3b3f8932245f0",
+        "sourceId": "PT02",
+        "headingPath": [
+          "Hiểu về Ngũ hành, phương hướng, màu sắc, vật liệu, hình khối của Ngũ hành",
+          "Ngũ hành là gì?"
+        ],
+        "recordIds": [
+          "PT02-1366743da7d8767fbab2e2e2"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D04-02",
+    "question": "Trong vòng tương sinh, hành Thủy sinh hành nào?",
+    "datasetId": "D04",
+    "relevantChunkIds": [
+      "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e"
+    ],
+    "relevance": {
+      "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e": 2
+    },
+    "evidenceNote": "Thủy sinh Mộc.",
+    "sourceLocators": [
+      {
+        "chunkId": "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e",
+        "sourceId": "PT02",
+        "headingPath": [
+          "Hiểu về Ngũ hành, phương hướng, màu sắc, vật liệu, hình khối của Ngũ hành",
+          "Các quy luật và quan hệ của Ngũ hành"
+        ],
+        "recordIds": [
+          "PT02-f7e6254dc5a1cb467a23c093",
+          "PT02-a65eb729af72853e485e3a61",
+          "PT02-448957c582add9d9523b348d",
+          "PT02-f39f00ad7c8b9409dd4d02ad",
+          "PT02-331c5a2a6e36d1493308da90",
+          "PT02-298c6dd20a356532f3e0dfd6",
+          "PT02-2b97bc0495f6cb3955dfcd9e",
+          "PT02-c6603bc5ef059ec08048b953",
+          "PT02-46e2b62130f180f449d16079",
+          "PT02-c8510893904f2eb548ded907"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D04-03",
+    "question": "Trong vòng tương khắc, hành nào khắc Hỏa?",
+    "datasetId": "D04",
+    "relevantChunkIds": [
+      "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e"
+    ],
+    "relevance": {
+      "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e": 2
+    },
+    "evidenceNote": "Thủy khắc Hỏa.",
+    "sourceLocators": [
+      {
+        "chunkId": "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e",
+        "sourceId": "PT02",
+        "headingPath": [
+          "Hiểu về Ngũ hành, phương hướng, màu sắc, vật liệu, hình khối của Ngũ hành",
+          "Các quy luật và quan hệ của Ngũ hành"
+        ],
+        "recordIds": [
+          "PT02-f7e6254dc5a1cb467a23c093",
+          "PT02-a65eb729af72853e485e3a61",
+          "PT02-448957c582add9d9523b348d",
+          "PT02-f39f00ad7c8b9409dd4d02ad",
+          "PT02-331c5a2a6e36d1493308da90",
+          "PT02-298c6dd20a356532f3e0dfd6",
+          "PT02-2b97bc0495f6cb3955dfcd9e",
+          "PT02-c6603bc5ef059ec08048b953",
+          "PT02-46e2b62130f180f449d16079",
+          "PT02-c8510893904f2eb548ded907"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D04-04",
+    "question": "Theo cách phối màu ngũ hành, màu đen thường ứng với hành nào?",
+    "datasetId": "D04",
+    "relevantChunkIds": [
+      "PT01-chunk-fcceeacef258f81369c2eceb",
+      "PT02-chunk-359b4279d418cf748a053bd1",
+      "PT03-chunk-5e6c60e976317fe0991c048d"
+    ],
+    "relevance": {
+      "PT01-chunk-fcceeacef258f81369c2eceb": 2,
+      "PT02-chunk-359b4279d418cf748a053bd1": 2,
+      "PT03-chunk-5e6c60e976317fe0991c048d": 2
+    },
+    "evidenceNote": "Black/đen ứng Thủy trong các bảng.",
+    "sourceLocators": [
+      {
+        "chunkId": "PT01-chunk-fcceeacef258f81369c2eceb",
+        "sourceId": "PT01",
+        "headingPath": [
+          "Colours and Feng shui"
+        ],
+        "recordIds": [
+          "PT01-4c7d8a0ebca34bfb3a6ddfd3"
+        ]
+      },
+      {
+        "chunkId": "PT02-chunk-359b4279d418cf748a053bd1",
+        "sourceId": "PT02",
+        "headingPath": [
+          "Hiểu về Ngũ hành, phương hướng, màu sắc, vật liệu, hình khối của Ngũ hành",
+          "Ứng dụng của Ngũ hành"
+        ],
+        "recordIds": [
+          "PT02-de78898eca2bf69054ecbb7c"
+        ]
+      },
+      {
+        "chunkId": "PT03-chunk-5e6c60e976317fe0991c048d",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm",
+          "30 nạp âm chia theo 5 hành"
+        ],
+        "recordIds": [
+          "PT03-3010a46a365538388de1daf6"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D04-05",
+    "question": "Muốn phối một món gốm màu vàng theo ngũ hành thì màu này thường ứng với hành nào?",
+    "datasetId": "D04",
+    "relevantChunkIds": [
+      "PT01-chunk-fcceeacef258f81369c2eceb",
+      "PT02-chunk-359b4279d418cf748a053bd1",
+      "PT03-chunk-d2dbb1e402df2236ef6e656e"
+    ],
+    "relevance": {
+      "PT01-chunk-fcceeacef258f81369c2eceb": 2,
+      "PT02-chunk-359b4279d418cf748a053bd1": 2,
+      "PT03-chunk-d2dbb1e402df2236ef6e656e": 2
+    },
+    "evidenceNote": "Yellow/vàng ứng Thổ.",
+    "sourceLocators": [
+      {
+        "chunkId": "PT01-chunk-fcceeacef258f81369c2eceb",
+        "sourceId": "PT01",
+        "headingPath": [
+          "Colours and Feng shui"
+        ],
+        "recordIds": [
+          "PT01-4c7d8a0ebca34bfb3a6ddfd3"
+        ]
+      },
+      {
+        "chunkId": "PT02-chunk-359b4279d418cf748a053bd1",
+        "sourceId": "PT02",
+        "headingPath": [
+          "Hiểu về Ngũ hành, phương hướng, màu sắc, vật liệu, hình khối của Ngũ hành",
+          "Ứng dụng của Ngũ hành"
+        ],
+        "recordIds": [
+          "PT02-de78898eca2bf69054ecbb7c"
+        ]
+      },
+      {
+        "chunkId": "PT03-chunk-d2dbb1e402df2236ef6e656e",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm",
+          "30 nạp âm chia theo 5 hành"
+        ],
+        "recordIds": [
+          "PT03-3010a46a365538388de1daf6"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D04-06",
+    "question": "Màu xanh lá thường gắn với hành gì trong bảng màu bản mệnh?",
+    "datasetId": "D04",
+    "relevantChunkIds": [
+      "PT02-chunk-359b4279d418cf748a053bd1",
+      "PT03-chunk-8c459aa65f140e3d093d123a"
+    ],
+    "relevance": {
+      "PT02-chunk-359b4279d418cf748a053bd1": 2,
+      "PT03-chunk-8c459aa65f140e3d093d123a": 2
+    },
+    "evidenceNote": "Xanh lá ứng Mộc theo PT02 và PT03.",
+    "sourceLocators": [
+      {
+        "chunkId": "PT02-chunk-359b4279d418cf748a053bd1",
+        "sourceId": "PT02",
+        "headingPath": [
+          "Hiểu về Ngũ hành, phương hướng, màu sắc, vật liệu, hình khối của Ngũ hành",
+          "Ứng dụng của Ngũ hành"
+        ],
+        "recordIds": [
+          "PT02-de78898eca2bf69054ecbb7c"
+        ]
+      },
+      {
+        "chunkId": "PT03-chunk-8c459aa65f140e3d093d123a",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm",
+          "30 nạp âm chia theo 5 hành"
+        ],
+        "recordIds": [
+          "PT03-3010a46a365538388de1daf6"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D04-07",
+    "question": "Nạp âm trong bảng năm sinh có nghĩa là gì?",
+    "datasetId": "D04",
+    "relevantChunkIds": [
+      "PT03-chunk-6f636370e94c9eca49d9017c",
+      "PT03-chunk-890d02f3a9d16ecfdd516344",
+      "PT03-chunk-6966bda9fe68df1a48e38eb1"
+    ],
+    "relevance": {
+      "PT03-chunk-6f636370e94c9eca49d9017c": 2,
+      "PT03-chunk-890d02f3a9d16ecfdd516344": 2,
+      "PT03-chunk-6966bda9fe68df1a48e38eb1": 2
+    },
+    "evidenceNote": "Ngũ hành gắn theo cặp năm can chi.",
+    "sourceLocators": [
+      {
+        "chunkId": "PT03-chunk-6f636370e94c9eca49d9017c",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm"
+        ],
+        "recordIds": [
+          "PT03-59347281424b5b5de8065fbd"
+        ]
+      },
+      {
+        "chunkId": "PT03-chunk-890d02f3a9d16ecfdd516344",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm",
+          "Nạp âm là gì? Vì sao gọi là “ngũ hành nạp âm”"
+        ],
+        "recordIds": [
+          "PT03-97a34cb76e057a1c58cecbe6"
+        ]
+      },
+      {
+        "chunkId": "PT03-chunk-6966bda9fe68df1a48e38eb1",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm",
+          "Câu hỏi thường gặp"
+        ],
+        "recordIds": [
+          "PT03-16864e3b61f8e273bb6dc85a"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D04-08",
+    "question": "Có bao nhiêu nạp âm và được chia thế nào cho từng hành?",
+    "datasetId": "D04",
+    "relevantChunkIds": [
+      "PT03-chunk-6f636370e94c9eca49d9017c",
+      "PT03-chunk-d8ab34d5faa3fca4d921f9a5",
+      "PT03-chunk-1d64e742130a185bb95f0d22",
+      "PT03-chunk-4a2c8181c1e3830ff0ccf9f4"
+    ],
+    "relevance": {
+      "PT03-chunk-6f636370e94c9eca49d9017c": 2,
+      "PT03-chunk-d8ab34d5faa3fca4d921f9a5": 2,
+      "PT03-chunk-1d64e742130a185bb95f0d22": 2,
+      "PT03-chunk-4a2c8181c1e3830ff0ccf9f4": 2
+    },
+    "evidenceNote": "30 nạp âm, sáu mỗi hành.",
+    "sourceLocators": [
+      {
+        "chunkId": "PT03-chunk-6f636370e94c9eca49d9017c",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm"
+        ],
+        "recordIds": [
+          "PT03-59347281424b5b5de8065fbd"
+        ]
+      },
+      {
+        "chunkId": "PT03-chunk-d8ab34d5faa3fca4d921f9a5",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm",
+          "Tóm tắt nhanh"
+        ],
+        "recordIds": [
+          "PT03-ce792428ada752524de3b2bb"
+        ]
+      },
+      {
+        "chunkId": "PT03-chunk-1d64e742130a185bb95f0d22",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm",
+          "30 nạp âm chia theo 5 hành"
+        ],
+        "recordIds": [
+          "PT03-3a5fac9369733613f00bc638"
+        ]
+      },
+      {
+        "chunkId": "PT03-chunk-4a2c8181c1e3830ff0ccf9f4",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm",
+          "Câu hỏi thường gặp"
+        ],
+        "recordIds": [
+          "PT03-fb4df96cedce805f215b2d67"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D04-09",
+    "question": "Người sinh năm âm lịch 1984 tra được nạp âm nào?",
+    "datasetId": "D04",
+    "relevantChunkIds": [
+      "PT03-chunk-ca856bcf2d59c25a926bd8a8",
+      "PT03-chunk-d4ffc828940a6a7365cbd3ea"
+    ],
+    "relevance": {
+      "PT03-chunk-ca856bcf2d59c25a926bd8a8": 2,
+      "PT03-chunk-d4ffc828940a6a7365cbd3ea": 2
+    },
+    "evidenceNote": "Hàng Giáp Tý; Hải Trung Kim.",
+    "sourceLocators": [
+      {
+        "chunkId": "PT03-chunk-ca856bcf2d59c25a926bd8a8",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm",
+          "Bảng tra ngũ hành nạp âm đủ 60 năm (1924–2043)"
+        ],
+        "recordIds": [
+          "PT03-03efafc8391362ac7b8097e7"
+        ]
+      },
+      {
+        "chunkId": "PT03-chunk-d4ffc828940a6a7365cbd3ea",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm",
+          "30 nạp âm chia theo 5 hành"
+        ],
+        "recordIds": [
+          "PT03-3010a46a365538388de1daf6"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D04-10",
+    "question": "Năm Nhâm Ngọ 2002 thuộc nạp âm nào?",
+    "datasetId": "D04",
+    "relevantChunkIds": [
+      "PT03-chunk-bffe1307f2ddbff15b1438e8",
+      "PT03-chunk-8c459aa65f140e3d093d123a"
+    ],
+    "relevance": {
+      "PT03-chunk-bffe1307f2ddbff15b1438e8": 2,
+      "PT03-chunk-8c459aa65f140e3d093d123a": 2
+    },
+    "evidenceNote": "Hàng Nhâm Ngọ; Dương Liễu Mộc.",
+    "sourceLocators": [
+      {
+        "chunkId": "PT03-chunk-bffe1307f2ddbff15b1438e8",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm",
+          "Bảng tra ngũ hành nạp âm đủ 60 năm (1924–2043)"
+        ],
+        "recordIds": [
+          "PT03-03efafc8391362ac7b8097e7"
+        ]
+      },
+      {
+        "chunkId": "PT03-chunk-8c459aa65f140e3d093d123a",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm",
+          "30 nạp âm chia theo 5 hành"
+        ],
+        "recordIds": [
+          "PT03-3010a46a365538388de1daf6"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D04-11",
+    "question": "Sinh đầu năm dương lịch mà chưa đến Tết thì tra theo năm nào?",
+    "datasetId": "D04",
+    "relevantChunkIds": [
+      "PT03-chunk-4a66ef39162ed5e389ed41b0",
+      "PT03-chunk-4be1b73972c6f750d764f7c8",
+      "PT03-chunk-40c037bf5edb16e9c940d883"
+    ],
+    "relevance": {
+      "PT03-chunk-4a66ef39162ed5e389ed41b0": 2,
+      "PT03-chunk-4be1b73972c6f750d764f7c8": 2,
+      "PT03-chunk-40c037bf5edb16e9c940d883": 2
+    },
+    "evidenceNote": "Quy ước lấy năm âm lịch trước.",
+    "sourceLocators": [
+      {
+        "chunkId": "PT03-chunk-4a66ef39162ed5e389ed41b0",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm",
+          "Bảng tra ngũ hành nạp âm đủ 60 năm (1924–2043)"
+        ],
+        "recordIds": [
+          "PT03-0bdbecc7f1768068d74e7a26",
+          "PT03-71bf49e52b84b14b59ca423c"
+        ]
+      },
+      {
+        "chunkId": "PT03-chunk-4be1b73972c6f750d764f7c8",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm",
+          "Cách tra nạp âm theo năm sinh"
+        ],
+        "recordIds": [
+          "PT03-3850133d0f1ed254ed9325c5",
+          "PT03-8b41e9130f1f7e046f2b6aee"
+        ]
+      },
+      {
+        "chunkId": "PT03-chunk-40c037bf5edb16e9c940d883",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm",
+          "Câu hỏi thường gặp"
+        ],
+        "recordIds": [
+          "PT03-342884b3ce42089f0dd73e6f"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D04-12",
+    "question": "Có nên xem màu hợp mệnh là kết luận khoa học không?",
+    "datasetId": "D04",
+    "relevantChunkIds": [
+      "PT03-chunk-9367910dd6e472bf840f6b67",
+      "PT03-chunk-4a66ef39162ed5e389ed41b0"
+    ],
+    "relevance": {
+      "PT03-chunk-9367910dd6e472bf840f6b67": 2,
+      "PT03-chunk-4a66ef39162ed5e389ed41b0": 2
+    },
+    "evidenceNote": "Tính tham khảo của quan niệm dân gian.",
+    "sourceLocators": [
+      {
+        "chunkId": "PT03-chunk-9367910dd6e472bf840f6b67",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm",
+          "Câu hỏi thường gặp"
+        ],
+        "recordIds": [
+          "PT03-61cab6855945c2b1d9f69a62"
+        ]
+      },
+      {
+        "chunkId": "PT03-chunk-4a66ef39162ed5e389ed41b0",
+        "sourceId": "PT03",
+        "headingPath": [
+          "30 Nạp Âm Là Gì? Bảng Tra Ngũ Hành Nạp Âm Đủ 60 Năm",
+          "Bảng tra ngũ hành nạp âm đủ 60 năm (1924–2043)"
+        ],
+        "recordIds": [
+          "PT03-0bdbecc7f1768068d74e7a26",
+          "PT03-71bf49e52b84b14b59ca423c"
+        ]
+      }
+    ]
+  },
+  {
+    "queryId": "D05-01",
+    "question": "Trước khi xác nhận mua gốm, mình cần kiểm tra những thông tin nào của đơn?",
+    "datasetId": "D05",
+    "relevantChunkIds": [
+      "POL-ORDER_CANCELLATION-e07155027a76-01"
+    ],
+    "relevance": {
+      "POL-ORDER_CANCELLATION-e07155027a76-01": 2
+    },
+    "evidenceNote": "Kiểm tra giỏ và thông tin người nhận trước khi xác nhận.",
+    "sourceLocators": [
+      {
+        "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-01",
+        "sourceId": "ORDER_CANCELLATION",
+        "headingPath": [
+          "Chính sách đặt hàng và hủy đơn",
+          "Đặt và theo dõi đơn hàng"
+        ],
+        "lines": {
+          "startLine": 2,
+          "endLine": 4
+        }
+      }
+    ]
+  },
+  {
+    "queryId": "D05-02",
+    "question": "Có thể theo dõi tiến độ đặt hàng ở đâu trên website?",
+    "datasetId": "D05",
+    "relevantChunkIds": [
+      "POL-ORDER_CANCELLATION-e07155027a76-01"
+    ],
+    "relevance": {
+      "POL-ORDER_CANCELLATION-e07155027a76-01": 2
+    },
+    "evidenceNote": "Mục Đơn hàng của tôi.",
+    "sourceLocators": [
+      {
+        "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-01",
+        "sourceId": "ORDER_CANCELLATION",
+        "headingPath": [
+          "Chính sách đặt hàng và hủy đơn",
+          "Đặt và theo dõi đơn hàng"
+        ],
+        "lines": {
+          "startLine": 2,
+          "endLine": 4
+        }
+      }
+    ]
+  },
+  {
+    "queryId": "D05-03",
+    "question": "Đơn chưa thanh toán đang xử lý thì mình tự hủy được chứ?",
+    "datasetId": "D05",
+    "relevantChunkIds": [
+      "POL-ORDER_CANCELLATION-e07155027a76-02"
+    ],
+    "relevance": {
+      "POL-ORDER_CANCELLATION-e07155027a76-02": 2
+    },
+    "evidenceNote": "Đơn chưa thanh toán, chờ xác nhận hoặc đang xử lý.",
+    "sourceLocators": [
+      {
+        "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-02",
+        "sourceId": "ORDER_CANCELLATION",
+        "headingPath": [
+          "Chính sách đặt hàng và hủy đơn",
+          "Hủy đơn"
+        ],
+        "lines": {
+          "startLine": 6,
+          "endLine": 10
+        }
+      }
+    ]
+  },
+  {
+    "queryId": "D05-04",
+    "question": "Đơn đã trả tiền rồi mà muốn hủy thì cần làm gì?",
+    "datasetId": "D05",
+    "relevantChunkIds": [
+      "POL-ORDER_CANCELLATION-e07155027a76-02",
+      "POL-ORDER_CANCELLATION-e07155027a76-03"
+    ],
+    "relevance": {
+      "POL-ORDER_CANCELLATION-e07155027a76-02": 2,
+      "POL-ORDER_CANCELLATION-e07155027a76-03": 2
+    },
+    "evidenceNote": "Liên hệ cửa hàng để kiểm tra trường hợp cụ thể.",
+    "sourceLocators": [
+      {
+        "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-02",
+        "sourceId": "ORDER_CANCELLATION",
+        "headingPath": [
+          "Chính sách đặt hàng và hủy đơn",
+          "Hủy đơn"
+        ],
+        "lines": {
+          "startLine": 6,
+          "endLine": 10
+        }
+      },
+      {
+        "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-03",
+        "sourceId": "ORDER_CANCELLATION",
+        "headingPath": [
+          "Chính sách đặt hàng và hủy đơn",
+          "Thay đổi thông tin và hỗ trợ"
+        ],
+        "lines": {
+          "startLine": 12,
+          "endLine": 15
+        }
+      }
+    ]
+  },
+  {
+    "queryId": "D05-05",
+    "question": "Nếu đã chọn VNPay khi đặt hàng thì thời hạn hoàn thành thanh toán tính từ lúc nào?",
+    "datasetId": "D05",
+    "relevantChunkIds": [
+      "POL-ORDER_CANCELLATION-e07155027a76-02"
+    ],
+    "relevance": {
+      "POL-ORDER_CANCELLATION-e07155027a76-02": 2
+    },
+    "evidenceNote": "30 phút từ lúc tạo đơn, với đơn đã chọn VNPay.",
+    "sourceLocators": [
+      {
+        "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-02",
+        "sourceId": "ORDER_CANCELLATION",
+        "headingPath": [
+          "Chính sách đặt hàng và hủy đơn",
+          "Hủy đơn"
+        ],
+        "lines": {
+          "startLine": 6,
+          "endLine": 10
+        }
+      }
+    ]
+  },
+  {
+    "queryId": "D05-06",
+    "question": "Lỡ nhập sai thông tin người nhận, cần đưa gì để nhân viên kiểm tra?",
+    "datasetId": "D05",
+    "relevantChunkIds": [
+      "POL-ORDER_CANCELLATION-e07155027a76-03"
+    ],
+    "relevance": {
+      "POL-ORDER_CANCELLATION-e07155027a76-03": 2
+    },
+    "evidenceNote": "Cung cấp mã đơn khi cần thay đổi thông tin.",
+    "sourceLocators": [
+      {
+        "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-03",
+        "sourceId": "ORDER_CANCELLATION",
+        "headingPath": [
+          "Chính sách đặt hàng và hủy đơn",
+          "Thay đổi thông tin và hỗ trợ"
+        ],
+        "lines": {
+          "startLine": 12,
+          "endLine": 15
+        }
+      }
+    ]
+  },
+  {
+    "queryId": "D05-07",
+    "question": "Chọn giao đến nhà thì có thể chờ nhận rồi mới trả tiền được không?",
+    "datasetId": "D05",
+    "relevantChunkIds": [
+      "POL-PAYMENT-7d364bbed38f-01"
+    ],
+    "relevance": {
+      "POL-PAYMENT-7d364bbed38f-01": 2
+    },
+    "evidenceNote": "COD áp dụng khi giao tận nơi.",
+    "sourceLocators": [
+      {
+        "chunkId": "POL-PAYMENT-7d364bbed38f-01",
+        "sourceId": "PAYMENT",
+        "headingPath": [
+          "Chính sách thanh toán",
+          "Cách thanh toán"
+        ],
+        "lines": {
+          "startLine": 2,
+          "endLine": 5
+        }
+      }
+    ]
+  },
+  {
+    "queryId": "D05-08",
+    "question": "Đến cửa hàng nhận gốm thì có trả ở quầy không và có mất phí giao không?",
+    "datasetId": "D05",
+    "relevantChunkIds": [
+      "POL-PAYMENT-7d364bbed38f-01",
+      "POL-SHIPPING-e49d82207cc1-01"
+    ],
+    "relevance": {
+      "POL-PAYMENT-7d364bbed38f-01": 2,
+      "POL-SHIPPING-e49d82207cc1-01": 2
+    },
+    "evidenceNote": "Thanh toán tại quầy và miễn phí vận chuyển, hai đoạn đều cần.",
+    "sourceLocators": [
+      {
+        "chunkId": "POL-PAYMENT-7d364bbed38f-01",
+        "sourceId": "PAYMENT",
+        "headingPath": [
+          "Chính sách thanh toán",
+          "Cách thanh toán"
+        ],
+        "lines": {
+          "startLine": 2,
+          "endLine": 5
+        }
+      },
+      {
+        "chunkId": "POL-SHIPPING-e49d82207cc1-01",
+        "sourceId": "SHIPPING",
+        "headingPath": [
+          "Chính sách giao hàng và vận chuyển",
+          "Giao hàng tận nơi và nhận tại cửa hàng"
+        ],
+        "lines": {
+          "startLine": 2,
+          "endLine": 6
+        }
+      }
+    ]
+  },
+  {
+    "queryId": "D05-09",
+    "question": "Tiền đã bị trừ nhưng đơn chưa xác nhận, có nên trả lần nữa luôn không?",
+    "datasetId": "D05",
+    "relevantChunkIds": [
+      "POL-PAYMENT-7d364bbed38f-02",
+      "POL-ORDER_CANCELLATION-e07155027a76-02"
+    ],
+    "relevance": {
+      "POL-PAYMENT-7d364bbed38f-02": 2,
+      "POL-ORDER_CANCELLATION-e07155027a76-02": 2
+    },
+    "evidenceNote": "Liên hệ đối soát trước khi thử lại.",
+    "sourceLocators": [
+      {
+        "chunkId": "POL-PAYMENT-7d364bbed38f-02",
+        "sourceId": "PAYMENT",
+        "headingPath": [
+          "Chính sách thanh toán",
+          "Xem trạng thái và đối soát"
+        ],
+        "lines": {
+          "startLine": 7,
+          "endLine": 9
+        }
+      },
+      {
+        "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-02",
+        "sourceId": "ORDER_CANCELLATION",
+        "headingPath": [
+          "Chính sách đặt hàng và hủy đơn",
+          "Hủy đơn"
+        ],
+        "lines": {
+          "startLine": 6,
+          "endLine": 10
+        }
+      }
+    ]
+  },
+  {
+    "queryId": "D05-10",
+    "question": "Giao tận nơi tính phí vận chuyển bao nhiêu cho một đơn?",
+    "datasetId": "D05",
+    "relevantChunkIds": [
+      "POL-SHIPPING-e49d82207cc1-01"
+    ],
+    "relevance": {
+      "POL-SHIPPING-e49d82207cc1-01": 2
+    },
+    "evidenceNote": "50.000 đồng mỗi đơn, hiển thị trước khi xác nhận.",
+    "sourceLocators": [
+      {
+        "chunkId": "POL-SHIPPING-e49d82207cc1-01",
+        "sourceId": "SHIPPING",
+        "headingPath": [
+          "Chính sách giao hàng và vận chuyển",
+          "Giao hàng tận nơi và nhận tại cửa hàng"
+        ],
+        "lines": {
+          "startLine": 2,
+          "endLine": 6
+        }
+      }
+    ]
+  },
+  {
+    "queryId": "D05-11",
+    "question": "Đặt giao đến nhà thì thường dự kiến bao lâu mới nhận được?",
+    "datasetId": "D05",
+    "relevantChunkIds": [
+      "POL-SHIPPING-e49d82207cc1-01"
+    ],
+    "relevance": {
+      "POL-SHIPPING-e49d82207cc1-01": 2
+    },
+    "evidenceNote": "Khoảng 1–7 ngày, thay đổi theo địa chỉ và vận chuyển.",
+    "sourceLocators": [
+      {
+        "chunkId": "POL-SHIPPING-e49d82207cc1-01",
+        "sourceId": "SHIPPING",
+        "headingPath": [
+          "Chính sách giao hàng và vận chuyển",
+          "Giao hàng tận nơi và nhận tại cửa hàng"
+        ],
+        "lines": {
+          "startLine": 2,
+          "endLine": 6
+        }
+      }
+    ]
+  },
+  {
+    "queryId": "D05-12",
+    "question": "Nhận bình bị vỡ, nên báo sớm trong bao lâu và cần gửi những gì?",
+    "datasetId": "D05",
+    "relevantChunkIds": [
+      "POL-SHIPPING-e49d82207cc1-02"
+    ],
+    "relevance": {
+      "POL-SHIPPING-e49d82207cc1-02": 2
+    },
+    "evidenceNote": "Khuyến nghị 48 giờ và bằng chứng phù hợp.",
+    "sourceLocators": [
+      {
+        "chunkId": "POL-SHIPPING-e49d82207cc1-02",
+        "sourceId": "SHIPPING",
+        "headingPath": [
+          "Chính sách giao hàng và vận chuyển",
+          "Kiểm tra hàng và báo sự cố"
+        ],
+        "lines": {
+          "startLine": 8,
+          "endLine": 12
+        }
+      }
+    ]
+  }
+]

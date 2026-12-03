@@ -1,0 +1,44 @@
+{
+  "kbVersion": "kb-v1-b60a14119e27e7f770ed",
+  "status": "passed",
+  "checks": {
+    "provenance": true,
+    "upstreamHashesUnchanged": true,
+    "completeProseCharacterCoverage": true,
+    "completeScopedTableCellCoverage": true,
+    "acyclicContext": true,
+    "uniqueChunkIds": true,
+    "jsonlRoundTrip": true
+  },
+  "contextOnlyAvailable": 201,
+  "contextOnlyUsed": 7,
+  "distinctSupportingRecords": 18,
+  "validatedUpstreamFiles": 160,
+  "structuredTables": {
+    "SELECTED": 5,
+    "HOLD": 1
+  },
+  "fullTableCells": 490,
+  "errors": 0,
+  "warningCount": 1,
+  "warnings": [
+    {
+      "code": "above_target_within_limit",
+      "chunks": 11
+    }
+  ],
+  "repeatability": {
+    "status": "passed",
+    "passes": 2,
+    "filesCompared": 39
+  },
+  "tests": {
+    "status": "passed",
+    "testsRun": 33,
+    "suites": {
+      "extraction": 19,
+      "processing": 8,
+      "chunking": 6
+    }
+  }
+}

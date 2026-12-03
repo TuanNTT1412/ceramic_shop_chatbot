@@ -1,0 +1,42 @@
+{
+  "e5-small": {
+    "model": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "context": 512,
+    "dimension": 384,
+    "pool": "mean",
+    "format": "e5"
+  },
+  "e5-base": {
+    "model": "intfloat/multilingual-e5-base",
+    "revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+    "context": 512,
+    "dimension": 768,
+    "pool": "mean",
+    "format": "e5"
+  },
+  "bge-m3": {
+    "model": "BAAI/bge-m3",
+    "revision": "57aacf8560157b7c1d4f771ce1a199877aeeec74",
+    "context": 8192,
+    "dimension": 1024,
+    "pool": "cls",
+    "format": "plain"
+  },
+  "gte-base": {
+    "model": "Alibaba-NLP/gte-multilingual-base",
+    "revision": "6dde5e2ebcac02a5459a3cf310346901fa1dc8ff",
+    "context": 8192,
+    "dimension": 768,
+    "pool": "cls",
+    "format": "plain"
+  },
+  "qwen3-06b": {
+    "model": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "context": 32768,
+    "dimension": 1024,
+    "pool": "last",
+    "format": "qwen"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "kgVersion": "kg-v1-3316b40e76112304ccd0",
+  "engineVersion": "5.26.0",
+  "database": "neo4j",
+  "namespace": "ceramic_shop_chatbot_domain",
+  "firstImport": {
+    "nodesCreated": 511,
+    "relationshipsCreated": 811
+  },
+  "secondImport": {
+    "nodesCreated": 0,
+    "relationshipsCreated": 0
+  },
+  "firstImportMethod": "inline_exported_cypher",
+  "secondImportMethod": "parameterized_json",
+  "nodes": 511,
+  "relationships": 811,
+  "exactNodeAndEdgeProperties": true,
+  "inlineCypherVerified": true,
+  "otherGraphBefore": {
+    "nodes": 0,
+    "relationships": 0
+  },
+  "otherGraphAfter": {
+    "nodes": 0,
+    "relationships": 0
+  }
+}

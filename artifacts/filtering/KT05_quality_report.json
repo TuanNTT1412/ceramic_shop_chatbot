@@ -1,0 +1,60 @@
+{
+  "sourceId": "KT05",
+  "format": "pdf",
+  "status": "passed",
+  "topics": [
+    "K01"
+  ],
+  "inputRecords": 610,
+  "outputDecisions": 622,
+  "splitParents": 11,
+  "counts": {
+    "SELECTED": 23,
+    "HOLD": 148,
+    "EXCLUDED": 451
+  },
+  "reasonCounts": {
+    "consumer_basics": 23,
+    "context_only": 76,
+    "document_furniture": 96,
+    "editorial_filler": 7,
+    "mixed_or_advanced": 2,
+    "source_condition_unclear": 1,
+    "specialized_production": 272,
+    "unresolved_extraction": 10,
+    "visual_review": 135
+  },
+  "selectedCoverage": {
+    "forming_and_firing": 11,
+    "glaze_basics": 2,
+    "materials_and_classes": 10
+  },
+  "tables": [],
+  "policyVersion": 3,
+  "policySha256": "ee64726b83063abeb4b52a7eaf8addd6d42a21f5880e0f97d2d8169ed8cd5373",
+  "inputs": {
+    "rawSha256": "f524de7662d7971d4f73b11244a03da6fea1ae14ab82c81a37fad7b569b7bd50",
+    "extractedSha256": "0ba610a842f18674a7241d165ccc7ef0775a1a8df2d7584616d70bc5c8edfb3a",
+    "extractionOutputSha256": {
+      "extracted.jsonl": "0ba610a842f18674a7241d165ccc7ef0775a1a8df2d7584616d70bc5c8edfb3a",
+      "readable.md": "6b840497d3e8776fdf4797795fc71c2b0e509b67af30e6edfb74b415815e981e",
+      "manifest.json": "be241b8c26896173d68a2e4ca4016aad08128c0d97938c02f44d390f33352dea",
+      "KT05_quality_report.json": "aa8752b9e3039c1e2013c38c34a24b3e366647955dc57f31108922de2478e606"
+    },
+    "cleanedSha256": "a44eaf48db83fcaea5b075b431fa1fee272acd170a35fc0315b4d9d2ff13f00b"
+  },
+  "checks": {
+    "allParentsAccountedFor": true,
+    "unchangedRawAndExtraction": true,
+    "provenance": true,
+    "selectedContextDependencies": true,
+    "tablesPreserved": true,
+    "jsonlRoundTrip": true
+  },
+  "outputSha256": {
+    "selected.jsonl": "82048c72a22350d2e50940bf08d29b7982324f3a6cb4689f858cd86314a57794",
+    "hold.jsonl": "0a4d869d4c54d09a23416c583ceb2c24c24a740df62228f1f9a10804fbb98029",
+    "excluded.jsonl": "df16bd6ec83bc80fc53dd8eba215a6cca8ddbfe84995a81dfdc0226c61ebac5e",
+    "selected-readable.md": "35480cf94b65aca58ca78e57c4dfabc297ddbd66975afc569ae7391213d2560a"
+  }
+}

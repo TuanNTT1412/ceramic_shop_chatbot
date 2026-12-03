@@ -1,0 +1,65 @@
+{
+  "sourceId": "PT02",
+  "format": "html",
+  "status": "passed",
+  "topics": [
+    "K05"
+  ],
+  "inputRecords": 35,
+  "outputDecisions": 35,
+  "splitParents": 0,
+  "counts": {
+    "SELECTED": 12,
+    "HOLD": 0,
+    "EXCLUDED": 23
+  },
+  "reasonCounts": {
+    "advanced_feng_shui": 15,
+    "context_only": 3,
+    "editorial_filler": 5,
+    "scoped_table": 1,
+    "traditional_framework": 11
+  },
+  "selectedCoverage": {
+    "element_colours": 1,
+    "five_elements": 1,
+    "generation_and_control": 10
+  },
+  "tables": [
+    {
+      "recordId": "PT02-de78898eca2bf69054ecbb7c",
+      "order": 33,
+      "status": "SELECTED",
+      "rows": 6,
+      "cells": 30,
+      "dataRows": 5
+    }
+  ],
+  "policyVersion": 1,
+  "policySha256": "1e5287f331581c210c2f87476f379aed1528d1848eb730efa7df91d7132ef22e",
+  "inputs": {
+    "rawSha256": "06a25cbcd339ea587ed676c7de116ba133cb39c76a9df53b5cfdeb3ed6f614e7",
+    "extractedSha256": "dba6f0550e0985d6b06cd3bb4b5c0a0b946abf2bb1622e8f9486e78be7befc1a",
+    "extractionOutputSha256": {
+      "extracted.jsonl": "dba6f0550e0985d6b06cd3bb4b5c0a0b946abf2bb1622e8f9486e78be7befc1a",
+      "readable.md": "b2895170a098ea280859badd642c369d9540db9bd6f7e083cc83f389885565c2",
+      "manifest.json": "761f7a8e2c17a83e494f8bfb1af55ce1f608baf7312fb4bf1a6e2f0433c19be9",
+      "PT02_quality_report.json": "ec3d5c2a560dbb5a953b51ad302cbee14f8934346a56033fc2f59c8a8c05d1bf"
+    },
+    "cleanedSha256": "6b0da1743e11ed4687f9545bd8858aa578446a3de082e52f126892d315965433"
+  },
+  "checks": {
+    "allParentsAccountedFor": true,
+    "unchangedRawAndExtraction": true,
+    "provenance": true,
+    "selectedContextDependencies": true,
+    "tablesPreserved": true,
+    "jsonlRoundTrip": true
+  },
+  "outputSha256": {
+    "selected.jsonl": "27383597c7891920e930d73a0b400f7eae0f7c398c6aecbf9c6b4d4c89ea3ac3",
+    "hold.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "excluded.jsonl": "82f8350bf7e97ed6497ef6a4d0826082b37e9c277188655ea6f6c7deaf52ea3d",
+    "selected-readable.md": "306fd0f86b80fb968bc5017ee72129713ba56695bbea6b1204ccf084de478b5a"
+  }
+}

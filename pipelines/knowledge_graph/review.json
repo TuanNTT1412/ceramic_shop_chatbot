@@ -1,0 +1,912 @@
+{
+  "kbVersion": "kb-v1-b60a14119e27e7f770ed",
+  "entities": {
+    "CeramicType:porcelain": {
+      "name": "Sứ",
+      "aliases": [
+        "porcelain"
+      ]
+    },
+    "CeramicType:stoneware": {
+      "name": "Stoneware",
+      "aliases": []
+    },
+    "CeramicType:earthenware": {
+      "name": "Earthenware",
+      "aliases": []
+    },
+    "CeramicType:bone-china": {
+      "name": "Sứ xương",
+      "aliases": [
+        "bone china"
+      ]
+    },
+    "CeramicType:decorative-ceramics": {
+      "name": "Gốm trang trí",
+      "aliases": [
+        "decorative ceramics"
+      ]
+    },
+    "CeramicType:ceramics": {
+      "name": "Đồ gốm sứ",
+      "aliases": [
+        "ceramic wares",
+        "pottery"
+      ]
+    },
+    "Material:bone-ash": {
+      "name": "Tro xương",
+      "aliases": [
+        "bone ash"
+      ]
+    },
+    "Material:stoneware-clay": {
+      "name": "Đất stoneware",
+      "aliases": [
+        "stoneware clay"
+      ]
+    },
+    "Material:fireclay": {
+      "name": "Đất chịu lửa",
+      "aliases": [
+        "fireclay"
+      ]
+    },
+    "Glaze:glaze": {
+      "name": "Men gốm",
+      "aliases": [
+        "glaze"
+      ]
+    },
+    "Glaze:crackle-glaze": {
+      "name": "Men rạn",
+      "aliases": [
+        "crackle glaze",
+        "crackle glazes"
+      ]
+    },
+    "Glaze:white-glaze": {
+      "name": "Men trắng",
+      "aliases": [
+        "white glaze"
+      ]
+    },
+    "Glaze:brown-glaze": {
+      "name": "Men nâu",
+      "aliases": [
+        "brown glaze"
+      ]
+    },
+    "Glaze:men-ngoc": {
+      "name": "Men ngọc",
+      "aliases": []
+    },
+    "Glaze:reactive-firing-glaze": {
+      "name": "Men hỏa biến",
+      "aliases": []
+    },
+    "Finish:matte": {
+      "name": "Bề mặt mờ",
+      "aliases": [
+        "matte",
+        "matt"
+      ]
+    },
+    "Finish:glossy": {
+      "name": "Bề mặt bóng",
+      "aliases": [
+        "glossy",
+        "gloss"
+      ]
+    },
+    "ManufacturingProcess:firing": {
+      "name": "Nung",
+      "aliases": [
+        "firing"
+      ]
+    },
+    "ManufacturingProcess:handbuilding": {
+      "name": "Tạo hình bằng tay",
+      "aliases": [
+        "handbuilding"
+      ]
+    },
+    "ManufacturingProcess:wheel-throwing": {
+      "name": "Tạo hình trên bàn xoay",
+      "aliases": [
+        "wheel throwing"
+      ]
+    },
+    "CareAction:stable-display": {
+      "name": "Đặt đồ trưng bày trên bề mặt vững",
+      "aliases": []
+    },
+    "CareAction:soft-cloth": {
+      "name": "Lau bằng khăn mềm",
+      "aliases": []
+    },
+    "CareAction:avoid-thermal-shock": {
+      "name": "Tránh thay đổi nhiệt độ đột ngột",
+      "aliases": []
+    },
+    "CareAction:review-interior-crazing": {
+      "name": "Kiểm tra vết rạn ở mặt trong đồ uống",
+      "aliases": []
+    },
+    "CareAction:avoid-harsh-cleaners": {
+      "name": "Tránh chất tẩy mạnh",
+      "aliases": []
+    },
+    "CareAction:follow-product-care": {
+      "name": "Làm theo hướng dẫn riêng của sản phẩm",
+      "aliases": []
+    },
+    "Usage:decoration": {
+      "name": "Trang trí",
+      "aliases": []
+    },
+    "Usage:functional-drinkware": {
+      "name": "Đồ uống có công năng",
+      "aliases": []
+    },
+    "Usage:oven": {
+      "name": "Dùng lò nướng",
+      "aliases": []
+    },
+    "Usage:food-contact": {
+      "name": "Tiếp xúc thực phẩm",
+      "aliases": []
+    },
+    "Usage:cup-selection": {
+      "name": "Chọn cốc",
+      "aliases": []
+    },
+    "Usage:plate-selection": {
+      "name": "Chọn đĩa",
+      "aliases": []
+    },
+    "Usage:ceramic-gift": {
+      "name": "Chọn quà gốm",
+      "aliases": []
+    },
+    "Usage:living-room-decor": {
+      "name": "Bài trí gốm phòng khách",
+      "aliases": []
+    },
+    "Usage:thermal-shock": {
+      "name": "Sốc nhiệt",
+      "aliases": [
+        "thermal shock"
+      ]
+    },
+    "Usage:vase-with-water": {
+      "name": "Bình có cắm nước",
+      "aliases": []
+    },
+    "Style:minimalist": {
+      "name": "Tối giản",
+      "aliases": [
+        "minimal rooms",
+        "minimalist"
+      ]
+    },
+    "Style:modern": {
+      "name": "Hiện đại",
+      "aliases": [
+        "modern"
+      ]
+    },
+    "Style:classic": {
+      "name": "Cổ điển",
+      "aliases": [
+        "classic"
+      ]
+    },
+    "Style:indochine": {
+      "name": "Indochine",
+      "aliases": []
+    },
+    "Convention:nap-am-lunar-year": {
+      "name": "Quy ước năm Nạp Âm của PT03",
+      "aliases": []
+    },
+    "Finish:gold-luster": {
+      "name": "Trang trí ánh vàng bằng vàng thật",
+      "aliases": [
+        "gold luster"
+      ]
+    },
+    "CeramicType:decorative-vase": {
+      "name": "Bình gốm trang trí",
+      "aliases": []
+    },
+    "CareAction:gentle-hand-wash": {
+      "name": "Rửa tay nhẹ nhàng",
+      "aliases": []
+    }
+  },
+  "prose": [
+    {
+      "sourceId": "KT05",
+      "order": 41,
+      "subject": "CeramicType:earthenware",
+      "predicate": "HAS_PROPERTY",
+      "statement": "Thân earthenware còn xốp khi nung thấp.",
+      "scope": "earthenware_low_firing",
+      "conditions": [
+        "thân earthenware",
+        "nung thấp"
+      ],
+      "claimType": "domain",
+      "polarity": "positive",
+      "value": "Có độ xốp"
+    },
+    {
+      "sourceId": "KT05",
+      "order": 43,
+      "subject": "CeramicType:porcelain",
+      "predicate": "HAS_PROPERTY",
+      "statement": "Sứ sau nung có thể trong mờ trong một số điều kiện.",
+      "scope": "porcelain_after_firing",
+      "conditions": [
+        "sau nung",
+        "trong một số điều kiện"
+      ],
+      "claimType": "domain",
+      "polarity": "positive",
+      "value": "Có thể trong mờ",
+      "anchor": "Under cer-"
+    },
+    {
+      "sourceId": "KT05",
+      "order": 43,
+      "subject": "CeramicType:bone-china",
+      "predicate": "HAS_MATERIAL",
+      "statement": "Tro xương là thành phần của sứ xương truyền thống theo mô tả nguồn.",
+      "scope": "bone_china_traditional",
+      "conditions": [],
+      "claimType": "domain",
+      "polarity": "positive",
+      "object": "Material:bone-ash",
+      "anchor": "True bone"
+    },
+    {
+      "sourceId": "KT05",
+      "order": 43,
+      "subject": "CeramicType:bone-china",
+      "predicate": "VARIANT_OF",
+      "statement": "Nguồn mô tả sứ xương là một dạng sứ trong mờ truyền thống.",
+      "scope": "bone_china_traditional",
+      "conditions": [],
+      "claimType": "domain",
+      "polarity": "positive",
+      "object": "CeramicType:porcelain",
+      "anchor": "True bone"
+    },
+    {
+      "sourceId": "KT05",
+      "order": 44,
+      "subject": "CeramicType:stoneware",
+      "predicate": "HAS_BASE_MATERIAL_OPTION",
+      "statement": "Đất stoneware là một lựa chọn nền của thân stoneware được mô tả.",
+      "scope": "stoneware_base_options",
+      "conditions": [
+        "có thể dùng đất stoneware và/hoặc fireclay"
+      ],
+      "claimType": "domain",
+      "polarity": "positive",
+      "object": "Material:stoneware-clay"
+    },
+    {
+      "sourceId": "KT05",
+      "order": 44,
+      "subject": "CeramicType:stoneware",
+      "predicate": "HAS_BASE_MATERIAL_OPTION",
+      "statement": "Fireclay là một lựa chọn nền của thân stoneware được mô tả.",
+      "scope": "stoneware_base_options",
+      "conditions": [
+        "có thể dùng đất stoneware và/hoặc fireclay"
+      ],
+      "claimType": "domain",
+      "polarity": "positive",
+      "object": "Material:fireclay"
+    },
+    {
+      "sourceId": "KT05",
+      "order": 560,
+      "subject": "ManufacturingProcess:firing",
+      "predicate": "HAS_PROPERTY",
+      "statement": "Nung có thể chuyển đồ gốm mộc thành dạng bền và cứng khi quá trình diễn ra thuận lợi.",
+      "scope": "general_firing",
+      "conditions": [
+        "khi quá trình nung diễn ra thuận lợi"
+      ],
+      "claimType": "domain",
+      "polarity": "positive",
+      "value": "Biến đồ gốm mộc thành dạng bền và cứng"
+    },
+    {
+      "sourceId": "KT05",
+      "order": 63,
+      "subject": "ManufacturingProcess:handbuilding",
+      "predicate": "HAS_PROPERTY",
+      "statement": "Nguồn chọn kỹ thuật tạo hình bằng tay tùy hình dạng hữu cơ hoặc hình học.",
+      "scope": "hand_forming_choices",
+      "conditions": [],
+      "claimType": "domain",
+      "polarity": "positive",
+      "value": "Có thể chọn cách tạo hình theo hình dạng mong muốn"
+    },
+    {
+      "sourceId": "KT05",
+      "order": 224,
+      "subject": "ManufacturingProcess:wheel-throwing",
+      "predicate": "HAS_PROPERTY",
+      "statement": "Nguồn mô tả tạo hình bàn xoay là phương pháp phổ biến trong bối cảnh phương Tây dựa trên văn hóa châu Âu.",
+      "scope": "western_wheel_throwing",
+      "conditions": [
+        "bối cảnh văn hóa phương Tây theo nguồn"
+      ],
+      "claimType": "domain",
+      "polarity": "positive",
+      "value": "Phổ biến trong bối cảnh phương Tây dựa trên văn hóa châu Âu"
+    },
+    {
+      "sourceId": "KT05",
+      "order": 27,
+      "subject": "CeramicType:ceramics",
+      "predicate": "HAS_PROPERTY",
+      "statement": "Khả năng không thấm sau nung cần xác định theo thân gốm và điều kiện nung.",
+      "scope": "unspecified_firing_porosity",
+      "conditions": [],
+      "claimType": "domain",
+      "polarity": "positive",
+      "value": "Không thấm sau nung",
+      "anchor": "impermeable stone",
+      "holdReason": "Diễn giải bao quát không đủ điều kiện để làm claim chung. KT05 #41 nêu riêng thân earthenware nung thấp."
+    },
+    {
+      "sourceId": "KT06",
+      "order": 4,
+      "subject": "Glaze:glaze",
+      "predicate": "HAS_PURPOSE",
+      "statement": "Men gốm có vai trò trang trí trên bề mặt đồ gốm.",
+      "scope": "ceramic_surface_decoration",
+      "conditions": [
+        "bề mặt đồ gốm"
+      ],
+      "claimType": "domain",
+      "polarity": "positive",
+      "object": "Usage:decoration"
+    },
+    {
+      "sourceId": "BQ02",
+      "order": 52,
+      "subject": "Glaze:glaze",
+      "predicate": "HAS_PURPOSE",
+      "statement": "Men gốm có vai trò trang trí trên bề mặt đồ gốm.",
+      "scope": "ceramic_surface_decoration",
+      "conditions": [
+        "bề mặt đồ gốm"
+      ],
+      "claimType": "domain",
+      "polarity": "positive",
+      "object": "Usage:decoration"
+    },
+    {
+      "sourceId": "KT06",
+      "order": 16,
+      "subject": "Glaze:crackle-glaze",
+      "predicate": "HAS_PROPERTY",
+      "statement": "Men rạn Bát Tràng có vết rạn bề mặt theo mô tả của nguồn.",
+      "scope": "bat_trang_crackle_glaze",
+      "conditions": [
+        "men rạn Bát Tràng"
+      ],
+      "claimType": "domain",
+      "polarity": "positive",
+      "value": "Tạo vết rạn trên bề mặt"
+    },
+    {
+      "sourceId": "BQ02",
+      "order": 66,
+      "subject": "Glaze:crackle-glaze",
+      "predicate": "HAS_PURPOSE",
+      "statement": "Một số nghệ nhân dùng men rạn có chủ ý để trang trí.",
+      "scope": "intentional_crackle_glaze",
+      "conditions": [
+        "hiệu ứng rạn có chủ ý"
+      ],
+      "claimType": "domain",
+      "polarity": "positive",
+      "object": "Usage:decoration"
+    },
+    {
+      "sourceId": "BQ02",
+      "order": 66,
+      "subject": "Usage:functional-drinkware",
+      "predicate": "HAS_CARE_INSTRUCTION",
+      "statement": "Rạn men ở mặt trong đồ uống có công năng cần được chú ý.",
+      "scope": "functional_drinkware_inner_crazing",
+      "conditions": [
+        "vết rạn ở mặt trong"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "object": "CareAction:review-interior-crazing"
+    },
+    {
+      "sourceId": "KT06",
+      "order": 13,
+      "subject": "Glaze:brown-glaze",
+      "predicate": "HAS_FINISH",
+      "statement": "Men nâu theo nguồn có thể có bề mặt mờ.",
+      "scope": "brown_glaze_appearance",
+      "conditions": [
+        "một trong các dạng bề mặt được mô tả"
+      ],
+      "claimType": "domain",
+      "polarity": "positive",
+      "object": "Finish:matte"
+    },
+    {
+      "sourceId": "KT06",
+      "order": 13,
+      "subject": "Glaze:brown-glaze",
+      "predicate": "HAS_FINISH",
+      "statement": "Men nâu theo nguồn có thể có bề mặt bóng.",
+      "scope": "brown_glaze_appearance",
+      "conditions": [
+        "một trong các dạng bề mặt được mô tả"
+      ],
+      "claimType": "domain",
+      "polarity": "positive",
+      "object": "Finish:glossy"
+    },
+    {
+      "sourceId": "KT06",
+      "order": 22,
+      "subject": "Glaze:men-ngoc",
+      "predicate": "HAS_FINISH",
+      "statement": "Nguồn mô tả độ bóng cao của men ngọc.",
+      "scope": "celadon_aesthetic_description",
+      "conditions": [
+        "men ngọc theo mô tả thẩm mỹ của KT06"
+      ],
+      "claimType": "domain",
+      "polarity": "positive",
+      "object": "Finish:glossy"
+    },
+    {
+      "sourceId": "BQ01",
+      "order": 9,
+      "subject": "CeramicType:decorative-ceramics",
+      "predicate": "HAS_CARE_INSTRUCTION",
+      "statement": "Đặt đồ gốm trang trí trên bề mặt vững khi trưng bày.",
+      "scope": "decorative_display_placement",
+      "conditions": [
+        "khi trưng bày đồ gốm trang trí"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "object": "CareAction:stable-display"
+    },
+    {
+      "sourceId": "TV05",
+      "order": 35,
+      "subject": "CeramicType:decorative-ceramics",
+      "predicate": "HAS_CARE_INSTRUCTION",
+      "statement": "Đặt đồ gốm trang trí trên bề mặt vững khi trưng bày.",
+      "scope": "decorative_display_placement",
+      "conditions": [
+        "khi trưng bày đồ gốm trang trí"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "object": "CareAction:stable-display"
+    },
+    {
+      "sourceId": "TV05",
+      "order": 35,
+      "subject": "CeramicType:decorative-ceramics",
+      "predicate": "HAS_CARE_INSTRUCTION",
+      "statement": "Có thể lau bụi đồ gốm trưng bày bằng khăn mềm.",
+      "scope": "decorative_gift_dusting",
+      "conditions": [
+        "khi lau bụi đồ trưng bày trong phạm vi đồ lưu niệm"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "object": "CareAction:soft-cloth"
+    },
+    {
+      "sourceId": "BQ01",
+      "order": 17,
+      "subject": "CeramicType:decorative-vase",
+      "predicate": "HAS_CARE_INSTRUCTION",
+      "statement": "Có thể dùng khăn mềm khi lau bình gốm trang trí.",
+      "scope": "decorative_vase_cleaning",
+      "conditions": [
+        "bình gốm trang trí"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "object": "CareAction:soft-cloth"
+    },
+    {
+      "sourceId": "BQ01",
+      "order": 25,
+      "subject": "Finish:glossy",
+      "predicate": "HAS_CARE_INSTRUCTION",
+      "statement": "Tránh chất tẩy có tính ăn mòn cao khi vệ sinh gốm trang trí có lớp men bóng.",
+      "scope": "glossy_decorative_glaze_cleaning",
+      "conditions": [
+        "gốm trang trí có lớp men bóng"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "object": "CareAction:avoid-harsh-cleaners"
+    },
+    {
+      "sourceId": "BQ01",
+      "order": 6,
+      "subject": "CeramicType:decorative-ceramics",
+      "predicate": "HAS_CARE_INSTRUCTION",
+      "statement": "Đồ gốm trang trí có thể nứt khi nhiệt độ thay đổi đột ngột.",
+      "scope": "decorative_ceramics_thermal_change",
+      "conditions": [
+        "gốm trang trí",
+        "thay đổi nhiệt độ đột ngột"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "object": "CareAction:avoid-thermal-shock"
+    },
+    {
+      "sourceId": "BQ02",
+      "order": 31,
+      "subject": "Usage:thermal-shock",
+      "predicate": "HAS_PROPERTY",
+      "statement": "Sốc nhiệt xảy ra khi đồ gốm trải qua thay đổi nhiệt độ đáng kể và đột ngột.",
+      "scope": "handmade_pottery_thermal_shock",
+      "conditions": [],
+      "claimType": "domain",
+      "polarity": "positive",
+      "value": "Thay đổi nhiệt độ đáng kể, đột ngột"
+    },
+    {
+      "sourceId": "BQ02",
+      "order": 28,
+      "subject": "CeramicType:stoneware",
+      "predicate": "GUARANTEES_USE",
+      "statement": "Riêng việc làm từ stoneware không bảo đảm món đồ dùng được trong lò nướng.",
+      "scope": "stoneware_oven_use",
+      "conditions": [
+        "chỉ biết chất liệu stoneware"
+      ],
+      "claimType": "domain",
+      "polarity": "negative",
+      "object": "Usage:oven"
+    },
+    {
+      "sourceId": "BQ02",
+      "order": 85,
+      "subject": "Finish:glossy",
+      "predicate": "GUARANTEES_USE",
+      "statement": "Vẻ bóng của men không tự bảo đảm an toàn khi tiếp xúc thực phẩm.",
+      "scope": "glossy_glaze_food_contact",
+      "conditions": [
+        "chỉ biết vẻ bóng của men"
+      ],
+      "claimType": "domain",
+      "polarity": "negative",
+      "object": "Usage:food-contact"
+    },
+    {
+      "sourceId": "TV03",
+      "order": 12,
+      "subject": "Finish:matte",
+      "predicate": "SUITABLE_FOR",
+      "statement": "Dáng gốm có bề mặt mờ có thể hợp phòng khách tối giản.",
+      "scope": "living_room_matte_style",
+      "conditions": [
+        "gợi ý phối phòng khách",
+        "tùy sở thích"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "object": "Style:minimalist"
+    },
+    {
+      "sourceId": "KT06",
+      "order": 30,
+      "subject": "Glaze:white-glaze",
+      "predicate": "SUITABLE_FOR",
+      "statement": "Men trắng là một gợi ý cho đồ trang trí theo phong cách hiện đại.",
+      "scope": "modern_decorative_glaze",
+      "conditions": [
+        "đồ trang trí",
+        "tùy thẩm mỹ"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "object": "Style:modern"
+    },
+    {
+      "sourceId": "KT06",
+      "order": 30,
+      "subject": "Glaze:reactive-firing-glaze",
+      "predicate": "SUITABLE_FOR",
+      "statement": "Men hỏa biến là một gợi ý cho đồ trang trí theo phong cách hiện đại.",
+      "scope": "modern_decorative_glaze",
+      "conditions": [
+        "đồ trang trí",
+        "tùy thẩm mỹ"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "object": "Style:modern"
+    },
+    {
+      "sourceId": "TV01",
+      "order": 11,
+      "subject": "Glaze:reactive-firing-glaze",
+      "predicate": "SUITABLE_FOR",
+      "statement": "Men hỏa biến là một lựa chọn thẩm mỹ cho bình hoa nội thất hiện đại.",
+      "scope": "modern_vase_glaze",
+      "conditions": [
+        "bình hoa",
+        "tùy thẩm mỹ"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "object": "Style:modern"
+    },
+    {
+      "sourceId": "TV03",
+      "order": 79,
+      "subject": "Usage:living-room-decor",
+      "predicate": "HAS_SELECTION_CRITERION",
+      "statement": "Khi bài trí gốm phòng khách, cân nhắc kiến trúc, khoảng cách nhìn và ánh sáng bên cạnh màu.",
+      "scope": "dubai_living_room_example",
+      "conditions": [
+        "gợi ý cho phòng khách trong ví dụ Dubai",
+        "tùy không gian"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "value": "Kiến trúc, khoảng cách nhìn và ánh sáng"
+    },
+    {
+      "sourceId": "TV03",
+      "order": 77,
+      "subject": "Usage:living-room-decor",
+      "predicate": "HAS_SELECTION_CRITERION",
+      "statement": "Cân nhắc tỷ lệ món gốm theo phòng lớn, mặt đặt rộng hoặc căn hộ.",
+      "scope": "dubai_living_room_example",
+      "conditions": [
+        "gợi ý cho phòng khách trong ví dụ Dubai",
+        "tùy không gian"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "value": "Tỷ lệ của vật trưng bày so với phòng và bề mặt đặt"
+    },
+    {
+      "sourceId": "TV04",
+      "order": 25,
+      "subject": "Usage:cup-selection",
+      "predicate": "HAS_SELECTION_CRITERION",
+      "statement": "Khi chọn cốc làm quà, cân nhắc đồ uống người nhận thường dùng để chọn dung tích.",
+      "scope": "gift_cup_capacity",
+      "conditions": [
+        "chọn cốc làm quà",
+        "tùy người nhận"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "value": "Đồ uống ưa thích và dung tích"
+    },
+    {
+      "sourceId": "TV04",
+      "order": 29,
+      "subject": "Usage:cup-selection",
+      "predicate": "HAS_SELECTION_CRITERION",
+      "statement": "Khi chọn cốc làm quà, cân nhắc cách người nhận cầm cốc và có thích tay cầm hay không.",
+      "scope": "gift_cup_handle",
+      "conditions": [
+        "chọn cốc làm quà",
+        "tùy người nhận"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "value": "Sở thích về tay cầm"
+    },
+    {
+      "sourceId": "TV04",
+      "order": 38,
+      "subject": "Usage:ceramic-gift",
+      "predicate": "HAS_SELECTION_CRITERION",
+      "statement": "Có thể ưu tiên đồ có công năng khi chưa biết rõ gu nghệ thuật của người nhận.",
+      "scope": "gift_function_when_taste_unknown",
+      "conditions": [
+        "chưa rõ gu người nhận"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "value": "Ưu tiên công năng nếu chưa rõ gu nghệ thuật"
+    },
+    {
+      "sourceId": "TV05",
+      "order": 15,
+      "subject": "Usage:plate-selection",
+      "predicate": "HAS_SELECTION_CRITERION",
+      "statement": "Khi chọn đĩa để ăn, xác nhận công năng và lớp men.",
+      "scope": "ceramic_gift_plate_for_food",
+      "conditions": [
+        "đĩa dùng để ăn"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "value": "Công năng và lớp men cần được xác nhận"
+    },
+    {
+      "sourceId": "TV05",
+      "order": 35,
+      "subject": "Usage:vase-with-water",
+      "predicate": "HAS_CARE_INSTRUCTION",
+      "statement": "Với bình cắm nước, làm sạch sau mỗi lần dùng và để khô hoàn toàn.",
+      "scope": "vase_with_water_care",
+      "conditions": [
+        "bình có cắm nước"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "value": "Làm sạch sau khi dùng và để khô hoàn toàn"
+    },
+    {
+      "sourceId": "TV05",
+      "order": 35,
+      "subject": "Usage:functional-drinkware",
+      "predicate": "HAS_CARE_INSTRUCTION",
+      "statement": "Làm theo hướng dẫn riêng của sản phẩm khi chăm sóc cốc hoặc bộ trà.",
+      "scope": "specific_cup_and_tea_set_care",
+      "conditions": [
+        "cốc hoặc bộ trà"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "object": "CareAction:follow-product-care"
+    },
+    {
+      "sourceId": "TV02",
+      "order": 4,
+      "subject": "CeramicType:decorative-ceramics",
+      "predicate": "HAS_SELECTION_CRITERION",
+      "statement": "Nguồn gợi ý bát gốm hoặc bình làm điểm nhấn ở mặt bàn hoặc lối vào.",
+      "scope": "home_ceramics_centerpiece",
+      "conditions": [
+        "phối trang trí trong nhà"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive",
+      "value": "Bát gốm hoặc bình làm điểm nhấn"
+    },
+    {
+      "sourceId": "PT03",
+      "order": 19,
+      "subject": "Convention:nap-am-lunar-year",
+      "predicate": "USES_BOUNDARY",
+      "statement": "Theo PT03, người sinh trước mùng 1 Tết lấy năm âm lịch trước đó khi tra Nạp Âm.",
+      "scope": "pt03_nap_am_calendar",
+      "conditions": [
+        "theo phương pháp truyền thống của PT03",
+        "mốc mùng 1 Tết"
+      ],
+      "claimType": "traditional",
+      "polarity": "positive",
+      "value": "Mùng 1 Tết Nguyên đán"
+    },
+    {
+      "sourceId": "PT03",
+      "order": 21,
+      "subject": "Convention:nap-am-lunar-year",
+      "predicate": "DESCRIBES_METHOD",
+      "statement": "PT03 mô tả cách xác định thứ tự trong bảng 60 Can Chi và 30 Nạp Âm từ năm âm lịch.",
+      "scope": "pt03_nap_am_calendar",
+      "conditions": [
+        "theo phương pháp truyền thống của PT03",
+        "dùng năm âm lịch sau khi đối chiếu mốc Tết"
+      ],
+      "claimType": "traditional",
+      "polarity": "positive",
+      "value": "Lấy số dư (năm âm lịch − 4) khi chia 60, rồi chia đôi phần dư và bỏ phần lẻ để tra thứ tự Nạp Âm"
+    },
+    {
+      "sourceId": "BQ02",
+      "order": 16,
+      "subject": "Glaze:glaze",
+      "predicate": "HAS_CARE_INSTRUCTION",
+      "value": "Lưu ý hao mòn bề mặt do chất tẩy mạnh",
+      "statement": "Tiếp xúc lặp với chất tẩy mạnh có thể thay đổi vẻ ngoài của một số men dù món đồ dùng được với máy rửa bát.",
+      "scope": "dishwasher_safe_glaze_appearance",
+      "conditions": [
+        "một số men",
+        "tiếp xúc lặp với chất tẩy mạnh",
+        "phạm vi nói về vẻ ngoài"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive"
+    },
+    {
+      "sourceId": "BQ02",
+      "order": 17,
+      "subject": "Finish:gold-luster",
+      "predicate": "HAS_CARE_INSTRUCTION",
+      "object": "CareAction:gentle-hand-wash",
+      "statement": "Nguồn khuyên rửa tay nhẹ nhàng để giữ bề mặt trang trí bằng vàng thật.",
+      "scope": "actual_gold_decoration_care",
+      "conditions": [
+        "đồ gốm trang trí bằng vàng thật",
+        "theo hướng dẫn nguồn"
+      ],
+      "claimType": "recommendation",
+      "polarity": "positive"
+    },
+    {
+      "sourceId": "BQ02",
+      "order": 19,
+      "subject": "CeramicType:stoneware",
+      "predicate": "HAS_PROPERTY",
+      "value": "Có thể dùng lò vi sóng theo hướng dẫn riêng của Ice & Dust Pottery",
+      "statement": "Ice & Dust Pottery mô tả đa số cốc và đồ uống stoneware tiêu chuẩn của hãng dùng được trong lò vi sóng, trừ khi ghi chú khác.",
+      "scope": "ice_dust_standard_stoneware_microwave",
+      "conditions": [
+        "cốc hoặc đồ uống stoneware tiêu chuẩn của Ice & Dust Pottery",
+        "trừ khi hãng ghi chú khác"
+      ],
+      "claimType": "domain",
+      "polarity": "positive"
+    }
+  ],
+  "aliasReview": [
+    {
+      "term": "sành",
+      "target": "CeramicType:stoneware",
+      "decision": "Unresolved",
+      "reason": "KT05 dùng thuật ngữ tiếng Anh. Corpus duyệt chưa gắn sành với stoneware bằng định nghĩa tương đương."
+    },
+    {
+      "term": "gốm đất nung",
+      "target": "CeramicType:earthenware",
+      "decision": "Unresolved",
+      "reason": "Tạm giữ nhãn tiếng Anh vì phạm vi sử dụng của thuật ngữ tiếng Việt có thể rộng hơn."
+    },
+    {
+      "term": "reactive glazes",
+      "target": "Glaze:reactive-firing-glaze",
+      "decision": "Unresolved",
+      "reason": "TV03 #46 mô tả nhóm hiệu ứng, KT06 mô tả men hỏa biến. Chưa đủ căn cứ hợp nhất hai phạm vi."
+    },
+    {
+      "term": "men ngọc lục bảo",
+      "target": "Glaze:men-ngoc",
+      "decision": "Unresolved",
+      "reason": "TV01 #27 dùng tên màu men trong tư vấn bình hoa. KT06 #22 mô tả men ngọc trong mục riêng."
+    }
+  ],
+  "noRelation": {
+    "KT05": [
+      25
+    ],
+    "TV02": [
+      2
+    ],
+    "TV04": [
+      3
+    ],
+    "BQ01": [
+      34
+    ]
+  }
+}

@@ -1,0 +1,3126 @@
+{
+  "before": {
+    "SELECTED": 210,
+    "HOLD": 197,
+    "EXCLUDED": 799
+  },
+  "after": {
+    "SELECTED": 221,
+    "HOLD": 193,
+    "EXCLUDED": 798
+  },
+  "parentsWithStatusChanges": 24,
+  "transitionCountsByParentAndStatusPair": {
+    "EXCLUDED->HOLD": 3,
+    "EXCLUDED->SELECTED": 10,
+    "HOLD->EXCLUDED": 5,
+    "HOLD->SELECTED": 7,
+    "SELECTED->EXCLUDED": 2,
+    "SELECTED->HOLD": 2
+  },
+  "sources": {
+    "KT06": {
+      "before": {
+        "SELECTED": 15,
+        "HOLD": 5,
+        "EXCLUDED": 18
+      },
+      "after": {
+        "SELECTED": 13,
+        "HOLD": 8,
+        "EXCLUDED": 17
+      },
+      "parentStatusChanges": 5,
+      "outputsByteIdentical": false,
+      "changes": [
+        {
+          "parentRecordId": "KT06-7975815f8b6ce2f122593c7f",
+          "order": 4,
+          "location": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(2)",
+            "elementIndex": 579,
+            "tag": "p"
+          },
+          "before": [
+            {
+              "recordId": "KT06-7975815f8b6ce2f122593c7f-sc6f6465c83",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                202
+              ]
+            },
+            {
+              "recordId": "KT06-7975815f8b6ce2f122593c7f-s0c74aa2a4c",
+              "status": "EXCLUDED",
+              "reasonCode": "specialized_production",
+              "span": [
+                202,
+                318
+              ]
+            },
+            {
+              "recordId": "KT06-7975815f8b6ce2f122593c7f-s1dd69a9bee",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                318,
+                521
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "KT06-7975815f8b6ce2f122593c7f",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                521
+              ],
+              "reviewNote": "Giữ liền định nghĩa, nhóm nguyên liệu khái quát và câu mô tả nung để đại từ có đối tượng."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "KT06-c0dab34533d0c39ef45e06a2",
+          "order": 22,
+          "location": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(19)",
+            "elementIndex": 614,
+            "tag": "p"
+          },
+          "before": [
+            {
+              "recordId": "KT06-c0dab34533d0c39ef45e06a2-sceec2d0fa3",
+              "status": "EXCLUDED",
+              "reasonCode": "specialized_production",
+              "span": [
+                0,
+                218
+              ]
+            },
+            {
+              "recordId": "KT06-c0dab34533d0c39ef45e06a2-s17b9185c90",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                218,
+                369
+              ]
+            },
+            {
+              "recordId": "KT06-c0dab34533d0c39ef45e06a2-se52a9d6b99",
+              "status": "HOLD",
+              "reasonCode": "uncertain_claim",
+              "span": [
+                369,
+                576
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "KT06-c0dab34533d0c39ef45e06a2-sceec2d0fa3",
+              "status": "HOLD",
+              "reasonCode": "mixed_or_advanced",
+              "span": [
+                0,
+                218
+              ],
+              "reviewNote": "Giữ mô tả sắc men ngọc để rà soát. Cùng câu còn có cơ chế hóa học cần tách hoặc đối chiếu."
+            },
+            {
+              "recordId": "KT06-c0dab34533d0c39ef45e06a2-s17b9185c90",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                218,
+                369
+              ],
+              "reviewNote": "Kiến thức phổ thông phù hợp mục đích mua sắm trong phạm vi đã chỉ rõ."
+            },
+            {
+              "recordId": "KT06-c0dab34533d0c39ef45e06a2-se52a9d6b99",
+              "status": "HOLD",
+              "reasonCode": "uncertain_claim",
+              "span": [
+                369,
+                576
+              ],
+              "reviewNote": "Phát biểu thương mại, độ an toàn hoặc đặc tính cần xác minh thêm."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "KT06-102b7bd8958d7101678a7b68",
+          "order": 23,
+          "location": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(21)",
+            "elementIndex": 617,
+            "tag": "p"
+          },
+          "before": [
+            {
+              "recordId": "KT06-102b7bd8958d7101678a7b68",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                522
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "KT06-102b7bd8958d7101678a7b68",
+              "status": "HOLD",
+              "reasonCode": "mixed_or_advanced",
+              "span": [
+                0,
+                522
+              ],
+              "reviewNote": "Giọng quảng bá và lời khẳng định ưu điểm vượt trội đi chung với ví dụ công dụng, cần đối chiếu thêm."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "KT06-e0f676a3e17db768f6a575b8",
+          "order": 26,
+          "location": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(24)",
+            "elementIndex": 623,
+            "tag": "p"
+          },
+          "before": [
+            {
+              "recordId": "KT06-e0f676a3e17db768f6a575b8",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                473
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "KT06-e0f676a3e17db768f6a575b8-sa6363de733",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                293
+              ],
+              "reviewNote": "Giữ giải thích về biến thiên hình thức của men hỏa biến."
+            },
+            {
+              "recordId": "KT06-e0f676a3e17db768f6a575b8-saf18995e79",
+              "status": "EXCLUDED",
+              "reasonCode": "specialized_production",
+              "span": [
+                293,
+                473
+              ],
+              "reviewNote": "Phối liệu, công thức, vận hành lò hoặc hướng dẫn chế tác vượt phạm vi mua sắm."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "KT06-c1c5d282263a7563f0d9b287",
+          "order": 31,
+          "location": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(30)",
+            "elementIndex": 634,
+            "tag": "p"
+          },
+          "before": [
+            {
+              "recordId": "KT06-c1c5d282263a7563f0d9b287",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                725
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "KT06-c1c5d282263a7563f0d9b287-sf1187a7310",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                329
+              ],
+              "reviewNote": "Giữ nguyên tắc xem xét đặc điểm, công dụng và không gian."
+            },
+            {
+              "recordId": "KT06-c1c5d282263a7563f0d9b287-s2f99c30363",
+              "status": "HOLD",
+              "reasonCode": "uncertain_claim",
+              "span": [
+                329,
+                725
+              ],
+              "reviewNote": "Phần sau suy rộng về độ bền và thời gian sử dụng."
+            }
+          ]
+        }
+      ]
+    },
+    "KT05": {
+      "before": {
+        "SELECTED": 12,
+        "HOLD": 149,
+        "EXCLUDED": 454
+      },
+      "after": {
+        "SELECTED": 21,
+        "HOLD": 148,
+        "EXCLUDED": 451
+      },
+      "parentStatusChanges": 11,
+      "outputsByteIdentical": false,
+      "changes": [
+        {
+          "parentRecordId": "KT05-2726990d43df3e4525972087",
+          "order": 43,
+          "location": {
+            "pdfPage": 5,
+            "printedPage": 4,
+            "blockIndex": 13,
+            "boundingBox": [
+              396.0,
+              94.646,
+              554.991,
+              331.5
+            ],
+            "textLocations": [
+              {
+                "rawBlockIndex": 1,
+                "rawLineIndex": 0,
+                "boundingBox": [
+                  405.0,
+                  94.646,
+                  554.975,
+                  106.5
+                ]
+              },
+              {
+                "rawBlockIndex": 1,
+                "rawLineIndex": 1,
+                "boundingBox": [
+                  396.0,
+                  109.646,
+                  554.959,
+                  121.5
+                ]
+              },
+              {
+                "rawBlockIndex": 1,
+                "rawLineIndex": 2,
+                "boundingBox": [
+                  396.0,
+                  124.646,
+                  552.0,
+                  136.5
+                ]
+              },
+              {
+                "rawBlockIndex": 1,
+                "rawLineIndex": 3,
+                "boundingBox": [
+                  396.0,
+                  139.646,
+                  552.0,
+                  151.5
+                ]
+              },
+              {
+                "rawBlockIndex": 1,
+                "rawLineIndex": 4,
+                "boundingBox": [
+                  396.0,
+                  154.646,
+                  554.98,
+                  166.5
+                ]
+              },
+              {
+                "rawBlockIndex": 1,
+                "rawLineIndex": 5,
+                "boundingBox": [
+                  396.0,
+                  169.646,
+                  552.0,
+                  181.5
+                ]
+              },
+              {
+                "rawBlockIndex": 1,
+                "rawLineIndex": 6,
+                "boundingBox": [
+                  396.0,
+                  184.646,
+                  554.863,
+                  196.5
+                ]
+              },
+              {
+                "rawBlockIndex": 1,
+                "rawLineIndex": 7,
+                "boundingBox": [
+                  396.0,
+                  199.646,
+                  554.895,
+                  211.5
+                ]
+              },
+              {
+                "rawBlockIndex": 1,
+                "rawLineIndex": 8,
+                "boundingBox": [
+                  396.0,
+                  214.646,
+                  554.97,
+                  226.5
+                ]
+              },
+              {
+                "rawBlockIndex": 1,
+                "rawLineIndex": 9,
+                "boundingBox": [
+                  396.0,
+                  229.646,
+                  554.97,
+                  241.5
+                ]
+              },
+              {
+                "rawBlockIndex": 1,
+                "rawLineIndex": 10,
+                "boundingBox": [
+                  396.0,
+                  244.646,
+                  554.991,
+                  256.5
+                ]
+              },
+              {
+                "rawBlockIndex": 1,
+                "rawLineIndex": 11,
+                "boundingBox": [
+                  396.0,
+                  259.646,
+                  552.0,
+                  271.5
+                ]
+              },
+              {
+                "rawBlockIndex": 1,
+                "rawLineIndex": 12,
+                "boundingBox": [
+                  396.0,
+                  274.646,
+                  554.97,
+                  286.5
+                ]
+              },
+              {
+                "rawBlockIndex": 1,
+                "rawLineIndex": 13,
+                "boundingBox": [
+                  396.0,
+                  289.646,
+                  554.97,
+                  301.5
+                ]
+              },
+              {
+                "rawBlockIndex": 1,
+                "rawLineIndex": 14,
+                "boundingBox": [
+                  396.0,
+                  304.646,
+                  552.0,
+                  316.5
+                ]
+              },
+              {
+                "rawBlockIndex": 1,
+                "rawLineIndex": 15,
+                "boundingBox": [
+                  396.0,
+                  319.646,
+                  503.079,
+                  331.5
+                ]
+              }
+            ]
+          },
+          "before": [
+            {
+              "recordId": "KT05-2726990d43df3e4525972087-sdf7e01de10",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                86
+              ]
+            },
+            {
+              "recordId": "KT05-2726990d43df3e4525972087-s68a5ec7407",
+              "status": "HOLD",
+              "reasonCode": "unresolved_extraction",
+              "span": [
+                86,
+                525
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "KT05-2726990d43df3e4525972087-sd3e801b170",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                155
+              ],
+              "reviewNote": "Hai câu đầu nêu màu và độ trong có điều kiện của porcelain."
+            },
+            {
+              "recordId": "KT05-2726990d43df3e4525972087-sb0239dfb71",
+              "status": "EXCLUDED",
+              "reasonCode": "specialized_production",
+              "span": [
+                155,
+                525
+              ],
+              "reviewNote": "Phần còn lại bàn phối liệu xương sứ và điều kiện nung."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "KT05-aaf278739bd3fd19c240ab80",
+          "order": 425,
+          "location": {
+            "pdfPage": 34,
+            "printedPage": 33,
+            "blockIndex": 8,
+            "boundingBox": [
+              144.0,
+              507.923,
+              470.979,
+              635.778
+            ],
+            "textLocations": [
+              {
+                "rawBlockIndex": 6,
+                "rawLineIndex": 1,
+                "boundingBox": [
+                  153.0,
+                  507.923,
+                  470.961,
+                  519.778
+                ]
+              },
+              {
+                "rawBlockIndex": 6,
+                "rawLineIndex": 2,
+                "boundingBox": [
+                  144.0,
+                  522.423,
+                  470.968,
+                  534.278
+                ]
+              },
+              {
+                "rawBlockIndex": 6,
+                "rawLineIndex": 3,
+                "boundingBox": [
+                  144.0,
+                  536.923,
+                  470.968,
+                  548.778
+                ]
+              },
+              {
+                "rawBlockIndex": 6,
+                "rawLineIndex": 4,
+                "boundingBox": [
+                  144.0,
+                  551.424,
+                  470.958,
+                  563.278
+                ]
+              },
+              {
+                "rawBlockIndex": 6,
+                "rawLineIndex": 5,
+                "boundingBox": [
+                  144.0,
+                  565.923,
+                  468.0,
+                  577.778
+                ]
+              },
+              {
+                "rawBlockIndex": 6,
+                "rawLineIndex": 6,
+                "boundingBox": [
+                  144.0,
+                  580.423,
+                  468.0,
+                  592.278
+                ]
+              },
+              {
+                "rawBlockIndex": 6,
+                "rawLineIndex": 7,
+                "boundingBox": [
+                  144.0,
+                  594.923,
+                  470.947,
+                  606.778
+                ]
+              },
+              {
+                "rawBlockIndex": 6,
+                "rawLineIndex": 8,
+                "boundingBox": [
+                  144.0,
+                  609.423,
+                  470.968,
+                  621.278
+                ]
+              },
+              {
+                "rawBlockIndex": 6,
+                "rawLineIndex": 9,
+                "boundingBox": [
+                  144.0,
+                  623.923,
+                  470.979,
+                  635.778
+                ]
+              }
+            ]
+          },
+          "before": [
+            {
+              "recordId": "KT05-aaf278739bd3fd19c240ab80-s23fa31c31d",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                199
+              ]
+            },
+            {
+              "recordId": "KT05-aaf278739bd3fd19c240ab80-s776b3594d5",
+              "status": "EXCLUDED",
+              "reasonCode": "specialized_production",
+              "span": [
+                199,
+                678
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "KT05-aaf278739bd3fd19c240ab80-s1336320555",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                493
+              ],
+              "reviewNote": "Giữ các đặc tính bề mặt và độ trong trong cùng ngữ cảnh."
+            },
+            {
+              "recordId": "KT05-aaf278739bd3fd19c240ab80-s02a2984754",
+              "status": "HOLD",
+              "reasonCode": "source_condition_unclear",
+              "span": [
+                493,
+                678
+              ],
+              "reviewNote": "Đoạn cuối nối qua trang PDF 35."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "KT05-36774826d6a250a520d47005",
+          "order": 33,
+          "location": {
+            "pdfPage": 5,
+            "printedPage": 4,
+            "blockIndex": 3,
+            "boundingBox": [
+              60.0,
+              113.813,
+              218.981,
+              213.214
+            ],
+            "textLocations": [
+              {
+                "rawBlockIndex": 8,
+                "rawLineIndex": 0,
+                "boundingBox": [
+                  69.0,
+                  113.813,
+                  218.974,
+                  125.668
+                ]
+              },
+              {
+                "rawBlockIndex": 8,
+                "rawLineIndex": 1,
+                "boundingBox": [
+                  60.0,
+                  128.313,
+                  218.97,
+                  140.168
+                ]
+              },
+              {
+                "rawBlockIndex": 8,
+                "rawLineIndex": 2,
+                "boundingBox": [
+                  60.0,
+                  142.813,
+                  216.0,
+                  154.668
+                ]
+              },
+              {
+                "rawBlockIndex": 8,
+                "rawLineIndex": 3,
+                "boundingBox": [
+                  60.0,
+                  157.313,
+                  216.0,
+                  169.168
+                ]
+              },
+              {
+                "rawBlockIndex": 8,
+                "rawLineIndex": 4,
+                "boundingBox": [
+                  60.0,
+                  171.813,
+                  216.0,
+                  183.668
+                ]
+              },
+              {
+                "rawBlockIndex": 8,
+                "rawLineIndex": 5,
+                "boundingBox": [
+                  60.0,
+                  186.313,
+                  218.981,
+                  198.168
+                ]
+              },
+              {
+                "rawBlockIndex": 8,
+                "rawLineIndex": 6,
+                "boundingBox": [
+                  60.0,
+                  200.813,
+                  125.767,
+                  213.214
+                ]
+              }
+            ]
+          },
+          "before": [
+            {
+              "recordId": "KT05-36774826d6a250a520d47005",
+              "status": "HOLD",
+              "reasonCode": "unresolved_extraction",
+              "span": [
+                0,
+                224
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "KT05-36774826d6a250a520d47005",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                224
+              ],
+              "reviewNote": "Bổ sung giải thích nguồn gốc và khác biệt của đất sét."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "KT05-e3e688e307c3bdc010b09fe1",
+          "order": 41,
+          "location": {
+            "pdfPage": 5,
+            "printedPage": 4,
+            "blockIndex": 11,
+            "boundingBox": [
+              228.0,
+              272.296,
+              386.991,
+              508.4
+            ],
+            "textLocations": [
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 0,
+                "boundingBox": [
+                  237.0,
+                  272.296,
+                  386.965,
+                  284.15
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 1,
+                "boundingBox": [
+                  228.0,
+                  287.246,
+                  386.949,
+                  299.1
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 2,
+                "boundingBox": [
+                  228.0,
+                  302.195,
+                  386.842,
+                  314.05
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 3,
+                "boundingBox": [
+                  228.0,
+                  317.146,
+                  384.0,
+                  329.0
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 4,
+                "boundingBox": [
+                  228.0,
+                  332.096,
+                  384.0,
+                  343.95
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 5,
+                "boundingBox": [
+                  228.0,
+                  347.046,
+                  386.948,
+                  358.9
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 6,
+                "boundingBox": [
+                  228.0,
+                  361.996,
+                  386.98,
+                  373.85
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 7,
+                "boundingBox": [
+                  228.0,
+                  376.945,
+                  386.97,
+                  388.8
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 8,
+                "boundingBox": [
+                  228.0,
+                  391.896,
+                  386.959,
+                  403.75
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 9,
+                "boundingBox": [
+                  228.0,
+                  406.846,
+                  386.906,
+                  418.7
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 10,
+                "boundingBox": [
+                  228.0,
+                  421.796,
+                  386.98,
+                  433.65
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 11,
+                "boundingBox": [
+                  228.0,
+                  436.746,
+                  386.895,
+                  448.6
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 12,
+                "boundingBox": [
+                  228.0,
+                  451.695,
+                  386.991,
+                  463.55
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 13,
+                "boundingBox": [
+                  228.0,
+                  466.646,
+                  386.97,
+                  478.5
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 14,
+                "boundingBox": [
+                  228.0,
+                  481.596,
+                  386.959,
+                  493.45
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 15,
+                "boundingBox": [
+                  228.0,
+                  496.546,
+                  379.119,
+                  508.4
+                ]
+              }
+            ]
+          },
+          "before": [
+            {
+              "recordId": "KT05-e3e688e307c3bdc010b09fe1",
+              "status": "HOLD",
+              "reasonCode": "unresolved_extraction",
+              "span": [
+                0,
+                540
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "KT05-e3e688e307c3bdc010b09fe1-s6302d0bf38",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                134
+              ],
+              "reviewNote": "Bổ sung đặc điểm ở điều kiện nung thấp, giữ nguyên điều kiện trong câu."
+            },
+            {
+              "recordId": "KT05-e3e688e307c3bdc010b09fe1-sf02134b101",
+              "status": "EXCLUDED",
+              "reasonCode": "specialized_production",
+              "span": [
+                134,
+                540
+              ],
+              "reviewNote": "Phần tiếp theo trình bày phối liệu của xương gốm."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "KT05-4b2dbc68c907b1034b5e65d0",
+          "order": 35,
+          "location": {
+            "pdfPage": 5,
+            "printedPage": 4,
+            "blockIndex": 5,
+            "boundingBox": [
+              60.0,
+              287.813,
+              219.077,
+              372.168
+            ],
+            "textLocations": [
+              {
+                "rawBlockIndex": 10,
+                "rawLineIndex": 0,
+                "boundingBox": [
+                  69.0,
+                  287.813,
+                  218.963,
+                  299.668
+                ]
+              },
+              {
+                "rawBlockIndex": 10,
+                "rawLineIndex": 1,
+                "boundingBox": [
+                  60.0,
+                  302.313,
+                  216.0,
+                  314.168
+                ]
+              },
+              {
+                "rawBlockIndex": 10,
+                "rawLineIndex": 2,
+                "boundingBox": [
+                  60.0,
+                  316.813,
+                  218.991,
+                  328.668
+                ]
+              },
+              {
+                "rawBlockIndex": 10,
+                "rawLineIndex": 3,
+                "boundingBox": [
+                  60.0,
+                  331.314,
+                  218.959,
+                  343.168
+                ]
+              },
+              {
+                "rawBlockIndex": 10,
+                "rawLineIndex": 4,
+                "boundingBox": [
+                  60.0,
+                  345.813,
+                  219.077,
+                  357.668
+                ]
+              },
+              {
+                "rawBlockIndex": 10,
+                "rawLineIndex": 5,
+                "boundingBox": [
+                  60.0,
+                  360.313,
+                  145.874,
+                  372.168
+                ]
+              }
+            ]
+          },
+          "before": [
+            {
+              "recordId": "KT05-4b2dbc68c907b1034b5e65d0",
+              "status": "EXCLUDED",
+              "reasonCode": "specialized_production",
+              "span": [
+                0,
+                190
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "KT05-4b2dbc68c907b1034b5e65d0",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                190
+              ],
+              "reviewNote": "Bổ sung giải thích nguồn gốc và khác biệt của đất sét."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "KT05-f4fcc52eb109f8d63b75c185",
+          "order": 49,
+          "location": {
+            "pdfPage": 6,
+            "printedPage": 5,
+            "blockIndex": 4,
+            "boundingBox": [
+              144.0,
+              412.804,
+              470.968,
+              482.658
+            ],
+            "textLocations": [
+              {
+                "rawBlockIndex": 4,
+                "rawLineIndex": 0,
+                "boundingBox": [
+                  153.0,
+                  412.804,
+                  470.94,
+                  424.658
+                ]
+              },
+              {
+                "rawBlockIndex": 4,
+                "rawLineIndex": 1,
+                "boundingBox": [
+                  144.0,
+                  427.304,
+                  468.0,
+                  439.158
+                ]
+              },
+              {
+                "rawBlockIndex": 4,
+                "rawLineIndex": 2,
+                "boundingBox": [
+                  144.0,
+                  441.804,
+                  470.968,
+                  453.658
+                ]
+              },
+              {
+                "rawBlockIndex": 4,
+                "rawLineIndex": 3,
+                "boundingBox": [
+                  144.0,
+                  456.304,
+                  470.936,
+                  468.158
+                ]
+              },
+              {
+                "rawBlockIndex": 4,
+                "rawLineIndex": 4,
+                "boundingBox": [
+                  144.0,
+                  470.804,
+                  330.923,
+                  482.658
+                ]
+              }
+            ]
+          },
+          "before": [
+            {
+              "recordId": "KT05-f4fcc52eb109f8d63b75c185",
+              "status": "EXCLUDED",
+              "reasonCode": "specialized_production",
+              "span": [
+                0,
+                340
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "KT05-f4fcc52eb109f8d63b75c185-s27873bae54",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                61
+              ],
+              "reviewNote": "Câu đầu minh họa khả năng tạo hình bằng cuộn đất."
+            },
+            {
+              "recordId": "KT05-f4fcc52eb109f8d63b75c185-s50d1555c04",
+              "status": "EXCLUDED",
+              "reasonCode": "specialized_production",
+              "span": [
+                61,
+                340
+              ],
+              "reviewNote": "Phối liệu, công thức, vận hành lò hoặc hướng dẫn chế tác vượt phạm vi mua sắm."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "KT05-9df9574cc55afb2ba7822f34",
+          "order": 50,
+          "location": {
+            "pdfPage": 6,
+            "printedPage": 5,
+            "blockIndex": 5,
+            "boundingBox": [
+              144.0,
+              485.304,
+              470.993,
+              627.658
+            ],
+            "textLocations": [
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 0,
+                "boundingBox": [
+                  153.0,
+                  485.304,
+                  470.993,
+                  497.158
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 1,
+                "boundingBox": [
+                  144.0,
+                  499.804,
+                  467.969,
+                  511.658
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 2,
+                "boundingBox": [
+                  144.0,
+                  514.304,
+                  470.957,
+                  526.158
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 3,
+                "boundingBox": [
+                  144.0,
+                  528.804,
+                  470.947,
+                  540.658
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 4,
+                "boundingBox": [
+                  144.0,
+                  543.304,
+                  470.968,
+                  555.158
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 5,
+                "boundingBox": [
+                  144.0,
+                  557.804,
+                  470.925,
+                  569.658
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 6,
+                "boundingBox": [
+                  144.0,
+                  572.304,
+                  470.968,
+                  584.158
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 7,
+                "boundingBox": [
+                  144.0,
+                  586.804,
+                  470.947,
+                  598.658
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 8,
+                "boundingBox": [
+                  144.0,
+                  601.304,
+                  470.989,
+                  613.158
+                ]
+              },
+              {
+                "rawBlockIndex": 5,
+                "rawLineIndex": 9,
+                "boundingBox": [
+                  144.0,
+                  615.804,
+                  280.393,
+                  627.658
+                ]
+              }
+            ]
+          },
+          "before": [
+            {
+              "recordId": "KT05-9df9574cc55afb2ba7822f34",
+              "status": "EXCLUDED",
+              "reasonCode": "specialized_production",
+              "span": [
+                0,
+                685
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "KT05-9df9574cc55afb2ba7822f34-s6302d0bf38",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                134
+              ],
+              "reviewNote": "Giữ khái quát hai phương pháp làm tấm đất."
+            },
+            {
+              "recordId": "KT05-9df9574cc55afb2ba7822f34-se0c8a5cdc9",
+              "status": "EXCLUDED",
+              "reasonCode": "specialized_production",
+              "span": [
+                134,
+                685
+              ],
+              "reviewNote": "Phối liệu, công thức, vận hành lò hoặc hướng dẫn chế tác vượt phạm vi mua sắm."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "KT05-bc4238f836a3d04fb36e6877",
+          "order": 54,
+          "location": {
+            "pdfPage": 7,
+            "printedPage": 6,
+            "blockIndex": 3,
+            "boundingBox": [
+              60.001,
+              113.813,
+              218.992,
+              285.168
+            ],
+            "textLocations": [
+              {
+                "rawBlockIndex": 2,
+                "rawLineIndex": 0,
+                "boundingBox": [
+                  69.001,
+                  113.813,
+                  218.964,
+                  125.668
+                ]
+              },
+              {
+                "rawBlockIndex": 2,
+                "rawLineIndex": 1,
+                "boundingBox": [
+                  60.001,
+                  128.313,
+                  216.001,
+                  140.168
+                ]
+              },
+              {
+                "rawBlockIndex": 2,
+                "rawLineIndex": 2,
+                "boundingBox": [
+                  60.001,
+                  142.813,
+                  216.001,
+                  154.668
+                ]
+              },
+              {
+                "rawBlockIndex": 2,
+                "rawLineIndex": 3,
+                "boundingBox": [
+                  60.001,
+                  157.313,
+                  218.96,
+                  169.168
+                ]
+              },
+              {
+                "rawBlockIndex": 2,
+                "rawLineIndex": 4,
+                "boundingBox": [
+                  60.001,
+                  171.813,
+                  218.95,
+                  183.668
+                ]
+              },
+              {
+                "rawBlockIndex": 2,
+                "rawLineIndex": 5,
+                "boundingBox": [
+                  60.001,
+                  186.313,
+                  218.677,
+                  198.714
+                ]
+              },
+              {
+                "rawBlockIndex": 2,
+                "rawLineIndex": 6,
+                "boundingBox": [
+                  60.001,
+                  200.813,
+                  218.982,
+                  212.668
+                ]
+              },
+              {
+                "rawBlockIndex": 2,
+                "rawLineIndex": 7,
+                "boundingBox": [
+                  60.001,
+                  215.313,
+                  218.96,
+                  227.168
+                ]
+              },
+              {
+                "rawBlockIndex": 2,
+                "rawLineIndex": 8,
+                "boundingBox": [
+                  60.001,
+                  229.813,
+                  218.992,
+                  241.668
+                ]
+              },
+              {
+                "rawBlockIndex": 2,
+                "rawLineIndex": 9,
+                "boundingBox": [
+                  60.001,
+                  244.313,
+                  218.95,
+                  256.168
+                ]
+              },
+              {
+                "rawBlockIndex": 2,
+                "rawLineIndex": 10,
+                "boundingBox": [
+                  60.001,
+                  258.813,
+                  218.939,
+                  270.668
+                ]
+              },
+              {
+                "rawBlockIndex": 2,
+                "rawLineIndex": 11,
+                "boundingBox": [
+                  60.001,
+                  273.313,
+                  218.96,
+                  285.168
+                ]
+              }
+            ]
+          },
+          "before": [
+            {
+              "recordId": "KT05-bc4238f836a3d04fb36e6877",
+              "status": "EXCLUDED",
+              "reasonCode": "specialized_production",
+              "span": [
+                0,
+                429
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "KT05-bc4238f836a3d04fb36e6877-sce8f51ccb0",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                196
+              ],
+              "reviewNote": "Giữ vai trò của nhào đất trong chuẩn bị vật liệu."
+            },
+            {
+              "recordId": "KT05-bc4238f836a3d04fb36e6877-sf6ba4c4442",
+              "status": "EXCLUDED",
+              "reasonCode": "specialized_production",
+              "span": [
+                196,
+                429
+              ],
+              "reviewNote": "Phối liệu, công thức, vận hành lò hoặc hướng dẫn chế tác vượt phạm vi mua sắm."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "KT05-5c5d725d130711228958d3e9",
+          "order": 64,
+          "location": {
+            "pdfPage": 7,
+            "printedPage": 6,
+            "blockIndex": 13,
+            "boundingBox": [
+              396.001,
+              181.15,
+              554.982,
+              295.281
+            ],
+            "textLocations": [
+              {
+                "rawBlockIndex": 11,
+                "rawLineIndex": 0,
+                "boundingBox": [
+                  405.001,
+                  181.15,
+                  554.978,
+                  193.981
+                ]
+              },
+              {
+                "rawBlockIndex": 11,
+                "rawLineIndex": 1,
+                "boundingBox": [
+                  396.001,
+                  196.427,
+                  554.982,
+                  208.281
+                ]
+              },
+              {
+                "rawBlockIndex": 11,
+                "rawLineIndex": 2,
+                "boundingBox": [
+                  396.001,
+                  210.927,
+                  554.96,
+                  222.781
+                ]
+              },
+              {
+                "rawBlockIndex": 11,
+                "rawLineIndex": 3,
+                "boundingBox": [
+                  396.001,
+                  225.427,
+                  552.001,
+                  237.282
+                ]
+              },
+              {
+                "rawBlockIndex": 11,
+                "rawLineIndex": 4,
+                "boundingBox": [
+                  396.001,
+                  239.927,
+                  554.96,
+                  251.781
+                ]
+              },
+              {
+                "rawBlockIndex": 11,
+                "rawLineIndex": 5,
+                "boundingBox": [
+                  396.001,
+                  254.427,
+                  554.96,
+                  266.281
+                ]
+              },
+              {
+                "rawBlockIndex": 11,
+                "rawLineIndex": 6,
+                "boundingBox": [
+                  396.001,
+                  268.927,
+                  554.982,
+                  280.781
+                ]
+              },
+              {
+                "rawBlockIndex": 11,
+                "rawLineIndex": 7,
+                "boundingBox": [
+                  396.001,
+                  283.427,
+                  529.588,
+                  295.281
+                ]
+              }
+            ]
+          },
+          "before": [
+            {
+              "recordId": "KT05-5c5d725d130711228958d3e9",
+              "status": "EXCLUDED",
+              "reasonCode": "specialized_production",
+              "span": [
+                0,
+                284
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "KT05-5c5d725d130711228958d3e9",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                284
+              ],
+              "reviewNote": "Giữ liên hệ giữa cách tạo hình và kết cấu bề mặt."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "KT05-b13daaeb18bc0d3530d47b23",
+          "order": 367,
+          "location": {
+            "pdfPage": 30,
+            "printedPage": 29,
+            "blockIndex": 11,
+            "boundingBox": [
+              144.0,
+              564.175,
+              470.957,
+              604.749
+            ],
+            "textLocations": [
+              {
+                "rawBlockIndex": 12,
+                "rawLineIndex": 0,
+                "boundingBox": [
+                  153.0,
+                  564.175,
+                  470.939,
+                  576.029
+                ]
+              },
+              {
+                "rawBlockIndex": 12,
+                "rawLineIndex": 1,
+                "boundingBox": [
+                  144.0,
+                  578.535,
+                  470.957,
+                  590.389
+                ]
+              },
+              {
+                "rawBlockIndex": 12,
+                "rawLineIndex": 2,
+                "boundingBox": [
+                  144.0,
+                  592.895,
+                  271.343,
+                  604.749
+                ]
+              }
+            ]
+          },
+          "before": [
+            {
+              "recordId": "KT05-b13daaeb18bc0d3530d47b23",
+              "status": "EXCLUDED",
+              "reasonCode": "specialized_production",
+              "span": [
+                0,
+                174
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "KT05-b13daaeb18bc0d3530d47b23",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                174
+              ],
+              "reviewNote": "Mô tả khái quát kỹ thuật in dấu trên đất, không cần thông số vận hành."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "KT05-9bba9970a584904ff9727f5e",
+          "order": 560,
+          "location": {
+            "pdfPage": 43,
+            "printedPage": 42,
+            "blockIndex": 12,
+            "boundingBox": [
+              396.001,
+              288.146,
+              555.003,
+              488.849
+            ],
+            "textLocations": [
+              {
+                "rawBlockIndex": 12,
+                "rawLineIndex": 0,
+                "boundingBox": [
+                  405.001,
+                  288.146,
+                  554.985,
+                  300.0
+                ]
+              },
+              {
+                "rawBlockIndex": 12,
+                "rawLineIndex": 1,
+                "boundingBox": [
+                  396.001,
+                  302.646,
+                  554.96,
+                  314.5
+                ]
+              },
+              {
+                "rawBlockIndex": 12,
+                "rawLineIndex": 2,
+                "boundingBox": [
+                  396.001,
+                  317.146,
+                  554.993,
+                  329.0
+                ]
+              },
+              {
+                "rawBlockIndex": 12,
+                "rawLineIndex": 3,
+                "boundingBox": [
+                  396.001,
+                  331.646,
+                  554.993,
+                  343.5
+                ]
+              },
+              {
+                "rawBlockIndex": 12,
+                "rawLineIndex": 4,
+                "boundingBox": [
+                  396.001,
+                  346.146,
+                  554.971,
+                  358.0
+                ]
+              },
+              {
+                "rawBlockIndex": 12,
+                "rawLineIndex": 5,
+                "boundingBox": [
+                  396.001,
+                  360.646,
+                  554.96,
+                  372.5
+                ]
+              },
+              {
+                "rawBlockIndex": 12,
+                "rawLineIndex": 6,
+                "boundingBox": [
+                  396.001,
+                  375.146,
+                  554.993,
+                  387.0
+                ]
+              },
+              {
+                "rawBlockIndex": 12,
+                "rawLineIndex": 7,
+                "boundingBox": [
+                  396.001,
+                  389.646,
+                  552.001,
+                  401.5
+                ]
+              },
+              {
+                "rawBlockIndex": 12,
+                "rawLineIndex": 8,
+                "boundingBox": [
+                  396.001,
+                  404.146,
+                  555.003,
+                  416.0
+                ]
+              },
+              {
+                "rawBlockIndex": 12,
+                "rawLineIndex": 9,
+                "boundingBox": [
+                  396.001,
+                  418.646,
+                  554.96,
+                  430.5
+                ]
+              },
+              {
+                "rawBlockIndex": 12,
+                "rawLineIndex": 10,
+                "boundingBox": [
+                  396.001,
+                  433.146,
+                  554.96,
+                  445.0
+                ]
+              },
+              {
+                "rawBlockIndex": 12,
+                "rawLineIndex": 11,
+                "boundingBox": [
+                  396.001,
+                  447.646,
+                  554.961,
+                  459.5
+                ]
+              },
+              {
+                "rawBlockIndex": 12,
+                "rawLineIndex": 12,
+                "boundingBox": [
+                  396.001,
+                  462.146,
+                  554.961,
+                  474.0
+                ]
+              },
+              {
+                "rawBlockIndex": 12,
+                "rawLineIndex": 13,
+                "boundingBox": [
+                  396.001,
+                  475.301,
+                  480.754,
+                  488.849
+                ]
+              }
+            ]
+          },
+          "before": [
+            {
+              "recordId": "KT05-9bba9970a584904ff9727f5e",
+              "status": "EXCLUDED",
+              "reasonCode": "specialized_production",
+              "span": [
+                0,
+                451
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "KT05-9bba9970a584904ff9727f5e-s327ed1797d",
+              "status": "SELECTED",
+              "reasonCode": "consumer_basics",
+              "span": [
+                0,
+                245
+              ],
+              "reviewNote": "Giữ mô tả nung chuyển gốm thô thành sản phẩm bền, giữ điều kiện của tác giả."
+            },
+            {
+              "recordId": "KT05-9bba9970a584904ff9727f5e-sc330b7eb96",
+              "status": "HOLD",
+              "reasonCode": "visual_review",
+              "span": [
+                245,
+                451
+              ],
+              "reviewNote": "Cần xem hình hoặc kiểm tra nội dung thể hiện trực quan."
+            }
+          ]
+        }
+      ]
+    },
+    "BQ01": {
+      "before": {
+        "SELECTED": 14,
+        "HOLD": 2,
+        "EXCLUDED": 21
+      },
+      "after": {
+        "SELECTED": 14,
+        "HOLD": 2,
+        "EXCLUDED": 21
+      },
+      "parentStatusChanges": 0,
+      "outputsByteIdentical": true,
+      "changes": []
+    },
+    "BQ02": {
+      "before": {
+        "SELECTED": 41,
+        "HOLD": 21,
+        "EXCLUDED": 105
+      },
+      "after": {
+        "SELECTED": 43,
+        "HOLD": 20,
+        "EXCLUDED": 105
+      },
+      "parentStatusChanges": 2,
+      "outputsByteIdentical": false,
+      "changes": [
+        {
+          "parentRecordId": "BQ02-2163b6ef400a4f46099899a7",
+          "order": 58,
+          "location": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(3) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(49)",
+            "elementIndex": 366,
+            "tag": "p"
+          },
+          "before": [
+            {
+              "recordId": "BQ02-2163b6ef400a4f46099899a7",
+              "status": "HOLD",
+              "reasonCode": "uncertain_claim",
+              "span": [
+                0,
+                359
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "BQ02-2163b6ef400a4f46099899a7-s47dbffb22d",
+              "status": "SELECTED",
+              "reasonCode": "safety_boundaries",
+              "span": [
+                0,
+                213
+              ],
+              "reviewNote": "Giữ cảnh báo có điều kiện về bề mặt tiếp xúc thực phẩm."
+            },
+            {
+              "recordId": "BQ02-2163b6ef400a4f46099899a7-s0f62006b27",
+              "status": "EXCLUDED",
+              "reasonCode": "commercial_content",
+              "span": [
+                213,
+                359
+              ],
+              "reviewNote": "Giá, ưu đãi, quảng bá thương hiệu, sản phẩm cụ thể hoặc lời mời mua."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "BQ02-c36a622cfeae40eed5b2e3b7",
+          "order": 39,
+          "location": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(3) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(31)",
+            "elementIndex": 347,
+            "tag": "p"
+          },
+          "before": [
+            {
+              "recordId": "BQ02-c36a622cfeae40eed5b2e3b7",
+              "status": "EXCLUDED",
+              "reasonCode": "context_only",
+              "span": [
+                0,
+                54
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "BQ02-c36a622cfeae40eed5b2e3b7",
+              "status": "SELECTED",
+              "reasonCode": "care_conditions",
+              "span": [
+                0,
+                54
+              ],
+              "reviewNote": "Câu dẫn xác định tên quá trình mà record 40 giải thích."
+            }
+          ]
+        }
+      ]
+    },
+    "TV01": {
+      "before": {
+        "SELECTED": 9,
+        "HOLD": 2,
+        "EXCLUDED": 30
+      },
+      "after": {
+        "SELECTED": 9,
+        "HOLD": 2,
+        "EXCLUDED": 30
+      },
+      "parentStatusChanges": 0,
+      "outputsByteIdentical": true,
+      "changes": []
+    },
+    "TV02": {
+      "before": {
+        "SELECTED": 6,
+        "HOLD": 0,
+        "EXCLUDED": 11
+      },
+      "after": {
+        "SELECTED": 6,
+        "HOLD": 0,
+        "EXCLUDED": 11
+      },
+      "parentStatusChanges": 0,
+      "outputsByteIdentical": true,
+      "changes": []
+    },
+    "TV03": {
+      "before": {
+        "SELECTED": 50,
+        "HOLD": 15,
+        "EXCLUDED": 43
+      },
+      "after": {
+        "SELECTED": 53,
+        "HOLD": 10,
+        "EXCLUDED": 45
+      },
+      "parentStatusChanges": 5,
+      "outputsByteIdentical": false,
+      "changes": [
+        {
+          "parentRecordId": "TV03-866622fb6d3c68d848d8e50e",
+          "order": 2,
+          "location": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(1)",
+            "elementIndex": 107,
+            "tag": "p"
+          },
+          "before": [
+            {
+              "recordId": "TV03-866622fb6d3c68d848d8e50e",
+              "status": "HOLD",
+              "reasonCode": "source_condition_unclear",
+              "span": [
+                0,
+                27
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "TV03-866622fb6d3c68d848d8e50e",
+              "status": "EXCLUDED",
+              "reasonCode": "editorial_filler",
+              "span": [
+                0,
+                27
+              ],
+              "reviewNote": "Byline và câu giới thiệu bố cục bài không chứa hướng dẫn."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "TV03-2dbdf3a7a01841024724938b",
+          "order": 7,
+          "location": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(5)",
+            "elementIndex": 115,
+            "tag": "p"
+          },
+          "before": [
+            {
+              "recordId": "TV03-2dbdf3a7a01841024724938b",
+              "status": "HOLD",
+              "reasonCode": "source_condition_unclear",
+              "span": [
+                0,
+                164
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "TV03-2dbdf3a7a01841024724938b",
+              "status": "EXCLUDED",
+              "reasonCode": "editorial_filler",
+              "span": [
+                0,
+                164
+              ],
+              "reviewNote": "Byline và câu giới thiệu bố cục bài không chứa hướng dẫn."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "TV03-bde6e2b62f8d2e3332f5610d",
+          "order": 25,
+          "location": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(19)",
+            "elementIndex": 134,
+            "tag": "p"
+          },
+          "before": [
+            {
+              "recordId": "TV03-bde6e2b62f8d2e3332f5610d",
+              "status": "HOLD",
+              "reasonCode": "source_condition_unclear",
+              "span": [
+                0,
+                176
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "TV03-bde6e2b62f8d2e3332f5610d",
+              "status": "SELECTED",
+              "reasonCode": "style_guidance",
+              "span": [
+                0,
+                176
+              ],
+              "reviewNote": "Các ví dụ về đường nét và chiều cao được giữ trong phạm vi phòng khách."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "TV03-efc1415298817dd454ac3452",
+          "order": 26,
+          "location": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(20)",
+            "elementIndex": 135,
+            "tag": "p"
+          },
+          "before": [
+            {
+              "recordId": "TV03-efc1415298817dd454ac3452",
+              "status": "HOLD",
+              "reasonCode": "source_condition_unclear",
+              "span": [
+                0,
+                258
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "TV03-efc1415298817dd454ac3452",
+              "status": "SELECTED",
+              "reasonCode": "style_guidance",
+              "span": [
+                0,
+                258
+              ],
+              "reviewNote": "Các ví dụ về đường nét và chiều cao được giữ trong phạm vi phòng khách."
+            }
+          ]
+        },
+        {
+          "parentRecordId": "TV03-8f0ae577261774e6e59b7679",
+          "order": 54,
+          "location": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(42)",
+            "elementIndex": 168,
+            "tag": "p"
+          },
+          "before": [
+            {
+              "recordId": "TV03-8f0ae577261774e6e59b7679",
+              "status": "HOLD",
+              "reasonCode": "source_condition_unclear",
+              "span": [
+                0,
+                200
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "TV03-8f0ae577261774e6e59b7679",
+              "status": "SELECTED",
+              "reasonCode": "style_guidance",
+              "span": [
+                0,
+                200
+              ],
+              "reviewNote": "Các ví dụ về đường nét và chiều cao được giữ trong phạm vi phòng khách."
+            }
+          ]
+        }
+      ]
+    },
+    "TV04": {
+      "before": {
+        "SELECTED": 12,
+        "HOLD": 0,
+        "EXCLUDED": 31
+      },
+      "after": {
+        "SELECTED": 11,
+        "HOLD": 0,
+        "EXCLUDED": 32
+      },
+      "parentStatusChanges": 1,
+      "outputsByteIdentical": false,
+      "changes": [
+        {
+          "parentRecordId": "TV04-0ee185ba68c96d5af8dc8ddc",
+          "order": 9,
+          "location": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(7)",
+            "elementIndex": 528,
+            "tag": "p"
+          },
+          "before": [
+            {
+              "recordId": "TV04-0ee185ba68c96d5af8dc8ddc",
+              "status": "SELECTED",
+              "reasonCode": "gift_and_use",
+              "span": [
+                0,
+                167
+              ]
+            }
+          ],
+          "after": [
+            {
+              "recordId": "TV04-0ee185ba68c96d5af8dc8ddc",
+              "status": "EXCLUDED",
+              "reasonCode": "editorial_filler",
+              "span": [
+                0,
+                167
+              ],
+              "reviewNote": "Câu giới thiệu bài không thêm tiêu chí lựa chọn."
+            }
+          ]
+        }
+      ]
+    },
+    "TV05": {
+      "before": {
+        "SELECTED": 18,
+        "HOLD": 0,
+        "EXCLUDED": 26
+      },
+      "after": {
+        "SELECTED": 18,
+        "HOLD": 0,
+        "EXCLUDED": 26
+      },
+      "parentStatusChanges": 0,
+      "outputsByteIdentical": true,
+      "changes": []
+    },
+    "PT01": {
+      "before": {
+        "SELECTED": 2,
+        "HOLD": 0,
+        "EXCLUDED": 23
+      },
+      "after": {
+        "SELECTED": 2,
+        "HOLD": 0,
+        "EXCLUDED": 23
+      },
+      "parentStatusChanges": 0,
+      "outputsByteIdentical": true,
+      "changes": []
+    },
+    "PT02": {
+      "before": {
+        "SELECTED": 12,
+        "HOLD": 0,
+        "EXCLUDED": 23
+      },
+      "after": {
+        "SELECTED": 12,
+        "HOLD": 0,
+        "EXCLUDED": 23
+      },
+      "parentStatusChanges": 0,
+      "outputsByteIdentical": true,
+      "changes": []
+    },
+    "PT03": {
+      "before": {
+        "SELECTED": 19,
+        "HOLD": 3,
+        "EXCLUDED": 14
+      },
+      "after": {
+        "SELECTED": 19,
+        "HOLD": 3,
+        "EXCLUDED": 14
+      },
+      "parentStatusChanges": 0,
+      "outputsByteIdentical": true,
+      "changes": []
+    }
+  },
+  "checks": {
+    "rawAndExtractedSha256VerifiedAgainstPublishedExtraction": true,
+    "cleanedFilesByteIdentical": true,
+    "allTableCellsAndStatusesPreserved": true,
+    "extractionTestsPassed": 19,
+    "processingTestsPassed": 7,
+    "repeatability": {
+      "status": "passed",
+      "filesCompared": 73,
+      "passes": 2,
+      "includedCleaning": false
+    }
+  },
+  "coverageMatrix": [
+    {
+      "topic": "K01",
+      "coverageArea": "Khái niệm và phân loại gốm sứ",
+      "evidence": [
+        {
+          "sourceId": "KT05",
+          "recordId": "KT05-cb87f888a4c086f36329ad3e-sfdf066eb1b",
+          "extractionOrder": 27,
+          "locator": {
+            "pdfPage": 4,
+            "printedPage": 3,
+            "blockIndex": 6,
+            "boundingBox": [
+              144.0,
+              377.455,
+              471.022,
+              563.31
+            ]
+          },
+          "textSpan": {
+            "start": 0,
+            "end": 391,
+            "unit": "python_character_offset_in_parent_originalText"
+          }
+        },
+        {
+          "sourceId": "KT05",
+          "recordId": "KT05-e3e688e307c3bdc010b09fe1-s6302d0bf38",
+          "extractionOrder": 41,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 4,
+            "blockIndex": 11,
+            "boundingBox": [
+              228.0,
+              272.296,
+              386.991,
+              508.4
+            ]
+          },
+          "textSpan": {
+            "start": 0,
+            "end": 134,
+            "unit": "python_character_offset_in_parent_originalText"
+          }
+        },
+        {
+          "sourceId": "KT05",
+          "recordId": "KT05-2726990d43df3e4525972087-sd3e801b170",
+          "extractionOrder": 43,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 4,
+            "blockIndex": 13,
+            "boundingBox": [
+              396.0,
+              94.646,
+              554.991,
+              331.5
+            ]
+          },
+          "textSpan": {
+            "start": 0,
+            "end": 155,
+            "unit": "python_character_offset_in_parent_originalText"
+          }
+        }
+      ],
+      "scopeAndGaps": "Có cơ sở về gốm nung, earthenware và porcelain. Stoneware còn thiếu đoạn phân loại trực tiếp đủ sạch."
+    },
+    {
+      "topic": "K01",
+      "coverageArea": "Nguyên liệu và chất liệu",
+      "evidence": [
+        {
+          "sourceId": "KT05",
+          "recordId": "KT05-36774826d6a250a520d47005",
+          "extractionOrder": 33,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 4,
+            "blockIndex": 3,
+            "boundingBox": [
+              60.0,
+              113.813,
+              218.981,
+              213.214
+            ]
+          }
+        },
+        {
+          "sourceId": "KT05",
+          "recordId": "KT05-4b2dbc68c907b1034b5e65d0",
+          "extractionOrder": 35,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 4,
+            "blockIndex": 5,
+            "boundingBox": [
+              60.0,
+              287.813,
+              219.077,
+              372.168
+            ]
+          }
+        },
+        {
+          "sourceId": "KT05",
+          "recordId": "KT05-849eb509dd0f1de12c727edc",
+          "extractionOrder": 40,
+          "locator": {
+            "pdfPage": 5,
+            "printedPage": 4,
+            "blockIndex": 10,
+            "boundingBox": [
+              228.0,
+              167.646,
+              386.984,
+              269.2
+            ]
+          }
+        }
+      ],
+      "scopeAndGaps": "Nguồn gốc đất sét, thành phần và tính chất khái quát."
+    },
+    {
+      "topic": "K01",
+      "coverageArea": "Men gốm và các loại men",
+      "evidence": [
+        {
+          "sourceId": "KT06",
+          "recordId": "KT06-7975815f8b6ce2f122593c7f",
+          "extractionOrder": 4,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(2)",
+            "elementIndex": 579
+          }
+        },
+        {
+          "sourceId": "KT06",
+          "recordId": "KT06-5ea151747bad6b6558641731",
+          "extractionOrder": 10,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(7)",
+            "elementIndex": 588
+          }
+        },
+        {
+          "sourceId": "KT06",
+          "recordId": "KT06-b3e61ee81a2b00c4a97eb58f",
+          "extractionOrder": 13,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(10)",
+            "elementIndex": 594
+          }
+        },
+        {
+          "sourceId": "KT06",
+          "recordId": "KT06-aee3c8ce8546155f00d46166",
+          "extractionOrder": 16,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(13)",
+            "elementIndex": 600
+          }
+        },
+        {
+          "sourceId": "KT06",
+          "recordId": "KT06-208d2e801c439857ea40ba28-s4e44dcf610",
+          "extractionOrder": 19,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(16)",
+            "elementIndex": 607
+          },
+          "textSpan": {
+            "start": 0,
+            "end": 193,
+            "unit": "python_character_offset_in_parent_originalText"
+          }
+        },
+        {
+          "sourceId": "KT06",
+          "recordId": "KT06-c0dab34533d0c39ef45e06a2-s17b9185c90",
+          "extractionOrder": 22,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(19)",
+            "elementIndex": 614
+          },
+          "textSpan": {
+            "start": 218,
+            "end": 369,
+            "unit": "python_character_offset_in_parent_originalText"
+          }
+        },
+        {
+          "sourceId": "KT06",
+          "recordId": "KT06-f9c606ab59c775e875a9c3e2-s6b8b005bc1",
+          "extractionOrder": 25,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(22)",
+            "elementIndex": 620
+          },
+          "textSpan": {
+            "start": 642,
+            "end": 846,
+            "unit": "python_character_offset_in_parent_originalText"
+          }
+        },
+        {
+          "sourceId": "KT05",
+          "recordId": "KT05-aaf278739bd3fd19c240ab80-s1336320555",
+          "extractionOrder": 425,
+          "locator": {
+            "pdfPage": 34,
+            "printedPage": 33,
+            "blockIndex": 8,
+            "boundingBox": [
+              144.0,
+              507.923,
+              470.979,
+              635.778
+            ]
+          },
+          "textSpan": {
+            "start": 0,
+            "end": 493,
+            "unit": "python_character_offset_in_parent_originalText"
+          }
+        }
+      ],
+      "scopeAndGaps": "Có đặc điểm từng loại. Mô tả màu men ngọc đi kèm cơ chế hóa học còn ở HOLD."
+    },
+    {
+      "topic": "K01",
+      "coverageArea": "Quy trình sản xuất tổng quát",
+      "evidence": [
+        {
+          "sourceId": "KT05",
+          "recordId": "KT05-bc4238f836a3d04fb36e6877-sce8f51ccb0",
+          "extractionOrder": 54,
+          "locator": {
+            "pdfPage": 7,
+            "printedPage": 6,
+            "blockIndex": 3,
+            "boundingBox": [
+              60.001,
+              113.813,
+              218.992,
+              285.168
+            ]
+          },
+          "textSpan": {
+            "start": 0,
+            "end": 196,
+            "unit": "python_character_offset_in_parent_originalText"
+          }
+        },
+        {
+          "sourceId": "KT05",
+          "recordId": "KT05-9bba9970a584904ff9727f5e-s327ed1797d",
+          "extractionOrder": 560,
+          "locator": {
+            "pdfPage": 43,
+            "printedPage": 42,
+            "blockIndex": 12,
+            "boundingBox": [
+              396.001,
+              288.146,
+              555.003,
+              488.849
+            ]
+          },
+          "textSpan": {
+            "start": 0,
+            "end": 245,
+            "unit": "python_character_offset_in_parent_originalText"
+          }
+        },
+        {
+          "sourceId": "KT06",
+          "recordId": "KT06-7975815f8b6ce2f122593c7f",
+          "extractionOrder": 4,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(2)",
+            "elementIndex": 579
+          }
+        }
+      ],
+      "scopeAndGaps": "Có các bước chuẩn bị, phủ men và nung theo từng đoạn. Còn thiếu mô tả xuyên suốt của một nguồn."
+    },
+    {
+      "topic": "K01",
+      "coverageArea": "Kỹ thuật chế tác cơ bản",
+      "evidence": [
+        {
+          "sourceId": "KT05",
+          "recordId": "KT05-060302eb0deef4bbe6b1d2e1-sfdf066eb1b",
+          "extractionOrder": 48,
+          "locator": {
+            "pdfPage": 6,
+            "printedPage": 5,
+            "blockIndex": 3,
+            "boundingBox": [
+              144.0,
+              194.527,
+              471.022,
+              410.158
+            ]
+          },
+          "textSpan": {
+            "start": 0,
+            "end": 391,
+            "unit": "python_character_offset_in_parent_originalText"
+          }
+        },
+        {
+          "sourceId": "KT05",
+          "recordId": "KT05-f4fcc52eb109f8d63b75c185-s27873bae54",
+          "extractionOrder": 49,
+          "locator": {
+            "pdfPage": 6,
+            "printedPage": 5,
+            "blockIndex": 4,
+            "boundingBox": [
+              144.0,
+              412.804,
+              470.968,
+              482.658
+            ]
+          },
+          "textSpan": {
+            "start": 0,
+            "end": 61,
+            "unit": "python_character_offset_in_parent_originalText"
+          }
+        },
+        {
+          "sourceId": "KT05",
+          "recordId": "KT05-9df9574cc55afb2ba7822f34-s6302d0bf38",
+          "extractionOrder": 50,
+          "locator": {
+            "pdfPage": 6,
+            "printedPage": 5,
+            "blockIndex": 5,
+            "boundingBox": [
+              144.0,
+              485.304,
+              470.993,
+              627.658
+            ]
+          },
+          "textSpan": {
+            "start": 0,
+            "end": 134,
+            "unit": "python_character_offset_in_parent_originalText"
+          }
+        },
+        {
+          "sourceId": "KT05",
+          "recordId": "KT05-e99ba3beb4396babafb7f610-sf31cc6a970",
+          "extractionOrder": 224,
+          "locator": {
+            "pdfPage": 20,
+            "printedPage": 19,
+            "blockIndex": 3,
+            "boundingBox": [
+              144.0,
+              190.163,
+              471.0,
+              391.295
+            ]
+          },
+          "textSpan": {
+            "start": 0,
+            "end": 131,
+            "unit": "python_character_offset_in_parent_originalText"
+          }
+        },
+        {
+          "sourceId": "KT05",
+          "recordId": "KT05-b13daaeb18bc0d3530d47b23",
+          "extractionOrder": 367,
+          "locator": {
+            "pdfPage": 30,
+            "printedPage": 29,
+            "blockIndex": 11,
+            "boundingBox": [
+              144.0,
+              564.175,
+              470.957,
+              604.749
+            ]
+          }
+        }
+      ],
+      "scopeAndGaps": "Tạo hình bằng tay, bàn xoay và in dấu bề mặt."
+    },
+    {
+      "topic": "K02",
+      "coverageArea": "Sử dụng, vệ sinh và bảo quản",
+      "evidence": [
+        {
+          "sourceId": "BQ01",
+          "recordId": "BQ01-709f6615ef0e7368c1930542",
+          "extractionOrder": 9,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(4)",
+            "elementIndex": 176
+          }
+        },
+        {
+          "sourceId": "BQ01",
+          "recordId": "BQ01-d00fab4e67d795773a9bda17",
+          "extractionOrder": 17,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(8)",
+            "elementIndex": 186
+          }
+        },
+        {
+          "sourceId": "BQ01",
+          "recordId": "BQ01-9d03de270f6c95326653a321",
+          "extractionOrder": 19,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(9)",
+            "elementIndex": 188
+          }
+        }
+      ],
+      "scopeAndGaps": "Ví dụ từ gốm trang trí."
+    },
+    {
+      "topic": "K02",
+      "coverageArea": "Va đập, sốc nhiệt và hư hỏng",
+      "evidence": [
+        {
+          "sourceId": "BQ01",
+          "recordId": "BQ01-95c01d1dd353dc9f51c80fc9",
+          "extractionOrder": 6,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2)",
+            "elementIndex": 173
+          }
+        },
+        {
+          "sourceId": "BQ01",
+          "recordId": "BQ01-dafefddc107e15da9e6eaf92",
+          "extractionOrder": 10,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(5)",
+            "elementIndex": 177
+          }
+        },
+        {
+          "sourceId": "BQ02",
+          "recordId": "BQ02-a952ebb6698a9e0e57a14efd",
+          "extractionOrder": 31,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(3) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(25)",
+            "elementIndex": 335
+          }
+        },
+        {
+          "sourceId": "BQ02",
+          "recordId": "BQ02-a1eb4694015706ed6d6ddc95",
+          "extractionOrder": 35,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(3) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > ul:nth-of-type(2)",
+            "elementIndex": 339
+          }
+        },
+        {
+          "sourceId": "BQ02",
+          "recordId": "BQ02-3f90d71c07c97925a819aa75",
+          "extractionOrder": 65,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(3) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(54)",
+            "elementIndex": 373
+          }
+        }
+      ],
+      "scopeAndGaps": "Nguyên nhân và phòng tránh theo điều kiện."
+    },
+    {
+      "topic": "K02",
+      "coverageArea": "Điều kiện áp dụng",
+      "evidence": [
+        {
+          "sourceId": "BQ02",
+          "recordId": "BQ02-aacd3d4a4b0ef5a05994be22",
+          "extractionOrder": 19,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(3) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(15)",
+            "elementIndex": 323
+          }
+        },
+        {
+          "sourceId": "BQ02",
+          "recordId": "BQ02-56cca7cd179bc7f06e2b5a9d",
+          "extractionOrder": 23,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(3) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(19)",
+            "elementIndex": 327
+          }
+        },
+        {
+          "sourceId": "BQ02",
+          "recordId": "BQ02-297fd7c2e1ce16605bc7b1d4",
+          "extractionOrder": 28,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(3) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(23)",
+            "elementIndex": 332
+          }
+        },
+        {
+          "sourceId": "BQ02",
+          "recordId": "BQ02-2163b6ef400a4f46099899a7-s47dbffb22d",
+          "extractionOrder": 58,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(3) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(49)",
+            "elementIndex": 366
+          },
+          "textSpan": {
+            "start": 0,
+            "end": 213,
+            "unit": "python_character_offset_in_parent_originalText"
+          }
+        },
+        {
+          "sourceId": "BQ02",
+          "recordId": "BQ02-48357fbf11a438de71bd1e64",
+          "extractionOrder": 85,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(3) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > ul:nth-of-type(3)",
+            "elementIndex": 393
+          }
+        }
+      ],
+      "scopeAndGaps": "Hướng dẫn thiết bị và tiếp xúc thực phẩm có điều kiện, giữ riêng phạm vi của hãng."
+    },
+    {
+      "topic": "K03",
+      "coverageArea": "Màu, dáng, kích thước và chất liệu",
+      "evidence": [
+        {
+          "sourceId": "TV01",
+          "recordId": "TV01-594ce90136920e56cfe6f074",
+          "extractionOrder": 33,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > table:nth-of-type(1)",
+            "elementIndex": 696
+          }
+        },
+        {
+          "sourceId": "TV03",
+          "recordId": "TV03-053327e81474b2d62d5610d0",
+          "extractionOrder": 17,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(13)",
+            "elementIndex": 126
+          }
+        },
+        {
+          "sourceId": "TV03",
+          "recordId": "TV03-0cb74f4377c9325b4f842361",
+          "extractionOrder": 46,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(36)",
+            "elementIndex": 159
+          }
+        },
+        {
+          "sourceId": "TV03",
+          "recordId": "TV03-247fd6b3365649c44c31b818",
+          "extractionOrder": 59,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(46)",
+            "elementIndex": 174
+          }
+        }
+      ],
+      "scopeAndGaps": "Ví dụ theo loại sản phẩm và không gian của nguồn."
+    },
+    {
+      "topic": "K03",
+      "coverageArea": "Phong cách và phối hợp không gian",
+      "evidence": [
+        {
+          "sourceId": "TV01",
+          "recordId": "TV01-d1389b7d8c9803f8d1e84e6b",
+          "extractionOrder": 9,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(3)",
+            "elementIndex": 605
+          }
+        },
+        {
+          "sourceId": "TV01",
+          "recordId": "TV01-74f12c44e7c210c9fbbcab80",
+          "extractionOrder": 17,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4) > p:nth-of-type(5)",
+            "elementIndex": 633
+          }
+        },
+        {
+          "sourceId": "TV01",
+          "recordId": "TV01-3ef27ed7f761a1613a9237fb",
+          "extractionOrder": 25,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5) > p:nth-of-type(5)",
+            "elementIndex": 664
+          }
+        },
+        {
+          "sourceId": "TV02",
+          "recordId": "TV02-71fe30d19be6ea5dc2c201d7",
+          "extractionOrder": 4,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(3)",
+            "elementIndex": 200
+          }
+        },
+        {
+          "sourceId": "TV03",
+          "recordId": "TV03-ecc637ccccddfadb45d770ed",
+          "extractionOrder": 16,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > p:nth-of-type(12)",
+            "elementIndex": 125
+          }
+        }
+      ],
+      "scopeAndGaps": "Hiện đại, cổ điển, Indochine và phối đồ trang trí."
+    },
+    {
+      "topic": "K04",
+      "coverageArea": "Nhu cầu, công dụng, sở thích và mục đích",
+      "evidence": [
+        {
+          "sourceId": "TV04",
+          "recordId": "TV04-5d83887c72e21d8e08f51974",
+          "extractionOrder": 3,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2)",
+            "elementIndex": 515
+          }
+        },
+        {
+          "sourceId": "TV04",
+          "recordId": "TV04-369ceb1fd568f2028912328f",
+          "extractionOrder": 25,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(11)",
+            "elementIndex": 583
+          }
+        },
+        {
+          "sourceId": "TV05",
+          "recordId": "TV05-430cbed18a42308e3b2f02f4",
+          "extractionOrder": 4,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2)",
+            "elementIndex": 198
+          }
+        },
+        {
+          "sourceId": "TV05",
+          "recordId": "TV05-c1450da85ef7de49552bc7e5",
+          "extractionOrder": 15,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > section:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+            "elementIndex": 233
+          }
+        },
+        {
+          "sourceId": "TV05",
+          "recordId": "TV05-51008a5ddc023923fadd12e2",
+          "extractionOrder": 25,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > section:nth-of-type(9) > div:nth-of-type(1) > div:nth-of-type(1) > ol:nth-of-type(1)",
+            "elementIndex": 269
+          }
+        }
+      ],
+      "scopeAndGaps": "Có tiêu chí chung và ví dụ giới hạn theo sản phẩm."
+    },
+    {
+      "topic": "K05",
+      "coverageArea": "Ngũ hành, tương sinh, tương khắc",
+      "evidence": [
+        {
+          "sourceId": "PT02",
+          "recordId": "PT02-1366743da7d8767fbab2e2e2",
+          "extractionOrder": 4,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1)",
+            "elementIndex": 266
+          }
+        },
+        {
+          "sourceId": "PT02",
+          "recordId": "PT02-f7e6254dc5a1cb467a23c093",
+          "extractionOrder": 7,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(3)",
+            "elementIndex": 272
+          }
+        },
+        {
+          "sourceId": "PT02",
+          "recordId": "PT02-298c6dd20a356532f3e0dfd6",
+          "extractionOrder": 12,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(8)",
+            "elementIndex": 285
+          }
+        }
+      ],
+      "scopeAndGaps": "Quan niệm truyền thống."
+    },
+    {
+      "topic": "K05",
+      "coverageArea": "Màu sắc tương ứng",
+      "evidence": [
+        {
+          "sourceId": "PT01",
+          "recordId": "PT01-4c7d8a0ebca34bfb3a6ddfd3",
+          "extractionOrder": 4,
+          "locator": {
+            "pdfPage": 64,
+            "printedPage": 35,
+            "blockIndex": 4,
+            "boundingBox": [
+              190.63,
+              211.039,
+              538.583,
+              348.41
+            ]
+          }
+        },
+        {
+          "sourceId": "PT02",
+          "recordId": "PT02-de78898eca2bf69054ecbb7c",
+          "extractionOrder": 33,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > table:nth-of-type(1)",
+            "elementIndex": 346
+          }
+        },
+        {
+          "sourceId": "PT03",
+          "recordId": "PT03-3010a46a365538388de1daf6",
+          "extractionOrder": 17,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > table:nth-of-type(2)",
+            "elementIndex": 1165
+          }
+        }
+      ],
+      "scopeAndGaps": "Theo từng nguồn và giới hạn hàng hoặc cột của bảng."
+    },
+    {
+      "topic": "K05",
+      "coverageArea": "Can Chi, Nạp Âm và mốc tra mệnh",
+      "evidence": [
+        {
+          "sourceId": "PT03",
+          "recordId": "PT03-03efafc8391362ac7b8097e7",
+          "extractionOrder": 12,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > table:nth-of-type(1)",
+            "elementIndex": 664
+          }
+        },
+        {
+          "sourceId": "PT03",
+          "recordId": "PT03-3010a46a365538388de1daf6",
+          "extractionOrder": 17,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > table:nth-of-type(2)",
+            "elementIndex": 1165
+          }
+        },
+        {
+          "sourceId": "PT03",
+          "recordId": "PT03-71bf49e52b84b14b59ca423c",
+          "extractionOrder": 14,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(7)",
+            "elementIndex": 1162
+          }
+        },
+        {
+          "sourceId": "PT03",
+          "recordId": "PT03-3850133d0f1ed254ed9325c5",
+          "extractionOrder": 19,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(9)",
+            "elementIndex": 1253
+          }
+        },
+        {
+          "sourceId": "PT03",
+          "recordId": "PT03-e500edb0a22a415bb02fc133",
+          "extractionOrder": 21,
+          "locator": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > ul:nth-of-type(2)",
+            "elementIndex": 1257
+          }
+        }
+      ],
+      "scopeAndGaps": "Giữ mốc Tết âm lịch cùng bảng và quy ước của nguồn."
+    }
+  ]
+}

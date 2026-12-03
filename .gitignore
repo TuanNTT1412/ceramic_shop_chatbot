@@ -9,6 +9,8 @@ credentials.json
 *.key
 *.pem
 .venv/
+.venv-embedding/
+.venv-*/
 venv/
 
 # Python caches and build products
@@ -48,4 +50,36 @@ Thumbs.db
 !/artifacts/extraction/html_extraction_summary.json
 !/artifacts/extraction/pdf_extraction_summary.json
 !/artifacts/extraction/document_extraction_summary.json
+!/artifacts/cleaning/
+/artifacts/cleaning/*
+!/artifacts/cleaning/*_quality_report.json
+!/artifacts/cleaning/cleaning_summary.json
+!/artifacts/filtering/
+/artifacts/filtering/*
+!/artifacts/filtering/*_quality_report.json
+!/artifacts/filtering/filtering_summary.json
+!/artifacts/filtering/filtering_review_report.json
+!/artifacts/chunking/
+/artifacts/chunking/*
+!/artifacts/chunking/chunking_summary.json
+!/artifacts/chunking/chunking_quality_report.json
+!/artifacts/chunking/chunk_statistics.csv
+!/artifacts/knowledge_graph/
+/artifacts/knowledge_graph/*
+!/artifacts/knowledge_graph/extraction_summary.json
+!/artifacts/knowledge_graph/fusion_report.json
+!/artifacts/knowledge_graph/quality_report.json
+!/artifacts/knowledge_graph/neo4j_roundtrip.json
+!/artifacts/knowledge_graph/graph_query_results.json
+!/artifacts/product_graph/
+/artifacts/product_graph/*
+!/artifacts/product_graph/verification.json
+!/artifacts/product_graph/outbox-verification.json
+!/artifacts/embedding/
+/artifacts/embedding/*
+!/artifacts/embedding/*.json
+!/artifacts/embedding/*.csv
+!/artifacts/vector_index/
+/artifacts/vector_index/*
+!/artifacts/vector_index/manifest.json
 /archive/

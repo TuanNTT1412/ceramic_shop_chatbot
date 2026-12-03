@@ -1,0 +1,18 @@
+{
+  "filteringVersion": 3,
+  "minTargetTokens": 200,
+  "maxTargetTokens": 400,
+  "maxTokens": 576,
+  "tokenizer": {
+    "method": "huggingface_tokenizers",
+    "packageVersion": "0.23.3",
+    "name": "BAAI/bge-m3",
+    "revision": "57aacf8560157b7c1d4f771ce1a199877aeeec74",
+    "fileSha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
+    "addSpecialTokens": true
+  },
+  "contextBundles": {
+    "BQ02": [[81, 83]],
+    "PT03": [[14, 19, 20, 21, 23, 36]]
+  }
+}

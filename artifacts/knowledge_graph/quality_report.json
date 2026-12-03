@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "kgVersion": "kg-v1-3316b40e76112304ccd0",
+  "kbVersion": "kb-v1-b60a14119e27e7f770ed",
+  "checks": {
+    "schema": true,
+    "claimReview": true,
+    "evidenceSpansAndCells": true,
+    "multisourceEvidenceRetained": true,
+    "graphEndpoints": true,
+    "upstreamHashesUnchanged": true,
+    "completeChunkAudit": true,
+    "K05CanChi60NapAm30": true
+  },
+  "upstreamFilesVerified": 199,
+  "evidenceItemsVerified": 308,
+  "contentReview": "development_reviewed",
+  "independentExpertReview": "not_performed",
+  "repeatability": {
+    "status": "passed",
+    "passes": 2,
+    "dataFilesCompared": 13
+  },
+  "tests": {
+    "status": "passed",
+    "cases": 39,
+    "suites": {
+      "extraction": 19,
+      "processing": 8,
+      "chunking": 6,
+      "knowledge_graph": 6
+    }
+  }
+}

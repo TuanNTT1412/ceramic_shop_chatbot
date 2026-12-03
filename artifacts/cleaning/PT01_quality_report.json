@@ -1,0 +1,41 @@
+{
+  "sourceId": "PT01",
+  "format": "pdf",
+  "status": "passed",
+  "inputRecords": 25,
+  "outputRecords": 25,
+  "layoutSuppressedRecords": 6,
+  "duplicateCandidates": 0,
+  "actions": {
+    "format_control_to_space": 10,
+    "normalize_whitespace": 10,
+    "suppress_document_furniture": 6
+  },
+  "extractionFlags": {
+    "text_layer_control_character": 5
+  },
+  "flagDispositions": {
+    "text_layer_control_character:normalized": 5
+  },
+  "htmlExtractionWarnings": [],
+  "checks": {
+    "rawAndExtractionUnchanged": true,
+    "allRecordsAccountedFor": true,
+    "tableGeometryPreserved": true,
+    "jsonlRoundTrip": true
+  },
+  "inputs": {
+    "rawSha256": "7187f45c8692fdc4ab44662d494ba849878aa18e303eecf2bad7a396c79b1f0d",
+    "extractedSha256": "cc71418a850aa65ad3964daf1fbd3b47e5787d3a6c0b59c8e8c6d8bdcced5ae2",
+    "extractionOutputSha256": {
+      "extracted.jsonl": "cc71418a850aa65ad3964daf1fbd3b47e5787d3a6c0b59c8e8c6d8bdcced5ae2",
+      "readable.md": "d6d9848923cad6d1f8ae292b9fa9b1d5307c4214bf5150a18ede77ff98580624",
+      "manifest.json": "7414ac85ba64b859389f454ac75412de7cf0780636eddf31628ebe2337a7c817",
+      "PT01_quality_report.json": "48ef6c90cbae4d71c140012cbdc3919d53f9b58ffb101149576c8c1f85d9d11e"
+    }
+  },
+  "outputSha256": {
+    "cleaned.jsonl": "2c6e0faf09ce43e60b60fa1ec24e4bff0e0aa08eab3eae3cd4c6f3c5e15a4b1f",
+    "readable.md": "e75d8fcdabee762e30f44b1fafc03857f9ff9188ba9692b1b0a000c848f5b321"
+  }
+}

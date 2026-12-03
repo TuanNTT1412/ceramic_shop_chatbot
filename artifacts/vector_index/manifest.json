@@ -1,0 +1,55 @@
+{
+  "status": "ready",
+  "domain": {
+    "kbVersion": "kb-v1-b60a14119e27e7f770ed",
+    "kgVersion": "kg-v1-3316b40e76112304ccd0",
+    "corpusSha256": "31f28586c7b200178d801d528be193b63668451bbdddd2393c1723482f9b305e",
+    "indexName": "domain_chunk_embedding_idx",
+    "embeddingModel": "Alibaba-NLP/gte-multilingual-base",
+    "modelRevision": "6dde5e2ebcac02a5459a3cf310346901fa1dc8ff",
+    "embeddingDimension": 768,
+    "encodingVersion": "gte-cls-l2-fp32-v1",
+    "embeddingContentHash": "31f28586c7b200178d801d528be193b63668451bbdddd2393c1723482f9b305e",
+    "indexState": "ONLINE",
+    "release": "embedding-v1-7056e58fc32ac3fbd3bc",
+    "readyAt": "2026-12-03T08:40:25.705Z",
+    "chunks": 208,
+    "encoded": 0,
+    "written": 0,
+    "obsoleteRemoved": 0,
+    "domainGraph": {
+      "nodes": 511,
+      "relationships": 811,
+      "sha256": "74538bbad8837ce02be18a8286d5a7fe8fc64927697ad8054a5fc26ffa3f190d"
+    },
+    "existingDomainNodes": 102,
+    "kbOnlyNodes": 106
+  },
+  "policy": {
+    "indexName": "policy_chunk_embedding_idx",
+    "indexState": "ONLINE",
+    "codes": [
+      "ORDER_CANCELLATION",
+      "PAYMENT",
+      "SHIPPING"
+    ],
+    "publicationSnapshotSha256": "a6a508b39119b84b94bca3847dd8a14b7bc2cdf34e0b600846ccd55185be3fe2",
+    "chunks": 9,
+    "outbox": [
+      {
+        "eventType": "STORE_POLICY_PUBLISHED",
+        "status": "PROCESSED",
+        "count": 3
+      }
+    ],
+    "encoded": 0,
+    "written": 0,
+    "deleted": 0
+  },
+  "productGraph": {
+    "nodes": 191,
+    "relationships": 619,
+    "syncNodes": 36,
+    "sha256": "543a15c8eac2672ac3fda7346c496e344ee88cecebd535c55a6e4c22259816b0"
+  }
+}

@@ -1,0 +1,4357 @@
+{
+  "model": "BAAI/bge-m3",
+  "revision": "57aacf8560157b7c1d4f771ce1a199877aeeec74",
+  "parameters": 567754752,
+  "weightsBytes": 2271064456,
+  "dimension": 1024,
+  "vectorBytes": 4096,
+  "corpusVectorBytes": 892928,
+  "datasetSha256": "751a5bec7c734f42ee2843a445b26a7b0308956e3db4203553fcc37494d8d4db",
+  "corpusSha256": "7a47729a9a67d21ac15f854ff7eaaac81327291c08741d474db24c2de4385c82",
+  "modelConfigSha256": "35fce49c354a1e5547e2b93b047486cc239d2b0a33ccc4f89afaec23e7f64a54",
+  "device": "CPU",
+  "python": "3.14.6",
+  "precision": "torch.float32",
+  "cpuThreads": 4,
+  "software": {
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.4",
+    "psutil": "7.2.2"
+  },
+  "cudaRuntime": null,
+  "corpusBatch": 8,
+  "queryBatch": 1,
+  "warmupQueries": 5,
+  "repeats": 2,
+  "corpusEmbeddingSeconds": 266.46152230000007,
+  "peakRssBytes": 3300827136,
+  "peakCudaAllocatedBytes": null,
+  "peakCudaReservedBytes": null,
+  "lengths": {
+    "maxOriginalTokens": 513,
+    "maxQueryTokens": 26,
+    "overflowChunkIds": []
+  },
+  "metrics": {
+    "ALL": {
+      "queries": 60,
+      "recall@5": 0.7611111111111111,
+      "mrr@5": 0.7297222222222223,
+      "ndcg@5": 0.693033505242983,
+      "embeddingLatency": {
+        "medianMs": 146.55914999912056,
+        "p95Ms": 166.63923500036617
+      },
+      "searchLatency": {
+        "medianMs": 0.17564999961905414,
+        "p95Ms": 0.21330499921532464
+      }
+    },
+    "D01": {
+      "queries": 12,
+      "recall@5": 0.8333333333333334,
+      "mrr@5": 0.5583333333333333,
+      "ndcg@5": 0.6197919458295156,
+      "embeddingLatency": {
+        "medianMs": 135.5333999999857,
+        "p95Ms": 155.29280500031746
+      },
+      "searchLatency": {
+        "medianMs": 0.17499999921710696,
+        "p95Ms": 0.24821000079100486
+      }
+    },
+    "D02": {
+      "queries": 12,
+      "recall@5": 0.8194444444444444,
+      "mrr@5": 0.9166666666666666,
+      "ndcg@5": 0.8402021598990179,
+      "embeddingLatency": {
+        "medianMs": 153.27090000027965,
+        "p95Ms": 171.01852499972665
+      },
+      "searchLatency": {
+        "medianMs": 0.18044999978883425,
+        "p95Ms": 0.23882999985289644
+      }
+    },
+    "D03": {
+      "queries": 12,
+      "recall@5": 0.5694444444444444,
+      "mrr@5": 0.5625,
+      "ndcg@5": 0.4975696179480145,
+      "embeddingLatency": {
+        "medianMs": 151.42705000107526,
+        "p95Ms": 158.58898499936913
+      },
+      "searchLatency": {
+        "medianMs": 0.17460000071878312,
+        "p95Ms": 0.19462500004010508
+      }
+    },
+    "D04": {
+      "queries": 12,
+      "recall@5": 0.5833333333333334,
+      "mrr@5": 0.75,
+      "ndcg@5": 0.621014233998287,
+      "embeddingLatency": {
+        "medianMs": 135.55284999983996,
+        "p95Ms": 165.253660000144
+      },
+      "searchLatency": {
+        "medianMs": 0.17054999989341013,
+        "p95Ms": 0.19962999976996798
+      }
+    },
+    "D05": {
+      "queries": 12,
+      "recall@5": 1.0,
+      "mrr@5": 0.8611111111111112,
+      "ndcg@5": 0.8865895685400803,
+      "embeddingLatency": {
+        "medianMs": 147.7224499994918,
+        "p95Ms": 165.09657499982495
+      },
+      "searchLatency": {
+        "medianMs": 0.17984999976761173,
+        "p95Ms": 0.21233499955997104
+      }
+    }
+  },
+  "results": [
+    {
+      "queryId": "D01-01",
+      "datasetId": "D01",
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714574,
+      "relevantRanks": {
+        "KT06-chunk-67c8b635728da584fb59d138": 2
+      },
+      "hits": [
+        {
+          "chunkId": "KT06-chunk-ba5aaa5d88da31a51304c997",
+          "score": 0.6676368117332458,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-67c8b635728da584fb59d138",
+          "score": 0.6120517253875732,
+          "relevance": 2
+        },
+        {
+          "chunkId": "KT06-chunk-a96c583029cb1a8d2ed41aa0",
+          "score": 0.5997209548950195,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-01e8a75c5658a2d587a7c543",
+          "score": 0.5813418030738831,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-8af5a676869c6640f25e44f7",
+          "score": 0.5752389430999756,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-b5d5d8693ff436d0a3318fc1",
+          "score": 0.5680774450302124,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-f08730e0b7ea1fc79d040b39",
+          "score": 0.5662086009979248,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-c23bf0cec1ada1d9ba6510ab",
+          "score": 0.5609264373779297,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-c6e9f7f61e3b00a4d6bd0c13",
+          "score": 0.5501993894577026,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-0aebce5f37e710606586b498",
+          "score": 0.5427317023277283,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        133.12169999881007,
+        146.8879999993078
+      ],
+      "searchMs": [
+        0.27260000024398323,
+        0.1733999997668434
+      ]
+    },
+    {
+      "queryId": "D01-02",
+      "datasetId": "D01",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.9197207891481876,
+      "relevantRanks": {
+        "KT06-chunk-01e8a75c5658a2d587a7c543": 1,
+        "BQ02-chunk-e4c98645f64edac7eeaf5c8a": 3
+      },
+      "hits": [
+        {
+          "chunkId": "KT06-chunk-01e8a75c5658a2d587a7c543",
+          "score": 0.5747827291488647,
+          "relevance": 2
+        },
+        {
+          "chunkId": "KT06-chunk-a96c583029cb1a8d2ed41aa0",
+          "score": 0.5178037285804749,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-e4c98645f64edac7eeaf5c8a",
+          "score": 0.5149645805358887,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ02-chunk-5f71728375d7b9b25a799b48",
+          "score": 0.4934735894203186,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-ba5aaa5d88da31a51304c997",
+          "score": 0.4826856255531311,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-b5d5d8693ff436d0a3318fc1",
+          "score": 0.46403729915618896,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-67c8b635728da584fb59d138",
+          "score": 0.4457857310771942,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-120ed3c1f264efa8e90c7072",
+          "score": 0.4457724094390869,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-ea07a929ddac847fcb592612",
+          "score": 0.44575029611587524,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-35ffcae5fff04e4a5e608236",
+          "score": 0.4448155164718628,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        134.30560000051628,
+        140.50549999956274
+      ],
+      "searchMs": [
+        0.16839999989315402,
+        0.19719999909284525
+      ]
+    },
+    {
+      "queryId": "D01-03",
+      "datasetId": "D01",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "KT06-chunk-c23bf0cec1ada1d9ba6510ab": 1
+      },
+      "hits": [
+        {
+          "chunkId": "KT06-chunk-c23bf0cec1ada1d9ba6510ab",
+          "score": 0.6508834362030029,
+          "relevance": 2
+        },
+        {
+          "chunkId": "KT06-chunk-67c8b635728da584fb59d138",
+          "score": 0.5516185164451599,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-a96c583029cb1a8d2ed41aa0",
+          "score": 0.5496766567230225,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-b5d5d8693ff436d0a3318fc1",
+          "score": 0.5463073253631592,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-ba5aaa5d88da31a51304c997",
+          "score": 0.5459657907485962,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-8af5a676869c6640f25e44f7",
+          "score": 0.5325766801834106,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-01e8a75c5658a2d587a7c543",
+          "score": 0.5027353167533875,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-ecc881a8ccbb671ce05c540b",
+          "score": 0.4985872507095337,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-ace6606b06106e0d2bfc89a3",
+          "score": 0.48832377791404724,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-f08730e0b7ea1fc79d040b39",
+          "score": 0.483915239572525,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        133.73549999960233,
+        131.34700000045996
+      ],
+      "searchMs": [
+        0.19419999989622738,
+        0.20009999934700318
+      ]
+    },
+    {
+      "queryId": "D01-04",
+      "datasetId": "D01",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "KT06-chunk-b5d5d8693ff436d0a3318fc1": 1
+      },
+      "hits": [
+        {
+          "chunkId": "KT06-chunk-b5d5d8693ff436d0a3318fc1",
+          "score": 0.6863571405410767,
+          "relevance": 2
+        },
+        {
+          "chunkId": "KT06-chunk-f08730e0b7ea1fc79d040b39",
+          "score": 0.5910382270812988,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-a96c583029cb1a8d2ed41aa0",
+          "score": 0.5894430875778198,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-8af5a676869c6640f25e44f7",
+          "score": 0.5290875434875488,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-3fe72bae0ef01e03d949ac6f",
+          "score": 0.5218645334243774,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-01e8a75c5658a2d587a7c543",
+          "score": 0.5098327398300171,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-67c8b635728da584fb59d138",
+          "score": 0.49486666917800903,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-ba5aaa5d88da31a51304c997",
+          "score": 0.48631465435028076,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT02-chunk-359b4279d418cf748a053bd1",
+          "score": 0.4785286784172058,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-c23bf0cec1ada1d9ba6510ab",
+          "score": 0.4750019907951355,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        121.99300000065705,
+        122.81950000033248
+      ],
+      "searchMs": [
+        0.16250000044237822,
+        0.17659999866737053
+      ]
+    },
+    {
+      "queryId": "D01-05",
+      "datasetId": "D01",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "KT05-chunk-ea07a929ddac847fcb592612": 1
+      },
+      "hits": [
+        {
+          "chunkId": "KT05-chunk-ea07a929ddac847fcb592612",
+          "score": 0.486162930727005,
+          "relevance": 2
+        },
+        {
+          "chunkId": "KT05-chunk-8850af26ca05f05bdf5c566c",
+          "score": 0.4167745113372803,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e",
+          "score": 0.41135597229003906,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-01e8a75c5658a2d587a7c543",
+          "score": 0.40868231654167175,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT02-chunk-6dc1927121f3b3f8932245f0",
+          "score": 0.36986222863197327,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-d903316ef21d3756dd4239d7",
+          "score": 0.3670949339866638,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-b5d5d8693ff436d0a3318fc1",
+          "score": 0.34705430269241333,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT01-chunk-2e2aed6d6836e14222c31a9b",
+          "score": 0.3461446762084961,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-3e80a8b58f99a3ba50947378",
+          "score": 0.3455653786659241,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-7480a53bb32421bb83dd41a0",
+          "score": 0.3443715572357178,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        134.72960000035528,
+        126.64140000015323
+      ],
+      "searchMs": [
+        0.18669999917619862,
+        0.16929999947024044
+      ]
+    },
+    {
+      "queryId": "D01-06",
+      "datasetId": "D01",
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "relevantRanks": {
+        "KT05-chunk-bae0187db53b997ed0ac54d3": 11
+      },
+      "hits": [
+        {
+          "chunkId": "KT06-chunk-b5d5d8693ff436d0a3318fc1",
+          "score": 0.5124561786651611,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-01e8a75c5658a2d587a7c543",
+          "score": 0.5112326741218567,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-def428340b21c5dd3a3c271d",
+          "score": 0.4891809821128845,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-4e8c4a2a955e665b3dfe39cf",
+          "score": 0.48275452852249146,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-5a1e9cf9833386c23047d260",
+          "score": 0.48149409890174866,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-c629ad1c0bd2d8f365785360",
+          "score": 0.4799562096595764,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-f08730e0b7ea1fc79d040b39",
+          "score": 0.47537264227867126,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-ba5aaa5d88da31a51304c997",
+          "score": 0.4694634974002838,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-2294d7fa568c35d16d8dd56c",
+          "score": 0.46684354543685913,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-0b93fd217caa34a5542c9867",
+          "score": 0.4635574519634247,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        155.8738000003359,
+        164.73880000012286
+      ],
+      "searchMs": [
+        0.16929999947024044,
+        0.1685999995970633
+      ]
+    },
+    {
+      "queryId": "D01-07",
+      "datasetId": "D01",
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "relevantRanks": {
+        "KT05-chunk-cf4026664cf237de4bbbd877": 14
+      },
+      "hits": [
+        {
+          "chunkId": "KT06-chunk-ba5aaa5d88da31a51304c997",
+          "score": 0.4475191831588745,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-da626683254dbe325d9b9bee",
+          "score": 0.43304434418678284,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-e43c8bcd280470d3351b52d9",
+          "score": 0.43303775787353516,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-8bf3b11675757f4c671c9e4f",
+          "score": 0.4311888813972473,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-ecc881a8ccbb671ce05c540b",
+          "score": 0.4295833706855774,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-0aebce5f37e710606586b498",
+          "score": 0.4262092709541321,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-5a1e9cf9833386c23047d260",
+          "score": 0.4183977544307709,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-b0c3a7e54b3d86bde876827e",
+          "score": 0.4162820875644684,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-c23bf0cec1ada1d9ba6510ab",
+          "score": 0.41590672731399536,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-67c8b635728da584fb59d138",
+          "score": 0.4155772626399994,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        130.28269999995246,
+        126.84379999882367
+      ],
+      "searchMs": [
+        0.16309999955410603,
+        0.1664000010350719
+      ]
+    },
+    {
+      "queryId": "D01-08",
+      "datasetId": "D01",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "KT05-chunk-e43c8bcd280470d3351b52d9": 1
+      },
+      "hits": [
+        {
+          "chunkId": "KT05-chunk-e43c8bcd280470d3351b52d9",
+          "score": 0.6165570616722107,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ02-chunk-b4a9453006380a797aff65af",
+          "score": 0.5693359375,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-bae0187db53b997ed0ac54d3",
+          "score": 0.49363988637924194,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-d903316ef21d3756dd4239d7",
+          "score": 0.4883621335029602,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-4dffbda94cd3af1c73675d2f",
+          "score": 0.4673289358615875,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-8850af26ca05f05bdf5c566c",
+          "score": 0.46463102102279663,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-ea07a929ddac847fcb592612",
+          "score": 0.4641907811164856,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-c629ad1c0bd2d8f365785360",
+          "score": 0.4435884952545166,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-005b07e87f124b376eb0b6b0",
+          "score": 0.43228667974472046,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-b8a48f74313aa2172cc52aba",
+          "score": 0.43226444721221924,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        127.17949999932898,
+        125.94720000015514
+      ],
+      "searchMs": [
+        0.2567000010458287,
+        0.18080000154441223
+      ]
+    },
+    {
+      "queryId": "D01-09",
+      "datasetId": "D01",
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "relevantRanks": {
+        "KT05-chunk-65dad965f30c6d3575ee42bd": 3
+      },
+      "hits": [
+        {
+          "chunkId": "KT05-chunk-e41d24dd5501a0e3fdc0668c",
+          "score": 0.5323425531387329,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-355dbe26d5cd25c7568b692d",
+          "score": 0.4756165146827698,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-65dad965f30c6d3575ee42bd",
+          "score": 0.46893057227134705,
+          "relevance": 2
+        },
+        {
+          "chunkId": "KT05-chunk-56057a8007640ac5562d26b5",
+          "score": 0.4321763515472412,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-d494e7f0f97c2deb123f72ef",
+          "score": 0.4309530258178711,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-4e42bcb15af47493bdd28799",
+          "score": 0.4209560751914978,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-bae0187db53b997ed0ac54d3",
+          "score": 0.4178887605667114,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-b8a48f74313aa2172cc52aba",
+          "score": 0.4171520471572876,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-5a1e9cf9833386c23047d260",
+          "score": 0.415714293718338,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-da626683254dbe325d9b9bee",
+          "score": 0.4107972979545593,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        148.8203999997495,
+        150.63200000076904
+      ],
+      "searchMs": [
+        0.16599999980826396,
+        0.18150000141758937
+      ]
+    },
+    {
+      "queryId": "D01-10",
+      "datasetId": "D01",
+      "recall@5": 1.0,
+      "mrr@5": 0.2,
+      "ndcg@5": 0.38685280723454163,
+      "relevantRanks": {
+        "KT05-chunk-40bbd6ad83f0dca32070408f": 5
+      },
+      "hits": [
+        {
+          "chunkId": "KT05-chunk-355dbe26d5cd25c7568b692d",
+          "score": 0.5435364246368408,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-01e8a75c5658a2d587a7c543",
+          "score": 0.5052570104598999,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-c629ad1c0bd2d8f365785360",
+          "score": 0.5023480653762817,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-ba5aaa5d88da31a51304c997",
+          "score": 0.49698060750961304,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-40bbd6ad83f0dca32070408f",
+          "score": 0.49313175678253174,
+          "relevance": 2
+        },
+        {
+          "chunkId": "TV03-chunk-5cdd3560964fd021d9f66feb",
+          "score": 0.4821079969406128,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-53eda15db069d34352703ff1",
+          "score": 0.4812045395374298,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-d903316ef21d3756dd4239d7",
+          "score": 0.48038697242736816,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-647938e70f4f0be2e8a0eae4",
+          "score": 0.47875797748565674,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-005b07e87f124b376eb0b6b0",
+          "score": 0.4785109758377075,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        151.56019999994896,
+        151.9401999994443
+      ],
+      "searchMs": [
+        0.18219999947177712,
+        0.1823999991756864
+      ]
+    },
+    {
+      "queryId": "D01-11",
+      "datasetId": "D01",
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "relevantRanks": {
+        "KT05-chunk-ace6606b06106e0d2bfc89a3": 3
+      },
+      "hits": [
+        {
+          "chunkId": "KT06-chunk-a96c583029cb1a8d2ed41aa0",
+          "score": 0.5371484160423279,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-b5d5d8693ff436d0a3318fc1",
+          "score": 0.5353107452392578,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-ace6606b06106e0d2bfc89a3",
+          "score": 0.5288789868354797,
+          "relevance": 2
+        },
+        {
+          "chunkId": "KT06-chunk-8af5a676869c6640f25e44f7",
+          "score": 0.5199161767959595,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-67c8b635728da584fb59d138",
+          "score": 0.5193338394165039,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-3fe72bae0ef01e03d949ac6f",
+          "score": 0.5182864665985107,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-ba5aaa5d88da31a51304c997",
+          "score": 0.5175870060920715,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-c23bf0cec1ada1d9ba6510ab",
+          "score": 0.5076837539672852,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT02-chunk-359b4279d418cf748a053bd1",
+          "score": 0.5062500834465027,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT01-chunk-fcceeacef258f81369c2eceb",
+          "score": 0.47976672649383545,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        136.33719999961613,
+        137.95650000065507
+      ],
+      "searchMs": [
+        0.16979999963950831,
+        0.1733999997668434
+      ]
+    },
+    {
+      "queryId": "D01-12",
+      "datasetId": "D01",
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "relevantRanks": {
+        "KT05-chunk-53eda15db069d34352703ff1": 3
+      },
+      "hits": [
+        {
+          "chunkId": "BQ01-chunk-4e8c4a2a955e665b3dfe39cf",
+          "score": 0.543281614780426,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-aea21ad4844e7c93e2ad0b41",
+          "score": 0.5416871905326843,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-53eda15db069d34352703ff1",
+          "score": 0.5317902565002441,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ02-chunk-6c27917eac84baf1c3d35a52",
+          "score": 0.5248074531555176,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-def428340b21c5dd3a3c271d",
+          "score": 0.5188884735107422,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-31deea9cab652034a7c23be1",
+          "score": 0.5132631659507751,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-1c31debffcb31d051133f1c8",
+          "score": 0.5098862051963806,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-0b93fd217caa34a5542c9867",
+          "score": 0.5093216300010681,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-83017babe9e2b3be203565d4",
+          "score": 0.5067132711410522,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-1bb2c8e569064c3f90cb5051",
+          "score": 0.504908561706543,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        141.97630000126082,
+        152.00050000021292
+      ],
+      "searchMs": [
+        0.17040000057022553,
+        0.1874999998108251
+      ]
+    },
+    {
+      "queryId": "D02-01",
+      "datasetId": "D02",
+      "recall@5": 0.3333333333333333,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.4692787260227565,
+      "relevantRanks": {
+        "BQ01-chunk-4e8c4a2a955e665b3dfe39cf": 8,
+        "BQ02-chunk-7480a53bb32421bb83dd41a0": 1,
+        "BQ02-chunk-3ebd2c3f53836e36f9ba345b": 6
+      },
+      "hits": [
+        {
+          "chunkId": "BQ02-chunk-7480a53bb32421bb83dd41a0",
+          "score": 0.5583549737930298,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ02-chunk-e4c98645f64edac7eeaf5c8a",
+          "score": 0.5320751070976257,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-120ed3c1f264efa8e90c7072",
+          "score": 0.5320398807525635,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-58687f1d7d77c279d5ba2f58",
+          "score": 0.5297185182571411,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-c6acf89d490ea91fbf01d369",
+          "score": 0.5286104679107666,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-3ebd2c3f53836e36f9ba345b",
+          "score": 0.5225293040275574,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ02-chunk-024039e1733887d3c8100403",
+          "score": 0.5217949748039246,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-4e8c4a2a955e665b3dfe39cf",
+          "score": 0.5192204713821411,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ02-chunk-f36566a8429a69bb331da9f0",
+          "score": 0.5186699628829956,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-4e42bcb15af47493bdd28799",
+          "score": 0.518151044845581,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        151.9270000007964,
+        158.48189999996976
+      ],
+      "searchMs": [
+        0.18559999989520293,
+        0.17579999985173345
+      ]
+    },
+    {
+      "queryId": "D02-02",
+      "datasetId": "D02",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "BQ01-chunk-def428340b21c5dd3a3c271d": 1
+      },
+      "hits": [
+        {
+          "chunkId": "BQ01-chunk-def428340b21c5dd3a3c271d",
+          "score": 0.6766149997711182,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ01-chunk-4e8c4a2a955e665b3dfe39cf",
+          "score": 0.6375066041946411,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-aea21ad4844e7c93e2ad0b41",
+          "score": 0.605239987373352,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-1bb2c8e569064c3f90cb5051",
+          "score": 0.6032376885414124,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-5a1e9cf9833386c23047d260",
+          "score": 0.5884636640548706,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-42de58306f7af45d4aa32ba8",
+          "score": 0.5823516845703125,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-ecd836d6b550392ed7336f80",
+          "score": 0.5777238607406616,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-83017babe9e2b3be203565d4",
+          "score": 0.5777046084403992,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-0b93fd217caa34a5542c9867",
+          "score": 0.5748070478439331,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-6c27917eac84baf1c3d35a52",
+          "score": 0.5681629180908203,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        189.06179999976302,
+        155.4909000005864
+      ],
+      "searchMs": [
+        0.173700000232202,
+        0.2519999998185085
+      ]
+    },
+    {
+      "queryId": "D02-03",
+      "datasetId": "D02",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "BQ01-chunk-aea21ad4844e7c93e2ad0b41": 1
+      },
+      "hits": [
+        {
+          "chunkId": "BQ01-chunk-aea21ad4844e7c93e2ad0b41",
+          "score": 0.6656501889228821,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ01-chunk-4e8c4a2a955e665b3dfe39cf",
+          "score": 0.6510745286941528,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-ecd836d6b550392ed7336f80",
+          "score": 0.6118584871292114,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-1bb2c8e569064c3f90cb5051",
+          "score": 0.6111045479774475,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-def428340b21c5dd3a3c271d",
+          "score": 0.6100223064422607,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-1c31debffcb31d051133f1c8",
+          "score": 0.5976102352142334,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-ba5aaa5d88da31a51304c997",
+          "score": 0.5918146371841431,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-ff3d6dd7a4979d65d343e820",
+          "score": 0.5917968153953552,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-ecc881a8ccbb671ce05c540b",
+          "score": 0.5761962532997131,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-0b93fd217caa34a5542c9867",
+          "score": 0.5696512460708618,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        171.11099999965518,
+        170.49450000013167
+      ],
+      "searchMs": [
+        0.24029999985941686,
+        0.16560000040044542
+      ]
+    },
+    {
+      "queryId": "D02-04",
+      "datasetId": "D02",
+      "recall@5": 0.5,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "relevantRanks": {
+        "BQ01-chunk-8d40d40de122da3c36ec639f": 1,
+        "TV05-chunk-ff3d6dd7a4979d65d343e820": 8
+      },
+      "hits": [
+        {
+          "chunkId": "BQ01-chunk-8d40d40de122da3c36ec639f",
+          "score": 0.6616226434707642,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ01-chunk-a9d9d0a46692b3094c1e3c20",
+          "score": 0.6225224137306213,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-ecd836d6b550392ed7336f80",
+          "score": 0.5777539014816284,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-8fd87423375f608d529c5a31",
+          "score": 0.561363697052002,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-1bb2c8e569064c3f90cb5051",
+          "score": 0.5370871424674988,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-569edde89c90889063956ff5",
+          "score": 0.5355470180511475,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-def428340b21c5dd3a3c271d",
+          "score": 0.5268693566322327,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-ff3d6dd7a4979d65d343e820",
+          "score": 0.5259919166564941,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ02-chunk-6f434cbad11b03084e25a77f",
+          "score": 0.51453697681427,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-ad4a11b0da0d6e1bb7e18266",
+          "score": 0.5072993636131287,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        136.38519999949494,
+        134.77710000006482
+      ],
+      "searchMs": [
+        0.20820000099774916,
+        0.15940000048431102
+      ]
+    },
+    {
+      "queryId": "D02-05",
+      "datasetId": "D02",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "BQ01-chunk-1bb2c8e569064c3f90cb5051": 1
+      },
+      "hits": [
+        {
+          "chunkId": "BQ01-chunk-1bb2c8e569064c3f90cb5051",
+          "score": 0.7524986267089844,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ01-chunk-4e8c4a2a955e665b3dfe39cf",
+          "score": 0.6812465190887451,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-ecd836d6b550392ed7336f80",
+          "score": 0.6776087880134583,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-83017babe9e2b3be203565d4",
+          "score": 0.6758337020874023,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-aea21ad4844e7c93e2ad0b41",
+          "score": 0.6735954284667969,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-31deea9cab652034a7c23be1",
+          "score": 0.6642869114875793,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-8d40d40de122da3c36ec639f",
+          "score": 0.6632588505744934,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-def428340b21c5dd3a3c271d",
+          "score": 0.6513928174972534,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-0b93fd217caa34a5542c9867",
+          "score": 0.6468801498413086,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-1c31debffcb31d051133f1c8",
+          "score": 0.6325913667678833,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        151.3254000001325,
+        150.98289999878034
+      ],
+      "searchMs": [
+        0.19729999985429458,
+        0.18119999913324136
+      ]
+    },
+    {
+      "queryId": "D02-06",
+      "datasetId": "D02",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "BQ01-chunk-a9d9d0a46692b3094c1e3c20": 1
+      },
+      "hits": [
+        {
+          "chunkId": "BQ01-chunk-a9d9d0a46692b3094c1e3c20",
+          "score": 0.5659541487693787,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ02-chunk-8fd87423375f608d529c5a31",
+          "score": 0.5048492550849915,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-56057a8007640ac5562d26b5",
+          "score": 0.5020651817321777,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-8d40d40de122da3c36ec639f",
+          "score": 0.4846557080745697,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-ecd836d6b550392ed7336f80",
+          "score": 0.4824642539024353,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-569edde89c90889063956ff5",
+          "score": 0.47835516929626465,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-5f71728375d7b9b25a799b48",
+          "score": 0.47682803869247437,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-5d8dee3a0d24b7312db7b546",
+          "score": 0.47425952553749084,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-e4c98645f64edac7eeaf5c8a",
+          "score": 0.4742467403411865,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-8b15cfef8986448b0f3bcd83",
+          "score": 0.47040167450904846,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        153.85470000001078,
+        159.8004999996192
+      ],
+      "searchMs": [
+        0.2026999991358025,
+        0.17549999938637484
+      ]
+    },
+    {
+      "queryId": "D02-07",
+      "datasetId": "D02",
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "relevantRanks": {
+        "BQ02-chunk-569edde89c90889063956ff5": 10
+      },
+      "hits": [
+        {
+          "chunkId": "BQ01-chunk-def428340b21c5dd3a3c271d",
+          "score": 0.6186893582344055,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-4e8c4a2a955e665b3dfe39cf",
+          "score": 0.6051472425460815,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-8d40d40de122da3c36ec639f",
+          "score": 0.6029689908027649,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-aea21ad4844e7c93e2ad0b41",
+          "score": 0.5935541987419128,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-1bb2c8e569064c3f90cb5051",
+          "score": 0.5872086882591248,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-ecd836d6b550392ed7336f80",
+          "score": 0.5856118202209473,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-ff3d6dd7a4979d65d343e820",
+          "score": 0.5814940929412842,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-8fd87423375f608d529c5a31",
+          "score": 0.575393557548523,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-a9d9d0a46692b3094c1e3c20",
+          "score": 0.5736885666847229,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-569edde89c90889063956ff5",
+          "score": 0.5607840418815613,
+          "relevance": 2
+        }
+      ],
+      "queryMs": [
+        161.96649999983492,
+        164.07230000004347
+      ],
+      "searchMs": [
+        0.16389999836974312,
+        0.16929999947024044
+      ]
+    },
+    {
+      "queryId": "D02-08",
+      "datasetId": "D02",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "BQ02-chunk-fb65297aa102b642ab287b77": 1,
+        "BQ02-chunk-4e42bcb15af47493bdd28799": 2
+      },
+      "hits": [
+        {
+          "chunkId": "BQ02-chunk-fb65297aa102b642ab287b77",
+          "score": 0.5640783309936523,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ02-chunk-4e42bcb15af47493bdd28799",
+          "score": 0.5597516298294067,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ02-chunk-4dffbda94cd3af1c73675d2f",
+          "score": 0.5057181119918823,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-1547aa2db851c1feddf86fba",
+          "score": 0.5020127892494202,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV04-chunk-c666d7454c5cbe540a8b38b4",
+          "score": 0.49883997440338135,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-c6acf89d490ea91fbf01d369",
+          "score": 0.4970076382160187,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-58687f1d7d77c279d5ba2f58",
+          "score": 0.49688225984573364,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-6376977b5d611d6e972af88e",
+          "score": 0.49604886770248413,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-a2cc4a5023bcc83a5abb308a",
+          "score": 0.4934692084789276,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-024039e1733887d3c8100403",
+          "score": 0.4929777681827545,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        146.23029999893333,
+        152.68710000054853
+      ],
+      "searchMs": [
+        0.17970000044442713,
+        0.1776000008248957
+      ]
+    },
+    {
+      "queryId": "D02-09",
+      "datasetId": "D02",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "BQ02-chunk-b6bd4393aa3d30f68d154b2b": 1
+      },
+      "hits": [
+        {
+          "chunkId": "BQ02-chunk-b6bd4393aa3d30f68d154b2b",
+          "score": 0.5887281894683838,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ02-chunk-4dffbda94cd3af1c73675d2f",
+          "score": 0.5607141256332397,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-b4a9453006380a797aff65af",
+          "score": 0.5463705062866211,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-4e42bcb15af47493bdd28799",
+          "score": 0.5143458843231201,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-6f434cbad11b03084e25a77f",
+          "score": 0.509894073009491,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-e43c8bcd280470d3351b52d9",
+          "score": 0.5088714361190796,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-d903316ef21d3756dd4239d7",
+          "score": 0.5045871138572693,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-58687f1d7d77c279d5ba2f58",
+          "score": 0.5045799016952515,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-5fa8ba2472b33968175c750e",
+          "score": 0.5038338899612427,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-53eda15db069d34352703ff1",
+          "score": 0.4989611506462097,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        151.56000000024505,
+        149.8778000004677
+      ],
+      "searchMs": [
+        0.1731000011204742,
+        0.16649999997753184
+      ]
+    },
+    {
+      "queryId": "D02-10",
+      "datasetId": "D02",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "BQ02-chunk-6c27917eac84baf1c3d35a52": 1
+      },
+      "hits": [
+        {
+          "chunkId": "BQ02-chunk-6c27917eac84baf1c3d35a52",
+          "score": 0.5912346839904785,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ02-chunk-005b07e87f124b376eb0b6b0",
+          "score": 0.5650336742401123,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-ba5aaa5d88da31a51304c997",
+          "score": 0.5398150682449341,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-35ffcae5fff04e4a5e608236",
+          "score": 0.5272046327590942,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-01e8a75c5658a2d587a7c543",
+          "score": 0.5271156430244446,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-67c8b635728da584fb59d138",
+          "score": 0.5196948051452637,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-aea21ad4844e7c93e2ad0b41",
+          "score": 0.5153658390045166,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-4e8c4a2a955e665b3dfe39cf",
+          "score": 0.5136556625366211,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-e4c98645f64edac7eeaf5c8a",
+          "score": 0.5131956338882446,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-ecd836d6b550392ed7336f80",
+          "score": 0.5124686360359192,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        147.13560000018333,
+        155.45750000092085
+      ],
+      "searchMs": [
+        0.1854999991337536,
+        0.1689000000624219
+      ]
+    },
+    {
+      "queryId": "D02-11",
+      "datasetId": "D02",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "BQ02-chunk-c6acf89d490ea91fbf01d369": 1
+      },
+      "hits": [
+        {
+          "chunkId": "BQ02-chunk-c6acf89d490ea91fbf01d369",
+          "score": 0.5118687748908997,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ02-chunk-024039e1733887d3c8100403",
+          "score": 0.49323809146881104,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-120ed3c1f264efa8e90c7072",
+          "score": 0.477640837430954,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-a96c583029cb1a8d2ed41aa0",
+          "score": 0.4624221920967102,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-b5d5d8693ff436d0a3318fc1",
+          "score": 0.46159201860427856,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-f08730e0b7ea1fc79d040b39",
+          "score": 0.45884549617767334,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-ecd836d6b550392ed7336f80",
+          "score": 0.4454689621925354,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-ec1b9eeebd1ed5e717205a8e",
+          "score": 0.44543394446372986,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-a2cc4a5023bcc83a5abb308a",
+          "score": 0.44053611159324646,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-8af5a676869c6640f25e44f7",
+          "score": 0.4371102452278137,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        147.94179999989865,
+        154.50430000055349
+      ],
+      "searchMs": [
+        0.23049999981594738,
+        0.18169999930250924
+      ]
+    },
+    {
+      "queryId": "D02-12",
+      "datasetId": "D02",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "BQ02-chunk-f47a1942f9f62cfb78534540": 2,
+        "BQ02-chunk-ec1b9eeebd1ed5e717205a8e": 1,
+        "BQ02-chunk-9dd00ccf9808e8a7a65372d7": 3
+      },
+      "hits": [
+        {
+          "chunkId": "BQ02-chunk-ec1b9eeebd1ed5e717205a8e",
+          "score": 0.6097704172134399,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ02-chunk-f47a1942f9f62cfb78534540",
+          "score": 0.5965973734855652,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ02-chunk-9dd00ccf9808e8a7a65372d7",
+          "score": 0.554017186164856,
+          "relevance": 2
+        },
+        {
+          "chunkId": "TV05-chunk-58687f1d7d77c279d5ba2f58",
+          "score": 0.5516660809516907,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-f36566a8429a69bb331da9f0",
+          "score": 0.5450006723403931,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-8fd87423375f608d529c5a31",
+          "score": 0.5447110533714294,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-120ed3c1f264efa8e90c7072",
+          "score": 0.5359632968902588,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-024039e1733887d3c8100403",
+          "score": 0.5330743193626404,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-c6acf89d490ea91fbf01d369",
+          "score": 0.531991720199585,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-5f71728375d7b9b25a799b48",
+          "score": 0.5133960843086243,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        162.51519999968878,
+        147.50329999878886
+      ],
+      "searchMs": [
+        0.2027000009547919,
+        0.18280000040249433
+      ]
+    },
+    {
+      "queryId": "D03-01",
+      "datasetId": "D03",
+      "recall@5": 0.5,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "relevantRanks": {
+        "TV01-chunk-fdedad3d075b3fd91662540d": 1,
+        "TV01-chunk-25a44e03afad0f5070042158": 8
+      },
+      "hits": [
+        {
+          "chunkId": "TV01-chunk-fdedad3d075b3fd91662540d",
+          "score": 0.6701201796531677,
+          "relevance": 2
+        },
+        {
+          "chunkId": "TV01-chunk-251f0c48fc452de0c089b4fb",
+          "score": 0.6225891709327698,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-6faf95c67cd4d209234dc299",
+          "score": 0.6111226081848145,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-6a60d0687729d81cb199b1a1",
+          "score": 0.6102886199951172,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-5d8dee3a0d24b7312db7b546",
+          "score": 0.5854087471961975,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-a7ad90e396293a5eeb5502ab",
+          "score": 0.5691989660263062,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-f534b2107c891f9e8e03a1dc",
+          "score": 0.5675868988037109,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-25a44e03afad0f5070042158",
+          "score": 0.5653809905052185,
+          "relevance": 2
+        },
+        {
+          "chunkId": "TV05-chunk-a23e4ccf1952589304d00ecc",
+          "score": 0.5383840203285217,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-cbd74e552675df3a9e48d9b8",
+          "score": 0.5136662721633911,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        152.33289999923727,
+        141.88819999981206
+      ],
+      "searchMs": [
+        0.18029999955615494,
+        0.1788000008673407
+      ]
+    },
+    {
+      "queryId": "D03-02",
+      "datasetId": "D03",
+      "recall@5": 0.5,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.3868528072345416,
+      "relevantRanks": {
+        "TV01-chunk-6a60d0687729d81cb199b1a1": 2,
+        "TV01-chunk-25a44e03afad0f5070042158": 6
+      },
+      "hits": [
+        {
+          "chunkId": "TV01-chunk-fdedad3d075b3fd91662540d",
+          "score": 0.6936315298080444,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-6a60d0687729d81cb199b1a1",
+          "score": 0.6869702339172363,
+          "relevance": 2
+        },
+        {
+          "chunkId": "TV01-chunk-251f0c48fc452de0c089b4fb",
+          "score": 0.6424413919448853,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-f534b2107c891f9e8e03a1dc",
+          "score": 0.6371337175369263,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-6faf95c67cd4d209234dc299",
+          "score": 0.6266000270843506,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-25a44e03afad0f5070042158",
+          "score": 0.6259932518005371,
+          "relevance": 2
+        },
+        {
+          "chunkId": "TV01-chunk-a7ad90e396293a5eeb5502ab",
+          "score": 0.600985586643219,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-5d8dee3a0d24b7312db7b546",
+          "score": 0.5983474254608154,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-cbd74e552675df3a9e48d9b8",
+          "score": 0.5302872061729431,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-a23e4ccf1952589304d00ecc",
+          "score": 0.4967086911201477,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        132.5252000006003,
+        134.0433999994275
+      ],
+      "searchMs": [
+        0.16569999934290536,
+        0.1626999983272981
+      ]
+    },
+    {
+      "queryId": "D03-03",
+      "datasetId": "D03",
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "relevantRanks": {
+        "TV02-chunk-c481daa476e79ed9b90b896f": 6
+      },
+      "hits": [
+        {
+          "chunkId": "TV03-chunk-63ca7fb60deeedcc110485a5",
+          "score": 0.6195253133773804,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-58687f1d7d77c279d5ba2f58",
+          "score": 0.5843906402587891,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-0aebce5f37e710606586b498",
+          "score": 0.5796499252319336,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-4da8a06a6cfea19594b16d30",
+          "score": 0.577797532081604,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-989c0b8fb07242cc2577ec1f",
+          "score": 0.5774058103561401,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV02-chunk-c481daa476e79ed9b90b896f",
+          "score": 0.5763034820556641,
+          "relevance": 2
+        },
+        {
+          "chunkId": "TV01-chunk-6faf95c67cd4d209234dc299",
+          "score": 0.5690532922744751,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-a23e4ccf1952589304d00ecc",
+          "score": 0.5655777454376221,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-c938dd16743a3aa4f67a76ce",
+          "score": 0.5583787560462952,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV02-chunk-4891c48b408fef0c9d013234",
+          "score": 0.5579342246055603,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        135.7359000012366,
+        137.63339999968593
+      ],
+      "searchMs": [
+        0.19419999989622738,
+        0.17470000057073776
+      ]
+    },
+    {
+      "queryId": "D03-04",
+      "datasetId": "D03",
+      "recall@5": 0.3333333333333333,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.2960819109658653,
+      "relevantRanks": {
+        "TV02-chunk-b144a0acb92f3196119cb6c5": 2,
+        "TV03-chunk-989c0b8fb07242cc2577ec1f": 8,
+        "TV03-chunk-6630050afa62d1c7d976e802": 6
+      },
+      "hits": [
+        {
+          "chunkId": "TV03-chunk-4da8a06a6cfea19594b16d30",
+          "score": 0.6172568202018738,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV02-chunk-b144a0acb92f3196119cb6c5",
+          "score": 0.6037420034408569,
+          "relevance": 2
+        },
+        {
+          "chunkId": "TV05-chunk-a23e4ccf1952589304d00ecc",
+          "score": 0.5889288187026978,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV02-chunk-4891c48b408fef0c9d013234",
+          "score": 0.578697919845581,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-6adcd573a73dc74dd40a5eb0",
+          "score": 0.5767657160758972,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-6630050afa62d1c7d976e802",
+          "score": 0.5751081109046936,
+          "relevance": 2
+        },
+        {
+          "chunkId": "TV03-chunk-2cd1596f19a359d225a13b3d",
+          "score": 0.5733749866485596,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-989c0b8fb07242cc2577ec1f",
+          "score": 0.5719155073165894,
+          "relevance": 2
+        },
+        {
+          "chunkId": "TV03-chunk-2294d7fa568c35d16d8dd56c",
+          "score": 0.567619800567627,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-63ca7fb60deeedcc110485a5",
+          "score": 0.5664880275726318,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        152.6677000001655,
+        153.65709999969113
+      ],
+      "searchMs": [
+        0.18040000031760428,
+        0.18669999917619862
+      ]
+    },
+    {
+      "queryId": "D03-05",
+      "datasetId": "D03",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "TV03-chunk-63ca7fb60deeedcc110485a5": 1
+      },
+      "hits": [
+        {
+          "chunkId": "TV03-chunk-63ca7fb60deeedcc110485a5",
+          "score": 0.607926607131958,
+          "relevance": 2
+        },
+        {
+          "chunkId": "TV05-chunk-c7bd3d6f8b1f36224f7305b4",
+          "score": 0.6054302453994751,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-25a44e03afad0f5070042158",
+          "score": 0.5808807015419006,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-6faf95c67cd4d209234dc299",
+          "score": 0.5798521637916565,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-ca51faef968ba7000da82903",
+          "score": 0.5769842863082886,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-a23e4ccf1952589304d00ecc",
+          "score": 0.5715543627738953,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-0aebce5f37e710606586b498",
+          "score": 0.5599632263183594,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-6adcd573a73dc74dd40a5eb0",
+          "score": 0.5550556182861328,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-6a60d0687729d81cb199b1a1",
+          "score": 0.5542492866516113,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-58687f1d7d77c279d5ba2f58",
+          "score": 0.5505316853523254,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        158.44780000043102,
+        154.2117999997572
+      ],
+      "searchMs": [
+        0.1717000013741199,
+        0.1745000008668285
+      ]
+    },
+    {
+      "queryId": "D03-06",
+      "datasetId": "D03",
+      "recall@5": 1.0,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.4306765580733931,
+      "relevantRanks": {
+        "TV03-chunk-2294d7fa568c35d16d8dd56c": 4
+      },
+      "hits": [
+        {
+          "chunkId": "KT06-chunk-b5d5d8693ff436d0a3318fc1",
+          "score": 0.5666239261627197,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-8af5a676869c6640f25e44f7",
+          "score": 0.5422075390815735,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-a96c583029cb1a8d2ed41aa0",
+          "score": 0.5414776802062988,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-2294d7fa568c35d16d8dd56c",
+          "score": 0.5371584892272949,
+          "relevance": 2
+        },
+        {
+          "chunkId": "KT05-chunk-3fe72bae0ef01e03d949ac6f",
+          "score": 0.52248615026474,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-f08730e0b7ea1fc79d040b39",
+          "score": 0.5184085369110107,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-01e8a75c5658a2d587a7c543",
+          "score": 0.5139927864074707,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-ba5aaa5d88da31a51304c997",
+          "score": 0.5110748410224915,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-3e80a8b58f99a3ba50947378",
+          "score": 0.4935164749622345,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-c23bf0cec1ada1d9ba6510ab",
+          "score": 0.4841459393501282,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        153.49590000005264,
+        156.5638999982184
+      ],
+      "searchMs": [
+        0.16740000137360767,
+        0.1857999995991122
+      ]
+    },
+    {
+      "queryId": "D03-07",
+      "datasetId": "D03",
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "relevantRanks": {
+        "TV03-chunk-e16768abd1158d0748e0c775": 14,
+        "TV03-chunk-42de58306f7af45d4aa32ba8": 10
+      },
+      "hits": [
+        {
+          "chunkId": "TV01-chunk-251f0c48fc452de0c089b4fb",
+          "score": 0.5481364130973816,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-6faf95c67cd4d209234dc299",
+          "score": 0.5461505651473999,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-a23e4ccf1952589304d00ecc",
+          "score": 0.5432087182998657,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-e94d415ae7d36d9f4f5ee076",
+          "score": 0.5325242280960083,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-a7ad90e396293a5eeb5502ab",
+          "score": 0.5231329798698425,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-005b07e87f124b376eb0b6b0",
+          "score": 0.5157124400138855,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-6a60d0687729d81cb199b1a1",
+          "score": 0.5130254030227661,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-4da8a06a6cfea19594b16d30",
+          "score": 0.5129286050796509,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-fdedad3d075b3fd91662540d",
+          "score": 0.505631685256958,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-42de58306f7af45d4aa32ba8",
+          "score": 0.5039924383163452,
+          "relevance": 2
+        }
+      ],
+      "queryMs": [
+        140.53810000041267,
+        137.80579999911424
+      ],
+      "searchMs": [
+        0.173700000232202,
+        0.16959999993559904
+      ]
+    },
+    {
+      "queryId": "D03-08",
+      "datasetId": "D03",
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "relevantRanks": {
+        "TV03-chunk-9744603994de28ebdb02b9e0": 8
+      },
+      "hits": [
+        {
+          "chunkId": "TV03-chunk-c938dd16743a3aa4f67a76ce",
+          "score": 0.5699469447135925,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-42de58306f7af45d4aa32ba8",
+          "score": 0.5691722631454468,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-6376977b5d611d6e972af88e",
+          "score": 0.5634519457817078,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-e94d415ae7d36d9f4f5ee076",
+          "score": 0.5617858171463013,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-005b07e87f124b376eb0b6b0",
+          "score": 0.5610433220863342,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-2c919aaaaaf4658f3b41f9de",
+          "score": 0.5589491128921509,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-4e8c4a2a955e665b3dfe39cf",
+          "score": 0.557890772819519,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-9744603994de28ebdb02b9e0",
+          "score": 0.5571566820144653,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ02-chunk-e4c98645f64edac7eeaf5c8a",
+          "score": 0.5552048683166504,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-5cdd3560964fd021d9f66feb",
+          "score": 0.554779052734375,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        151.67050000127347,
+        151.18360000087705
+      ],
+      "searchMs": [
+        0.1725999991322169,
+        0.18970000019180588
+      ]
+    },
+    {
+      "queryId": "D03-09",
+      "datasetId": "D03",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "TV04-chunk-3ecf09374b88defe969e9560": 1,
+        "TV04-chunk-93129e7b37f1cf46b3b462c4": 2
+      },
+      "hits": [
+        {
+          "chunkId": "TV04-chunk-3ecf09374b88defe969e9560",
+          "score": 0.686023473739624,
+          "relevance": 2
+        },
+        {
+          "chunkId": "TV04-chunk-93129e7b37f1cf46b3b462c4",
+          "score": 0.5898176431655884,
+          "relevance": 2
+        },
+        {
+          "chunkId": "TV05-chunk-ca51faef968ba7000da82903",
+          "score": 0.5739578604698181,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV04-chunk-3bc45ad4ad29c35edf1c97e2",
+          "score": 0.5446784496307373,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV04-chunk-c666d7454c5cbe540a8b38b4",
+          "score": 0.532019853591919,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-0db0bb2e7632494b0d21e37d",
+          "score": 0.5265201330184937,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-af8f6385e324ab02e915cbb4",
+          "score": 0.5237412452697754,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-5cdd3560964fd021d9f66feb",
+          "score": 0.5084569454193115,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-c7bd3d6f8b1f36224f7305b4",
+          "score": 0.5068796873092651,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-58687f1d7d77c279d5ba2f58",
+          "score": 0.49931925535202026,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        158.61389999918174,
+        148.1487000000925
+      ],
+      "searchMs": [
+        0.16910000158532057,
+        0.18850000014936086
+      ]
+    },
+    {
+      "queryId": "D03-10",
+      "datasetId": "D03",
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714574,
+      "relevantRanks": {
+        "TV04-chunk-73a754cddb51467371a8f91b": 2
+      },
+      "hits": [
+        {
+          "chunkId": "TV04-chunk-c666d7454c5cbe540a8b38b4",
+          "score": 0.6282238364219666,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV04-chunk-73a754cddb51467371a8f91b",
+          "score": 0.608534038066864,
+          "relevance": 2
+        },
+        {
+          "chunkId": "TV05-chunk-ca51faef968ba7000da82903",
+          "score": 0.6003619432449341,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV04-chunk-3ecf09374b88defe969e9560",
+          "score": 0.5827466249465942,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-c7bd3d6f8b1f36224f7305b4",
+          "score": 0.5807964205741882,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-af8f6385e324ab02e915cbb4",
+          "score": 0.568976640701294,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-8bf3b11675757f4c671c9e4f",
+          "score": 0.5669928193092346,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV04-chunk-958fb1ed266122cbb619550c",
+          "score": 0.5613291263580322,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV04-chunk-b9e0a0e6522232bf0394932e",
+          "score": 0.5567330121994019,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-b0c3a7e54b3d86bde876827e",
+          "score": 0.5541138648986816,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        148.89960000073188,
+        154.4804999994085
+      ],
+      "searchMs": [
+        0.16680000044289045,
+        0.19560000146157108
+      ]
+    },
+    {
+      "queryId": "D03-11",
+      "datasetId": "D03",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "TV05-chunk-c7bd3d6f8b1f36224f7305b4": 1
+      },
+      "hits": [
+        {
+          "chunkId": "TV05-chunk-c7bd3d6f8b1f36224f7305b4",
+          "score": 0.7146163582801819,
+          "relevance": 2
+        },
+        {
+          "chunkId": "TV05-chunk-ca51faef968ba7000da82903",
+          "score": 0.6644166111946106,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV04-chunk-3ecf09374b88defe969e9560",
+          "score": 0.5761251449584961,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV04-chunk-93129e7b37f1cf46b3b462c4",
+          "score": 0.5726085901260376,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-25a44e03afad0f5070042158",
+          "score": 0.5638400912284851,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-af8f6385e324ab02e915cbb4",
+          "score": 0.5429223775863647,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-58687f1d7d77c279d5ba2f58",
+          "score": 0.5413564443588257,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV04-chunk-3bc45ad4ad29c35edf1c97e2",
+          "score": 0.5374171137809753,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV04-chunk-958fb1ed266122cbb619550c",
+          "score": 0.5300415754318237,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV04-chunk-c666d7454c5cbe540a8b38b4",
+          "score": 0.5225489139556885,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        149.63609999904293,
+        140.58730000033393
+      ],
+      "searchMs": [
+        0.19419999989622738,
+        0.19470000006549526
+      ]
+    },
+    {
+      "queryId": "D03-12",
+      "datasetId": "D03",
+      "recall@5": 0.5,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "relevantRanks": {
+        "TV05-chunk-ecc881a8ccbb671ce05c540b": 1,
+        "TV03-chunk-ad4a11b0da0d6e1bb7e18266": 15
+      },
+      "hits": [
+        {
+          "chunkId": "TV05-chunk-ecc881a8ccbb671ce05c540b",
+          "score": 0.6509968042373657,
+          "relevance": 2
+        },
+        {
+          "chunkId": "TV05-chunk-0db0bb2e7632494b0d21e37d",
+          "score": 0.5894346237182617,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-8bf3b11675757f4c671c9e4f",
+          "score": 0.5881881713867188,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-0b93fd217caa34a5542c9867",
+          "score": 0.5860146880149841,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-b0c3a7e54b3d86bde876827e",
+          "score": 0.5799418091773987,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-ca51faef968ba7000da82903",
+          "score": 0.5766770243644714,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-c10326822701328f22d162e4",
+          "score": 0.5667717456817627,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-1c31debffcb31d051133f1c8",
+          "score": 0.5660945773124695,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-5f71728375d7b9b25a799b48",
+          "score": 0.5652223825454712,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-5a1e9cf9833386c23047d260",
+          "score": 0.5647103786468506,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        154.69019999909506,
+        168.5670000006212
+      ],
+      "searchMs": [
+        0.1616000008652918,
+        0.1675000003160676
+      ]
+    },
+    {
+      "queryId": "D04-01",
+      "datasetId": "D04",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "PT02-chunk-6dc1927121f3b3f8932245f0": 1
+      },
+      "hits": [
+        {
+          "chunkId": "PT02-chunk-6dc1927121f3b3f8932245f0",
+          "score": 0.6139646768569946,
+          "relevance": 2
+        },
+        {
+          "chunkId": "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e",
+          "score": 0.5627741813659668,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT02-chunk-359b4279d418cf748a053bd1",
+          "score": 0.5551023483276367,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-890d02f3a9d16ecfdd516344",
+          "score": 0.5167721509933472,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-9367910dd6e472bf840f6b67",
+          "score": 0.510202169418335,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d6a7831e13a6e2393f73f896",
+          "score": 0.5024551153182983,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-5e6c60e976317fe0991c048d",
+          "score": 0.5010195970535278,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-8c459aa65f140e3d093d123a",
+          "score": 0.4964843988418579,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-4a2c8181c1e3830ff0ccf9f4",
+          "score": 0.4864838123321533,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d8ab34d5faa3fca4d921f9a5",
+          "score": 0.4859640598297119,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        131.04949999979,
+        131.9284000001062
+      ],
+      "searchMs": [
+        0.16630000027362257,
+        0.16909999976633117
+      ]
+    },
+    {
+      "queryId": "D04-02",
+      "datasetId": "D04",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e": 1
+      },
+      "hits": [
+        {
+          "chunkId": "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e",
+          "score": 0.6536422967910767,
+          "relevance": 2
+        },
+        {
+          "chunkId": "PT03-chunk-5e6c60e976317fe0991c048d",
+          "score": 0.5384713411331177,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT02-chunk-6dc1927121f3b3f8932245f0",
+          "score": 0.5065746307373047,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-eb5b1f4e5ade4b27926b70ab",
+          "score": 0.47774791717529297,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-9367910dd6e472bf840f6b67",
+          "score": 0.4698265790939331,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d6a7831e13a6e2393f73f896",
+          "score": 0.46843844652175903,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d8ab34d5faa3fca4d921f9a5",
+          "score": 0.46199387311935425,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d2dbb1e402df2236ef6e656e",
+          "score": 0.4590129852294922,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d4ffc828940a6a7365cbd3ea",
+          "score": 0.45749402046203613,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT02-chunk-359b4279d418cf748a053bd1",
+          "score": 0.44948914647102356,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        126.47330000072543,
+        123.55520000164688
+      ],
+      "searchMs": [
+        0.16909999976633117,
+        0.16140000116138253
+      ]
+    },
+    {
+      "queryId": "D04-03",
+      "datasetId": "D04",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e": 1
+      },
+      "hits": [
+        {
+          "chunkId": "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e",
+          "score": 0.62120521068573,
+          "relevance": 2
+        },
+        {
+          "chunkId": "PT03-chunk-d6a7831e13a6e2393f73f896",
+          "score": 0.5184290409088135,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT02-chunk-6dc1927121f3b3f8932245f0",
+          "score": 0.4740476608276367,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT02-chunk-359b4279d418cf748a053bd1",
+          "score": 0.4716174006462097,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d2dbb1e402df2236ef6e656e",
+          "score": 0.4538710415363312,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d4ffc828940a6a7365cbd3ea",
+          "score": 0.45104825496673584,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-5e6c60e976317fe0991c048d",
+          "score": 0.4499545097351074,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-9367910dd6e472bf840f6b67",
+          "score": 0.4477330446243286,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-8c459aa65f140e3d093d123a",
+          "score": 0.43866509199142456,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-890d02f3a9d16ecfdd516344",
+          "score": 0.43352997303009033,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        136.24720000007073,
+        136.81679999899643
+      ],
+      "searchMs": [
+        0.16940000023168977,
+        0.17079999997804407
+      ]
+    },
+    {
+      "queryId": "D04-04",
+      "datasetId": "D04",
+      "recall@5": 0.3333333333333333,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.4692787260227565,
+      "relevantRanks": {
+        "PT01-chunk-fcceeacef258f81369c2eceb": 11,
+        "PT02-chunk-359b4279d418cf748a053bd1": 1,
+        "PT03-chunk-5e6c60e976317fe0991c048d": 17
+      },
+      "hits": [
+        {
+          "chunkId": "PT02-chunk-359b4279d418cf748a053bd1",
+          "score": 0.5291571021080017,
+          "relevance": 2
+        },
+        {
+          "chunkId": "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e",
+          "score": 0.49526143074035645,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d8ab34d5faa3fca4d921f9a5",
+          "score": 0.4940398633480072,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-9367910dd6e472bf840f6b67",
+          "score": 0.4817311763763428,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-8c459aa65f140e3d093d123a",
+          "score": 0.4704993963241577,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-1d64e742130a185bb95f0d22",
+          "score": 0.469139039516449,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d4ffc828940a6a7365cbd3ea",
+          "score": 0.4646714925765991,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-890d02f3a9d16ecfdd516344",
+          "score": 0.46221449971199036,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT02-chunk-6dc1927121f3b3f8932245f0",
+          "score": 0.45698362588882446,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d6a7831e13a6e2393f73f896",
+          "score": 0.4515497088432312,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        136.76260000102047,
+        139.34960000005958
+      ],
+      "searchMs": [
+        0.1720000000204891,
+        0.18050000107905362
+      ]
+    },
+    {
+      "queryId": "D04-05",
+      "datasetId": "D04",
+      "recall@5": 0.3333333333333333,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.4692787260227565,
+      "relevantRanks": {
+        "PT01-chunk-fcceeacef258f81369c2eceb": 29,
+        "PT02-chunk-359b4279d418cf748a053bd1": 1,
+        "PT03-chunk-d2dbb1e402df2236ef6e656e": 31
+      },
+      "hits": [
+        {
+          "chunkId": "PT02-chunk-359b4279d418cf748a053bd1",
+          "score": 0.5267536044120789,
+          "relevance": 2
+        },
+        {
+          "chunkId": "TV01-chunk-6faf95c67cd4d209234dc299",
+          "score": 0.5042728185653687,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT06-chunk-b5d5d8693ff436d0a3318fc1",
+          "score": 0.5031507015228271,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d4ffc828940a6a7365cbd3ea",
+          "score": 0.49758344888687134,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-cbd74e552675df3a9e48d9b8",
+          "score": 0.493657648563385,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d8ab34d5faa3fca4d921f9a5",
+          "score": 0.48414120078086853,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-9367910dd6e472bf840f6b67",
+          "score": 0.48141223192214966,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-58687f1d7d77c279d5ba2f58",
+          "score": 0.48085612058639526,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-469b1818b78f6df3e0f72515",
+          "score": 0.477066308259964,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e",
+          "score": 0.4769423305988312,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        167.7571000000171,
+        171.43310000028578
+      ],
+      "searchMs": [
+        0.2069000001938548,
+        0.17719999959808774
+      ]
+    },
+    {
+      "queryId": "D04-06",
+      "datasetId": "D04",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "PT02-chunk-359b4279d418cf748a053bd1": 1,
+        "PT03-chunk-8c459aa65f140e3d093d123a": 2
+      },
+      "hits": [
+        {
+          "chunkId": "PT02-chunk-359b4279d418cf748a053bd1",
+          "score": 0.5289801359176636,
+          "relevance": 2
+        },
+        {
+          "chunkId": "PT03-chunk-8c459aa65f140e3d093d123a",
+          "score": 0.5229869484901428,
+          "relevance": 2
+        },
+        {
+          "chunkId": "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e",
+          "score": 0.5128233432769775,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d6a7831e13a6e2393f73f896",
+          "score": 0.504635214805603,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d2dbb1e402df2236ef6e656e",
+          "score": 0.5031410455703735,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d4ffc828940a6a7365cbd3ea",
+          "score": 0.5014925003051758,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-9367910dd6e472bf840f6b67",
+          "score": 0.49852609634399414,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-1d64e742130a185bb95f0d22",
+          "score": 0.4904637336730957,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT01-chunk-fcceeacef258f81369c2eceb",
+          "score": 0.48967164754867554,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-5e6c60e976317fe0991c048d",
+          "score": 0.48845914006233215,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        151.06750000086322,
+        141.05360000030487
+      ],
+      "searchMs": [
+        0.19810000048892107,
+        0.18629999976838008
+      ]
+    },
+    {
+      "queryId": "D04-07",
+      "datasetId": "D04",
+      "recall@5": 0.6666666666666666,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.7653606369886218,
+      "relevantRanks": {
+        "PT03-chunk-6f636370e94c9eca49d9017c": 63,
+        "PT03-chunk-890d02f3a9d16ecfdd516344": 2,
+        "PT03-chunk-6966bda9fe68df1a48e38eb1": 1
+      },
+      "hits": [
+        {
+          "chunkId": "PT03-chunk-6966bda9fe68df1a48e38eb1",
+          "score": 0.6919757127761841,
+          "relevance": 2
+        },
+        {
+          "chunkId": "PT03-chunk-890d02f3a9d16ecfdd516344",
+          "score": 0.6860635280609131,
+          "relevance": 2
+        },
+        {
+          "chunkId": "PT03-chunk-66653c52261f837e7cbc25e0",
+          "score": 0.6846768856048584,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-1d64e742130a185bb95f0d22",
+          "score": 0.6846137642860413,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d8ab34d5faa3fca4d921f9a5",
+          "score": 0.6831979155540466,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-eb5b1f4e5ade4b27926b70ab",
+          "score": 0.6819444894790649,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-9367910dd6e472bf840f6b67",
+          "score": 0.6770817041397095,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d4ffc828940a6a7365cbd3ea",
+          "score": 0.6742681860923767,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-4be1b73972c6f750d764f7c8",
+          "score": 0.6740173101425171,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-40c037bf5edb16e9c940d883",
+          "score": 0.6736330986022949,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        135.19629999973404,
+        131.0143999999127
+      ],
+      "searchMs": [
+        0.16479999976581894,
+        0.1635999997233739
+      ]
+    },
+    {
+      "queryId": "D04-08",
+      "datasetId": "D04",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.9828920819566878,
+      "relevantRanks": {
+        "PT03-chunk-6f636370e94c9eca49d9017c": 5,
+        "PT03-chunk-d8ab34d5faa3fca4d921f9a5": 3,
+        "PT03-chunk-1d64e742130a185bb95f0d22": 2,
+        "PT03-chunk-4a2c8181c1e3830ff0ccf9f4": 1
+      },
+      "hits": [
+        {
+          "chunkId": "PT03-chunk-4a2c8181c1e3830ff0ccf9f4",
+          "score": 0.7066009044647217,
+          "relevance": 2
+        },
+        {
+          "chunkId": "PT03-chunk-1d64e742130a185bb95f0d22",
+          "score": 0.6668568849563599,
+          "relevance": 2
+        },
+        {
+          "chunkId": "PT03-chunk-d8ab34d5faa3fca4d921f9a5",
+          "score": 0.6659532189369202,
+          "relevance": 2
+        },
+        {
+          "chunkId": "PT03-chunk-66653c52261f837e7cbc25e0",
+          "score": 0.6436548829078674,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-6f636370e94c9eca49d9017c",
+          "score": 0.6407269239425659,
+          "relevance": 2
+        },
+        {
+          "chunkId": "PT03-chunk-6966bda9fe68df1a48e38eb1",
+          "score": 0.6356030702590942,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-06a2d1ac571315448ba2fe7e",
+          "score": 0.6335484981536865,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-890d02f3a9d16ecfdd516344",
+          "score": 0.6297891139984131,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-58730757c8ada18f04e7f5f4",
+          "score": 0.6296189427375793,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-eb5b1f4e5ade4b27926b70ab",
+          "score": 0.6285794973373413,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        133.0367999998998,
+        134.96109999869077
+      ],
+      "searchMs": [
+        0.17160000061267056,
+        0.1702999998087762
+      ]
+    },
+    {
+      "queryId": "D04-09",
+      "datasetId": "D04",
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "relevantRanks": {
+        "PT03-chunk-ca856bcf2d59c25a926bd8a8": 10,
+        "PT03-chunk-d4ffc828940a6a7365cbd3ea": 75
+      },
+      "hits": [
+        {
+          "chunkId": "PT03-chunk-4be1b73972c6f750d764f7c8",
+          "score": 0.6180751323699951,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-40c037bf5edb16e9c940d883",
+          "score": 0.616408109664917,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-58730757c8ada18f04e7f5f4",
+          "score": 0.6158828139305115,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-66653c52261f837e7cbc25e0",
+          "score": 0.6146707534790039,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-06a2d1ac571315448ba2fe7e",
+          "score": 0.6063404083251953,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-1d64e742130a185bb95f0d22",
+          "score": 0.6005983352661133,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-eb5b1f4e5ade4b27926b70ab",
+          "score": 0.599254846572876,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-6f636370e94c9eca49d9017c",
+          "score": 0.5989953279495239,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-7514a798f7cca2d29527ff15",
+          "score": 0.594119668006897,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-ca856bcf2d59c25a926bd8a8",
+          "score": 0.5940043926239014,
+          "relevance": 2
+        }
+      ],
+      "queryMs": [
+        125.05280000004859,
+        136.40639999903215
+      ],
+      "searchMs": [
+        0.16260000120382756,
+        0.1678000007814262
+      ]
+    },
+    {
+      "queryId": "D04-10",
+      "datasetId": "D04",
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "relevantRanks": {
+        "PT03-chunk-bffe1307f2ddbff15b1438e8": 38,
+        "PT03-chunk-8c459aa65f140e3d093d123a": 76
+      },
+      "hits": [
+        {
+          "chunkId": "PT03-chunk-40c037bf5edb16e9c940d883",
+          "score": 0.5844279527664185,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-1d64e742130a185bb95f0d22",
+          "score": 0.5762081146240234,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-3acf7f71a81919de9555d49e",
+          "score": 0.5722923278808594,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-9367910dd6e472bf840f6b67",
+          "score": 0.5714647769927979,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-6966bda9fe68df1a48e38eb1",
+          "score": 0.569880485534668,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-41353da4db8444a4e29cc249",
+          "score": 0.5693154335021973,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-4a2c8181c1e3830ff0ccf9f4",
+          "score": 0.5691280364990234,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d77bb7447dfcaa66c4a362fc",
+          "score": 0.5683932304382324,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-0753f169b0a91543b7ebd295",
+          "score": 0.5683046579360962,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-a55731f4a1f5f423ab2320ae",
+          "score": 0.5681265592575073,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        139.6999999997206,
+        131.012699999701
+      ],
+      "searchMs": [
+        0.18980000095325522,
+        0.1658000001043547
+      ]
+    },
+    {
+      "queryId": "D04-11",
+      "datasetId": "D04",
+      "recall@5": 0.6666666666666666,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.7653606369886218,
+      "relevantRanks": {
+        "PT03-chunk-4a66ef39162ed5e389ed41b0": 2,
+        "PT03-chunk-4be1b73972c6f750d764f7c8": 63,
+        "PT03-chunk-40c037bf5edb16e9c940d883": 1
+      },
+      "hits": [
+        {
+          "chunkId": "PT03-chunk-40c037bf5edb16e9c940d883",
+          "score": 0.6770228743553162,
+          "relevance": 2
+        },
+        {
+          "chunkId": "PT03-chunk-4a66ef39162ed5e389ed41b0",
+          "score": 0.6570181250572205,
+          "relevance": 2
+        },
+        {
+          "chunkId": "PT03-chunk-d77bb7447dfcaa66c4a362fc",
+          "score": 0.642175018787384,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-ae4abe52987b3ee4121f80aa",
+          "score": 0.6403247714042664,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-363580afcf353e570055ca43",
+          "score": 0.6400653719902039,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d04416631aa1ff1091e60377",
+          "score": 0.6395148634910583,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-291c12f00e997d37a484d556",
+          "score": 0.6392497420310974,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-b2d72f646fbf316952fdf17c",
+          "score": 0.6388754844665527,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-0753f169b0a91543b7ebd295",
+          "score": 0.6386232376098633,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-12a096ff2b70b1e9b14e1de5",
+          "score": 0.6381719708442688,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        132.88990000000922,
+        144.5707000002585
+      ],
+      "searchMs": [
+        0.1998999996430939,
+        0.17329999900539406
+      ]
+    },
+    {
+      "queryId": "D04-12",
+      "datasetId": "D04",
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "relevantRanks": {
+        "PT03-chunk-9367910dd6e472bf840f6b67": 6,
+        "PT03-chunk-4a66ef39162ed5e389ed41b0": 70
+      },
+      "hits": [
+        {
+          "chunkId": "PT01-chunk-2e2aed6d6836e14222c31a9b",
+          "score": 0.5381894111633301,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT02-chunk-359b4279d418cf748a053bd1",
+          "score": 0.5276255011558533,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT01-chunk-fcceeacef258f81369c2eceb",
+          "score": 0.52068030834198,
+          "relevance": 0
+        },
+        {
+          "chunkId": "KT05-chunk-3fe72bae0ef01e03d949ac6f",
+          "score": 0.4866870045661926,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT02-chunk-bcb9fabcdd2dc3e37e1ce96e",
+          "score": 0.476775199174881,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-9367910dd6e472bf840f6b67",
+          "score": 0.4677667021751404,
+          "relevance": 2
+        },
+        {
+          "chunkId": "PT02-chunk-6dc1927121f3b3f8932245f0",
+          "score": 0.4478096663951874,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d4ffc828940a6a7365cbd3ea",
+          "score": 0.4353637099266052,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV03-chunk-5cdd3560964fd021d9f66feb",
+          "score": 0.4343106150627136,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV01-chunk-6faf95c67cd4d209234dc299",
+          "score": 0.4336453676223755,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        131.72639999902458,
+        135.9093999999459
+      ],
+      "searchMs": [
+        0.17949999892152846,
+        0.16590000086580403
+      ]
+    },
+    {
+      "queryId": "D05-01",
+      "datasetId": "D05",
+      "recall@5": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "relevantRanks": {
+        "POL-ORDER_CANCELLATION-e07155027a76-01": 3
+      },
+      "hits": [
+        {
+          "chunkId": "TV05-chunk-ecc881a8ccbb671ce05c540b",
+          "score": 0.6210475564002991,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-03",
+          "score": 0.5901378989219666,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-01",
+          "score": 0.5806049108505249,
+          "relevance": 2
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-02",
+          "score": 0.5767446756362915,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-0b93fd217caa34a5542c9867",
+          "score": 0.5639786124229431,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-02",
+          "score": 0.5585665106773376,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-8bf3b11675757f4c671c9e4f",
+          "score": 0.5576330423355103,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-01",
+          "score": 0.5542080402374268,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ01-chunk-1c31debffcb31d051133f1c8",
+          "score": 0.5520868301391602,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-5a1e9cf9833386c23047d260",
+          "score": 0.5362094044685364,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        157.2071999999025,
+        165.21560000001045
+      ],
+      "searchMs": [
+        0.17099999968195334,
+        0.1723000004858477
+      ]
+    },
+    {
+      "queryId": "D05-02",
+      "datasetId": "D05",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "POL-ORDER_CANCELLATION-e07155027a76-01": 1
+      },
+      "hits": [
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-01",
+          "score": 0.6872543096542358,
+          "relevance": 2
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-02",
+          "score": 0.5751694440841675,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-02",
+          "score": 0.5688525438308716,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-02",
+          "score": 0.525194525718689,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-03",
+          "score": 0.5129208564758301,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-01",
+          "score": 0.498386949300766,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-03",
+          "score": 0.4691793918609619,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-01",
+          "score": 0.46557074785232544,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-03",
+          "score": 0.4613794684410095,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-ecc881a8ccbb671ce05c540b",
+          "score": 0.4556448757648468,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        127.12420000025304,
+        135.35310000042955
+      ],
+      "searchMs": [
+        0.1716999995551305,
+        0.20589999985531904
+      ]
+    },
+    {
+      "queryId": "D05-03",
+      "datasetId": "D05",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "POL-ORDER_CANCELLATION-e07155027a76-02": 1
+      },
+      "hits": [
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-02",
+          "score": 0.7895137667655945,
+          "relevance": 2
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-02",
+          "score": 0.6478184461593628,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-01",
+          "score": 0.6046517491340637,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-01",
+          "score": 0.5558133125305176,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-03",
+          "score": 0.5531312823295593,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-02",
+          "score": 0.5012483596801758,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-01",
+          "score": 0.48876023292541504,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-03",
+          "score": 0.47655171155929565,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d8ab34d5faa3fca4d921f9a5",
+          "score": 0.4185497760772705,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-03",
+          "score": 0.41164591908454895,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        143.44139999957406,
+        131.24489999972866
+      ],
+      "searchMs": [
+        0.167199999850709,
+        0.18479999926057644
+      ]
+    },
+    {
+      "queryId": "D05-04",
+      "datasetId": "D05",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.8772153153380493,
+      "relevantRanks": {
+        "POL-ORDER_CANCELLATION-e07155027a76-02": 1,
+        "POL-ORDER_CANCELLATION-e07155027a76-03": 4
+      },
+      "hits": [
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-02",
+          "score": 0.7705761194229126,
+          "relevance": 2
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-01",
+          "score": 0.6306561231613159,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-02",
+          "score": 0.6237986087799072,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-03",
+          "score": 0.5872634649276733,
+          "relevance": 2
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-02",
+          "score": 0.5255222320556641,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-01",
+          "score": 0.5173153281211853,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-01",
+          "score": 0.49158811569213867,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-03",
+          "score": 0.46123558282852173,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-ec1b9eeebd1ed5e717205a8e",
+          "score": 0.4452069401741028,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d8ab34d5faa3fca4d921f9a5",
+          "score": 0.441240519285202,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        131.98170000032405,
+        135.4620000001887
+      ],
+      "searchMs": [
+        0.18220000129076652,
+        0.2038000002357876
+      ]
+    },
+    {
+      "queryId": "D05-05",
+      "datasetId": "D05",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "POL-ORDER_CANCELLATION-e07155027a76-02": 1
+      },
+      "hits": [
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-02",
+          "score": 0.6781450510025024,
+          "relevance": 2
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-01",
+          "score": 0.5754377841949463,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-01",
+          "score": 0.5395439863204956,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-02",
+          "score": 0.5156276226043701,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-01",
+          "score": 0.5091050863265991,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-02",
+          "score": 0.48711270093917847,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-03",
+          "score": 0.4708220958709717,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-03",
+          "score": 0.4553029537200928,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-d8ab34d5faa3fca4d921f9a5",
+          "score": 0.438837468624115,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-9367910dd6e472bf840f6b67",
+          "score": 0.4321744441986084,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        152.00349999940954,
+        166.58040000038454
+      ],
+      "searchMs": [
+        0.1807000007829629,
+        0.16990000040095765
+      ]
+    },
+    {
+      "queryId": "D05-06",
+      "datasetId": "D05",
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714574,
+      "relevantRanks": {
+        "POL-ORDER_CANCELLATION-e07155027a76-03": 2
+      },
+      "hits": [
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-02",
+          "score": 0.6211498975753784,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-03",
+          "score": 0.5735266804695129,
+          "relevance": 2
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-01",
+          "score": 0.5693696737289429,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-02",
+          "score": 0.5464966297149658,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-02",
+          "score": 0.533606767654419,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-8bf3b11675757f4c671c9e4f",
+          "score": 0.49071967601776123,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-ecc881a8ccbb671ce05c540b",
+          "score": 0.487334668636322,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-4be1b73972c6f750d764f7c8",
+          "score": 0.4865528345108032,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-40c037bf5edb16e9c940d883",
+          "score": 0.4833444356918335,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-9367910dd6e472bf840f6b67",
+          "score": 0.4806646704673767,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        152.05590000005031,
+        159.66979999939213
+      ],
+      "searchMs": [
+        0.1723000004858477,
+        0.2114000017172657
+      ]
+    },
+    {
+      "queryId": "D05-07",
+      "datasetId": "D05",
+      "recall@5": 1.0,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714574,
+      "relevantRanks": {
+        "POL-PAYMENT-7d364bbed38f-01": 2
+      },
+      "hits": [
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-01",
+          "score": 0.6776639223098755,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-01",
+          "score": 0.6593754291534424,
+          "relevance": 2
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-02",
+          "score": 0.5978888869285583,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-01",
+          "score": 0.5652074813842773,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-02",
+          "score": 0.55733323097229,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-03",
+          "score": 0.5076484680175781,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-02",
+          "score": 0.5038646459579468,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-03",
+          "score": 0.4972180724143982,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-03",
+          "score": 0.4900224208831787,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV04-chunk-b9e0a0e6522232bf0394932e",
+          "score": 0.48463505506515503,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        143.38489999863668,
+        131.32839999889256
+      ],
+      "searchMs": [
+        0.18449999879521783,
+        0.16979999963950831
+      ]
+    },
+    {
+      "queryId": "D05-08",
+      "datasetId": "D05",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "POL-PAYMENT-7d364bbed38f-01": 2,
+        "POL-SHIPPING-e49d82207cc1-01": 1
+      },
+      "hits": [
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-01",
+          "score": 0.7365225553512573,
+          "relevance": 2
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-01",
+          "score": 0.5877054929733276,
+          "relevance": 2
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-03",
+          "score": 0.5627045631408691,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-d6327b86353929d7f37593e0",
+          "score": 0.5602590441703796,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-03",
+          "score": 0.5594154000282288,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-5a1e9cf9833386c23047d260",
+          "score": 0.5584554076194763,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-8bf3b11675757f4c671c9e4f",
+          "score": 0.5499845147132874,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-b0c3a7e54b3d86bde876827e",
+          "score": 0.5391150116920471,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-0aebce5f37e710606586b498",
+          "score": 0.5350181460380554,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-03",
+          "score": 0.5306494235992432,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        164.42209999877377,
+        163.26650000155496
+      ],
+      "searchMs": [
+        0.17610000031709205,
+        0.2285999999003252
+      ]
+    },
+    {
+      "queryId": "D05-09",
+      "datasetId": "D05",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "POL-PAYMENT-7d364bbed38f-02": 1,
+        "POL-ORDER_CANCELLATION-e07155027a76-02": 2
+      },
+      "hits": [
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-02",
+          "score": 0.7213705778121948,
+          "relevance": 2
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-02",
+          "score": 0.6889472603797913,
+          "relevance": 2
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-01",
+          "score": 0.6005139350891113,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-02",
+          "score": 0.5697329640388489,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-03",
+          "score": 0.5369888544082642,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-01",
+          "score": 0.5311341285705566,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-01",
+          "score": 0.5167267322540283,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-40c037bf5edb16e9c940d883",
+          "score": 0.4726889133453369,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-58730757c8ada18f04e7f5f4",
+          "score": 0.46279001235961914,
+          "relevance": 0
+        },
+        {
+          "chunkId": "PT03-chunk-06a2d1ac571315448ba2fe7e",
+          "score": 0.45828235149383545,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        159.78519999953278,
+        159.94039999895904
+      ],
+      "searchMs": [
+        0.1864000005298294,
+        0.17899999875226058
+      ]
+    },
+    {
+      "queryId": "D05-10",
+      "datasetId": "D05",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "POL-SHIPPING-e49d82207cc1-01": 1
+      },
+      "hits": [
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-01",
+          "score": 0.7606061697006226,
+          "relevance": 2
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-01",
+          "score": 0.588575005531311,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-01",
+          "score": 0.5696375966072083,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-03",
+          "score": 0.5172368288040161,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-03",
+          "score": 0.48867225646972656,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-03",
+          "score": 0.4878656566143036,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-02",
+          "score": 0.48778557777404785,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-02",
+          "score": 0.4783911406993866,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-02",
+          "score": 0.4558729827404022,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-d6327b86353929d7f37593e0",
+          "score": 0.4436127543449402,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        133.06479999846488,
+        135.2588999998261
+      ],
+      "searchMs": [
+        0.1609999999345746,
+        0.1807000007829629
+      ]
+    },
+    {
+      "queryId": "D05-11",
+      "datasetId": "D05",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "POL-SHIPPING-e49d82207cc1-01": 1
+      },
+      "hits": [
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-01",
+          "score": 0.706961989402771,
+          "relevance": 2
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-02",
+          "score": 0.6087973117828369,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-03",
+          "score": 0.5552281141281128,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-01",
+          "score": 0.5470982193946838,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-02",
+          "score": 0.5296289920806885,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-01",
+          "score": 0.5293971300125122,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-03",
+          "score": 0.5146239399909973,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-PAYMENT-7d364bbed38f-03",
+          "score": 0.4910876750946045,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-f36566a8429a69bb331da9f0",
+          "score": 0.4645743668079376,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-d6327b86353929d7f37593e0",
+          "score": 0.451818585395813,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        140.76480000039737,
+        142.79480000004696
+      ],
+      "searchMs": [
+        0.18509999972593505,
+        0.21249999917927198
+      ]
+    },
+    {
+      "queryId": "D05-12",
+      "datasetId": "D05",
+      "recall@5": 1.0,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "relevantRanks": {
+        "POL-SHIPPING-e49d82207cc1-02": 1
+      },
+      "hits": [
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-02",
+          "score": 0.6695735454559326,
+          "relevance": 2
+        },
+        {
+          "chunkId": "BQ02-chunk-f36566a8429a69bb331da9f0",
+          "score": 0.5106614232063293,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-03",
+          "score": 0.49940380454063416,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-ORDER_CANCELLATION-e07155027a76-02",
+          "score": 0.49866563081741333,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-8bf3b11675757f4c671c9e4f",
+          "score": 0.497444212436676,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-ec1b9eeebd1ed5e717205a8e",
+          "score": 0.49676963686943054,
+          "relevance": 0
+        },
+        {
+          "chunkId": "POL-SHIPPING-e49d82207cc1-01",
+          "score": 0.49422019720077515,
+          "relevance": 0
+        },
+        {
+          "chunkId": "TV05-chunk-a23e4ccf1952589304d00ecc",
+          "score": 0.4929950535297394,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-5f71728375d7b9b25a799b48",
+          "score": 0.4914051294326782,
+          "relevance": 0
+        },
+        {
+          "chunkId": "BQ02-chunk-7480a53bb32421bb83dd41a0",
+          "score": 0.48938074707984924,
+          "relevance": 0
+        }
+      ],
+      "queryMs": [
+        156.8329999990965,
+        153.42489999966347
+      ],
+      "searchMs": [
+        0.17409999964002054,
+        0.17099999968195334
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "sourceId": "TV03",
+  "format": "html",
+  "status": "passed",
+  "topics": [
+    "K03",
+    "K04"
+  ],
+  "inputRecords": 108,
+  "outputDecisions": 108,
+  "splitParents": 0,
+  "counts": {
+    "SELECTED": 56,
+    "HOLD": 10,
+    "EXCLUDED": 42
+  },
+  "reasonCounts": {
+    "category_or_design_detail": 10,
+    "commercial_content": 4,
+    "context_only": 22,
+    "editorial_filler": 3,
+    "reposted_source_passage": 3,
+    "source_condition_unclear": 10,
+    "style_guidance": 56
+  },
+  "selectedCoverage": {
+    "ceramic_style": 53,
+    "product_purpose": 50,
+    "size_colour_and_shape": 56
+  },
+  "tables": [],
+  "policyVersion": 3,
+  "policySha256": "bd6680e71665681b5bd93fbaa87f8a584c1c304d7b2716d1cd8284a47e4acb8c",
+  "inputs": {
+    "rawSha256": "f01b05bf02d2fd9da388f8a7944699b7645c19692e1519263e1c865f2faf3683",
+    "extractedSha256": "aeab77bfbcf75d2a74de431e2d043bc9d3e5f466c7f8999d47318102d5d14e56",
+    "extractionOutputSha256": {
+      "extracted.jsonl": "aeab77bfbcf75d2a74de431e2d043bc9d3e5f466c7f8999d47318102d5d14e56",
+      "readable.md": "16483ecebd80045c2a14fa088466671ffd42e497f0b1b45a7805668b54b3e3ad",
+      "manifest.json": "436832cfcd680ca6e7bce965f138b007a5c7e70602f4d0d9d81d457a16f423b9",
+      "TV03_quality_report.json": "b0ab39bd8248a4ba2ae8b28d1d12b7819ab38df84d38f67e17cb21ecfaca3bc7"
+    },
+    "cleanedSha256": "7bc5c6d29c8591b4cfd80c6b0ef096dbb96a5a8b3c443e7bd3f9b5d911537f70"
+  },
+  "checks": {
+    "allParentsAccountedFor": true,
+    "unchangedRawAndExtraction": true,
+    "provenance": true,
+    "selectedContextDependencies": true,
+    "tablesPreserved": true,
+    "jsonlRoundTrip": true
+  },
+  "outputSha256": {
+    "selected.jsonl": "266debd636b006f10a4e6c44986a7cb9daa2d76b00d7cf9ba935d1aef3d2723b",
+    "hold.jsonl": "21deab237136399d1e0cc10fc14eac87fee74189c52cb017fba3aefdab557996",
+    "excluded.jsonl": "1606235ed6762de045a61662bf6ecce834a1288c2cf651c4e75331f4e62df8f4",
+    "selected-readable.md": "705adbffece185619d7dd42a390f46f36d97d078e6c8bfcc26634f05ad27f64c"
+  }
+}
