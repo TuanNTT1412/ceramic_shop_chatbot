@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "pipelineVersion": "1.0.0",
+  "sourceId": "TV05",
+  "stats": {
+    "selectedRecords": 19,
+    "coveredRecords": 19,
+    "eligibleProseCharacters": 4512,
+    "coveredProseCharacters": 4512,
+    "coveredTableCells": 0,
+    "coveredTableRows": 0,
+    "chunks": 16,
+    "withContext": 1,
+    "tableChunks": 0,
+    "tokens": {
+      "min": 54,
+      "max": 198,
+      "mean": 110.56,
+      "median": 103.5,
+      "distribution": {
+        "belowTarget": 16,
+        "withinTarget": 0,
+        "aboveTarget": 0
+      },
+      "overLimit": 0
+    }
+  },
+  "inputs": {
+    "rawSha256": "cf83ad58fcd1ae76dccbfc1e9af90c34113e724f50a3edecd13aa117bae64d09",
+    "extractedSha256": "6d1ab3c6acd8dc30b9ebc4f1ae044ea8a80ad13d62d07586c916f53c1f440f51",
+    "extractionOutputSha256": {
+      "extracted.jsonl": "6d1ab3c6acd8dc30b9ebc4f1ae044ea8a80ad13d62d07586c916f53c1f440f51",
+      "readable.md": "f9258184d966977cb5a064972ed6a6405dbd4c247d3024226927a6c8850ff1a8",
+      "manifest.json": "7d27665f125f1a19e501f3998d9b9460c7efa35ecbec9b203dff5f2385b0ec66",
+      "TV05_quality_report.json": "84398af5ebf5e533b711c3da5daab9fa6bd01dd1bc0c84c685630384f1011fdf"
+    },
+    "cleanedSha256": "bc9c6048723c47849ec1571497d91235b78310eca254c97e59dd66aaa53f78a2",
+    "cleanedFiles": {
+      "cleaned.jsonl": "bc9c6048723c47849ec1571497d91235b78310eca254c97e59dd66aaa53f78a2",
+      "manifest.json": "d6f9ad829df7197639239bf98f8ed13470259276ecccb9fd43fdf6034bef71ba",
+      "readable.md": "aeff3fd2167c3f2ecd8fd1f66b864cd6db410d0af670eb72b4ab07e179a7a51f"
+    },
+    "filteringFiles": {
+      "excluded.jsonl": "7fa0419d5ec613615bc87e4bc9dc7f2b6acc4d72a9b3f7cd190eba2c87f5a665",
+      "hold.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest.json": "ec3e7e3d34b22b3f5b839a2b4ad153adf890e88a9e0234d5485f975583beec88",
+      "selected-readable.md": "768317dcc9350f3327d8034cd8ec2e90912b88eeee60d2f5963eac7d18feb51d",
+      "selected.jsonl": "7bbc30332e9fa10779f4d1385edbda84abf2075690490349c50801ca059ac34e"
+    }
+  },
+  "files": {
+    "chunks.jsonl": "f1a5644674bde3432e92dd44fe822efebf79fbc3067418ad7e91bd57525fef25",
+    "readable.md": "b80f6eca93cfe7b3cb78a7df7c94a9856b9b1deae9f753d1e2855861a0aca4f3"
+  }
+}

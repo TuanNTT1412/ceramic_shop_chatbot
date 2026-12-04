@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "pipelineVersion": "1.0.0",
+  "sourceId": "KT06",
+  "stats": {
+    "selectedRecords": 13,
+    "coveredRecords": 13,
+    "eligibleProseCharacters": 4371,
+    "coveredProseCharacters": 4371,
+    "coveredTableCells": 0,
+    "coveredTableRows": 0,
+    "chunks": 10,
+    "withContext": 1,
+    "tableChunks": 0,
+    "tokens": {
+      "min": 89,
+      "max": 280,
+      "mean": 160.1,
+      "median": 155.5,
+      "distribution": {
+        "belowTarget": 8,
+        "withinTarget": 2,
+        "aboveTarget": 0
+      },
+      "overLimit": 0
+    }
+  },
+  "inputs": {
+    "rawSha256": "ef7a0b7c28e5bf61a46ce208e769d243d3999097b617560fddfef7ed1193a638",
+    "extractedSha256": "89f4454997fb674a6abfb27c2ad66c3bb42cb41df998f1ad9898304594857594",
+    "extractionOutputSha256": {
+      "extracted.jsonl": "89f4454997fb674a6abfb27c2ad66c3bb42cb41df998f1ad9898304594857594",
+      "readable.md": "abecea108c9313872624e0f33bc3ed8e9ce42c1d5b28d3949fb114884f1dd955",
+      "manifest.json": "4f53801d2f12a0a683cf143f65d718d91158010faf843857bba002ef171f6e0b",
+      "KT06_quality_report.json": "67f5747b98f12ea9e280d5599526b6dcd3dac49dc9a931d10185d61741e04927"
+    },
+    "cleanedSha256": "4919838612c60ae4bb82d951f922388db4be560c1670b8e79347259f8699bbd9",
+    "cleanedFiles": {
+      "cleaned.jsonl": "4919838612c60ae4bb82d951f922388db4be560c1670b8e79347259f8699bbd9",
+      "manifest.json": "5d4cb66f7847766cff480fa4f150fa3612d6086f0ea4d871e3bde4ca65788748",
+      "readable.md": "d9178530106a7ecb48d1e88f942dce1647e5e0d17b4bc59257cd7ce09df0a315"
+    },
+    "filteringFiles": {
+      "excluded.jsonl": "c8b85c6b3b4a9bb5c600d961897794df76c7c4d10cd47cf4c63a2480efefe94b",
+      "hold.jsonl": "bc1be526aa223c2d03740842e6493391c377ff319fdf920a21415f52f78beacd",
+      "manifest.json": "d19e21c663d88e8fdad98bfeb880552b03bc5c15cf37e39c5a6e143c2d4d0b92",
+      "selected-readable.md": "007c0730b0e2a0e910c6b21ca62e822a8728bee3b3acd53745c760d1c39bbe94",
+      "selected.jsonl": "5e051ed4dd2a3d36d1530ee3e901726f21465c953d35fd1882b264fb0fc6dd48"
+    }
+  },
+  "files": {
+    "chunks.jsonl": "575ff9b3dc15549049adb581d61910111af5af3edf0888b3e4c5418d1c667d49",
+    "readable.md": "732bc12692edf3f1b9606bbd00bcc2063d106bd223c12dc1734c0c6e48bec1e0"
+  }
+}

@@ -32,7 +32,7 @@ Các node có thêm label `CPKGNode`, thuộc tính `namespace` và `key`. Const
 | `queries.py` | `candidates()` tìm theo catalog nội bộ, `evidence()` lấy Claim → Chunk → Source, `search_customer()` xác minh lại ứng viên ở PostgreSQL trước khi trả kết quả. |
 | `run.py` | CLI import, verify, chạy lại và ghi báo cáo. |
 
-Tạo `.env` theo [tệp mẫu](../.env.example). Pipeline và Worker tự nạp file ở thư mục gốc chatbot. Biến môi trường của process được ưu tiên. Đặt `CPKG_POSTGRES_DSN` theo `DATABASE_URL` của Backend, dùng cấu hình Neo4j đang chứa Domain KG và cài dependencies theo `requirements.txt`. Instance local hiện dùng `CDKG_NEO4J_NO_AUTH=true`. Tùy chọn `--no-auth` vẫn dùng được cho loopback.
+Đặt tệp `.env` được cấp riêng ở gốc chatbot theo [hướng dẫn cài đặt](../README.md#cài-đặt-trên-windows). Pipeline và Worker tự nạp tệp này. Biến môi trường của tiến trình được ưu tiên. Đặt `CPKG_POSTGRES_DSN` theo `DATABASE_URL` của Backend, dùng cấu hình Neo4j đang chứa Domain KG và cài dependencies theo `requirements.txt`. Với instance thử nghiệm local, tùy chọn `--no-auth` chỉ dùng được cho loopback.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m pipelines.product_graph.run import --verify-repeat --output artifacts/product_graph/verification.json

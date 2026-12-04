@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "namespace": "ceramic_shop_chatbot_domain",
+  "uniqueConstraint": {
+    "label": "CDKGNode",
+    "property": "key",
+    "type": "UNIQUENESS"
+  },
+  "identity": {
+    "graphNodeKey": "kgVersion/kind/id",
+    "domainEntityId": "DomainType:stable-slug",
+    "claimIdentity": [
+      "subject",
+      "predicate",
+      "objectOrValue",
+      "scope",
+      "conditions",
+      "claimType",
+      "polarity"
+    ]
+  },
+  "nodeKinds": [
+    "Release",
+    "Source",
+    "Chunk",
+    "Claim",
+    "Entity"
+  ],
+  "domainTypes": [
+    "CanChi",
+    "CareAction",
+    "CeramicType",
+    "Color",
+    "Convention",
+    "Element",
+    "Finish",
+    "Glaze",
+    "ManufacturingProcess",
+    "Material",
+    "NapAm",
+    "Style",
+    "Usage"
+  ],
+  "edges": {
+    "HAS_CHUNK": {
+      "from": "CDKGSource",
+      "to": "CDKGChunk"
+    },
+    "HAS_SOURCE": {
+      "from": "CDKGRelease",
+      "to": "CDKGSource"
+    },
+    "OBJECT": {
+      "from": "CDKGClaim",
+      "to": "CDKGEntity"
+    },
+    "SUBJECT": {
+      "from": "CDKGClaim",
+      "to": "CDKGEntity"
+    },
+    "SUPPORTED_BY": {
+      "from": "CDKGClaim",
+      "to": "CDKGChunk"
+    }
+  },
+  "predicates": {
+    "CONTROLS": {
+      "subject": [
+        "Element"
+      ],
+      "objectOrValue": [
+        "Element"
+      ]
+    },
+    "DESCRIBES_METHOD": {
+      "subject": [
+        "Convention"
+      ],
+      "objectOrValue": [
+        "Value"
+      ]
+    },
+    "GENERATES": {
+      "subject": [
+        "Element"
+      ],
+      "objectOrValue": [
+        "Element"
+      ]
+    },
+    "GUARANTEES_USE": {
+      "subject": [
+        "CeramicType",
+        "Finish"
+      ],
+      "objectOrValue": [
+        "Usage"
+      ]
+    },
+    "HAS_BASE_MATERIAL_OPTION": {
+      "subject": [
+        "CeramicType"
+      ],
+      "objectOrValue": [
+        "Material"
+      ]
+    },
+    "HAS_CARE_INSTRUCTION": {
+      "subject": [
+        "CeramicType",
+        "Finish",
+        "Glaze",
+        "Usage"
+      ],
+      "objectOrValue": [
+        "CareAction",
+        "Value"
+      ]
+    },
+    "HAS_COLOR_CORRESPONDENCE": {
+      "subject": [
+        "Element"
+      ],
+      "objectOrValue": [
+        "Color"
+      ]
+    },
+    "HAS_ELEMENT": {
+      "subject": [
+        "NapAm"
+      ],
+      "objectOrValue": [
+        "Element"
+      ]
+    },
+    "HAS_FINISH": {
+      "subject": [
+        "Glaze"
+      ],
+      "objectOrValue": [
+        "Finish"
+      ]
+    },
+    "HAS_MATERIAL": {
+      "subject": [
+        "CeramicType"
+      ],
+      "objectOrValue": [
+        "Material"
+      ]
+    },
+    "HAS_NAP_AM": {
+      "subject": [
+        "CanChi"
+      ],
+      "objectOrValue": [
+        "NapAm"
+      ]
+    },
+    "HAS_PROPERTY": {
+      "subject": [
+        "CeramicType",
+        "Glaze",
+        "ManufacturingProcess",
+        "Usage"
+      ],
+      "objectOrValue": [
+        "Value"
+      ]
+    },
+    "HAS_PURPOSE": {
+      "subject": [
+        "Glaze"
+      ],
+      "objectOrValue": [
+        "Usage"
+      ]
+    },
+    "HAS_REFERENCE_YEARS": {
+      "subject": [
+        "CanChi"
+      ],
+      "objectOrValue": [
+        "Value"
+      ]
+    },
+    "HAS_SELECTION_CRITERION": {
+      "subject": [
+        "CeramicType",
+        "Style",
+        "Usage"
+      ],
+      "objectOrValue": [
+        "Value"
+      ]
+    },
+    "SUITABLE_FOR": {
+      "subject": [
+        "Finish",
+        "Glaze"
+      ],
+      "objectOrValue": [
+        "Style"
+      ]
+    },
+    "USES_BOUNDARY": {
+      "subject": [
+        "Convention"
+      ],
+      "objectOrValue": [
+        "Value"
+      ]
+    },
+    "VARIANT_OF": {
+      "subject": [
+        "CeramicType"
+      ],
+      "objectOrValue": [
+        "CeramicType"
+      ]
+    }
+  }
+}

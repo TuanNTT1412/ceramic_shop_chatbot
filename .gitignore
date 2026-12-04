@@ -12,6 +12,8 @@ credentials.json
 .venv-embedding/
 .venv-*/
 venv/
+/.cache/
+/model-cache/
 
 # Python caches and build products
 __pycache__/
@@ -43,6 +45,8 @@ Thumbs.db
 /data/raw/
 /data/processed/*
 /data/releases/*
+!/data/releases/kb-v1-b60a14119e27e7f770ed/
+!/data/releases/kg-v1-3316b40e76112304ccd0/
 /artifacts/*
 !/artifacts/extraction/
 /artifacts/extraction/*
@@ -83,3 +87,4 @@ Thumbs.db
 /artifacts/vector_index/*
 !/artifacts/vector_index/manifest.json
 /archive/
+/docs/thesis/references/

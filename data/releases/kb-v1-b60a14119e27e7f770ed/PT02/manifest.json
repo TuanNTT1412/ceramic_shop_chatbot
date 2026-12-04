@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "pipelineVersion": "1.0.0",
+  "sourceId": "PT02",
+  "stats": {
+    "selectedRecords": 12,
+    "coveredRecords": 12,
+    "eligibleProseCharacters": 721,
+    "coveredProseCharacters": 721,
+    "coveredTableCells": 12,
+    "coveredTableRows": 6,
+    "chunks": 3,
+    "withContext": 0,
+    "tableChunks": 1,
+    "tokens": {
+      "min": 87,
+      "max": 199,
+      "mean": 126.33,
+      "median": 93,
+      "distribution": {
+        "belowTarget": 3,
+        "withinTarget": 0,
+        "aboveTarget": 0
+      },
+      "overLimit": 0
+    }
+  },
+  "inputs": {
+    "rawSha256": "06a25cbcd339ea587ed676c7de116ba133cb39c76a9df53b5cfdeb3ed6f614e7",
+    "extractedSha256": "dba6f0550e0985d6b06cd3bb4b5c0a0b946abf2bb1622e8f9486e78be7befc1a",
+    "extractionOutputSha256": {
+      "extracted.jsonl": "dba6f0550e0985d6b06cd3bb4b5c0a0b946abf2bb1622e8f9486e78be7befc1a",
+      "readable.md": "b2895170a098ea280859badd642c369d9540db9bd6f7e083cc83f389885565c2",
+      "manifest.json": "761f7a8e2c17a83e494f8bfb1af55ce1f608baf7312fb4bf1a6e2f0433c19be9",
+      "PT02_quality_report.json": "ec3d5c2a560dbb5a953b51ad302cbee14f8934346a56033fc2f59c8a8c05d1bf"
+    },
+    "cleanedSha256": "6b0da1743e11ed4687f9545bd8858aa578446a3de082e52f126892d315965433",
+    "cleanedFiles": {
+      "cleaned.jsonl": "6b0da1743e11ed4687f9545bd8858aa578446a3de082e52f126892d315965433",
+      "manifest.json": "0f35fab3379861968443a9ddbdd80e4392ef7ee069e581b1a0ef852748d23aa4",
+      "readable.md": "3e1fd58f5002db3abdebb5b80d33e217fabc4ae114729218ffe5d7da1333b8db"
+    },
+    "filteringFiles": {
+      "excluded.jsonl": "82f8350bf7e97ed6497ef6a4d0826082b37e9c277188655ea6f6c7deaf52ea3d",
+      "hold.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest.json": "41cc26ba8fb33a2e6fd6be2b7cdf2af8a44b84f8fc1cd83ec6dedb5e6acf376d",
+      "selected-readable.md": "306fd0f86b80fb968bc5017ee72129713ba56695bbea6b1204ccf084de478b5a",
+      "selected.jsonl": "27383597c7891920e930d73a0b400f7eae0f7c398c6aecbf9c6b4d4c89ea3ac3"
+    }
+  },
+  "files": {
+    "chunks.jsonl": "c68e051680272e832c9870b13604ab417f2724983f83363e0cb117e41f92823d",
+    "readable.md": "f1ef5b7d392fe5887c3c65d5c7a13021e3dcc6406d9c2129626e42ea91d4c4e3"
+  }
+}

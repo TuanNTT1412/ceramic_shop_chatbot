@@ -1,0 +1,240 @@
+{
+  "kgVersion": "kg-v1-3316b40e76112304ccd0",
+  "kbVersion": "kb-v1-b60a14119e27e7f770ed",
+  "namespace": "ceramic_shop_chatbot_domain",
+  "schemaVersion": 1,
+  "pipelineVersion": "1.0.0",
+  "inputs": {
+    "kbManifestSha256": "799cfc260b8f865d23478125db065f51c9e70ecc5510be9e68eb7bea33c288a5",
+    "kbCorpusSha256": "31f28586c7b200178d801d528be193b63668451bbdddd2393c1723482f9b305e",
+    "kbTablesSha256": "f55b1ab2ffc717096fce62539df7114fcd6ced4e6d972a1d45726b0bc023d4e5",
+    "curationSha256": "f635274c639b0f46a9210843e4de79996162ad4a08b905fa94b701fe1dc63d37",
+    "ontologySha256": "3367a7de83743f9b852b603a47ef7a91a3e89ab4c64420010c05539d465f8320",
+    "claimsSha256": "223580aaa8d19ee669557298224baa6699762b44f74eda969e5a0b4c736e3b8f",
+    "entitiesSha256": "957d05d79e151c53514b48e7dcc0cead07f2c8db6ca35eb027986c7c1417ed3f"
+  },
+  "status": "passed",
+  "sourceIds": [
+    "BQ01",
+    "BQ02",
+    "KT05",
+    "KT06",
+    "PT01",
+    "PT02",
+    "PT03",
+    "TV01",
+    "TV02",
+    "TV03",
+    "TV04",
+    "TV05"
+  ],
+  "stats": {
+    "kbChunkCount": 208,
+    "chunkStatuses": {
+      "Text-only": 103,
+      "No suitable relation": 2,
+      "Extracted": 102,
+      "Hold": 1
+    },
+    "chunksReferenced": 102,
+    "lexicalFormsBeforeNormalization": 192,
+    "canonicalEntitiesBeforeClaimSelection": 156,
+    "canonicalPublishedEntities": 155,
+    "approvedAliasCount": 34,
+    "candidateClaims": 304,
+    "selectedClaims": 241,
+    "holdCandidates": 1,
+    "multiSourceClaims": 2,
+    "mergedClaims": 32,
+    "differentScopeCases": 10,
+    "inconsistenciesFound": 0,
+    "unresolvedAliasCases": 4,
+    "evidenceItems": 308,
+    "nodes": 511,
+    "edges": 811,
+    "nodesByPrimaryKind": {
+      "CDKGChunk": 102,
+      "CDKGClaim": 241,
+      "CDKGEntity": 155,
+      "CDKGRelease": 1,
+      "CDKGSource": 12
+    },
+    "domainEntitiesByType": {
+      "CanChi": 60,
+      "CareAction": 7,
+      "CeramicType": 6,
+      "Color": 17,
+      "Convention": 1,
+      "Element": 5,
+      "Finish": 3,
+      "Glaze": 6,
+      "ManufacturingProcess": 3,
+      "Material": 3,
+      "NapAm": 30,
+      "Style": 4,
+      "Usage": 10
+    },
+    "edgesByType": {
+      "HAS_CHUNK": 102,
+      "HAS_SOURCE": 12,
+      "OBJECT": 153,
+      "SUBJECT": 241,
+      "SUPPORTED_BY": 303
+    },
+    "claimsByPredicate": {
+      "CONTROLS": 5,
+      "DESCRIBES_METHOD": 1,
+      "GENERATES": 5,
+      "GUARANTEES_USE": 2,
+      "HAS_BASE_MATERIAL_OPTION": 2,
+      "HAS_CARE_INSTRUCTION": 10,
+      "HAS_COLOR_CORRESPONDENCE": 30,
+      "HAS_ELEMENT": 30,
+      "HAS_FINISH": 3,
+      "HAS_MATERIAL": 1,
+      "HAS_NAP_AM": 60,
+      "HAS_PROPERTY": 8,
+      "HAS_PURPOSE": 2,
+      "HAS_REFERENCE_YEARS": 60,
+      "HAS_SELECTION_CRITERION": 16,
+      "SUITABLE_FOR": 4,
+      "USES_BOUNDARY": 1,
+      "VARIANT_OF": 1
+    },
+    "claimsByTopic": {
+      "K01": 16,
+      "K02": 13,
+      "K03": 14,
+      "K04": 22,
+      "K05": 192
+    },
+    "multiTopicCountsOverlap": true,
+    "bySource": {
+      "BQ01": {
+        "candidates": 4,
+        "claimsSupported": 4,
+        "chunkStatuses": {
+          "Text-only": 6,
+          "No suitable relation": 1,
+          "Extracted": 4
+        }
+      },
+      "BQ02": {
+        "candidates": 9,
+        "claimsSupported": 9,
+        "chunkStatuses": {
+          "Extracted": 7,
+          "Text-only": 19
+        }
+      },
+      "KT05": {
+        "candidates": 10,
+        "claimsSupported": 9,
+        "chunkStatuses": {
+          "Extracted": 6,
+          "Text-only": 9,
+          "Hold": 1
+        }
+      },
+      "KT06": {
+        "candidates": 7,
+        "claimsSupported": 7,
+        "chunkStatuses": {
+          "Extracted": 5,
+          "Text-only": 5
+        }
+      },
+      "PT01": {
+        "candidates": 5,
+        "claimsSupported": 5,
+        "chunkStatuses": {
+          "Text-only": 1,
+          "Extracted": 1
+        }
+      },
+      "PT02": {
+        "candidates": 22,
+        "claimsSupported": 22,
+        "chunkStatuses": {
+          "Extracted": 2,
+          "Text-only": 1
+        }
+      },
+      "PT03": {
+        "candidates": 225,
+        "claimsSupported": 165,
+        "chunkStatuses": {
+          "Extracted": 67,
+          "Text-only": 12
+        }
+      },
+      "TV01": {
+        "candidates": 10,
+        "claimsSupported": 10,
+        "chunkStatuses": {
+          "Text-only": 7,
+          "Extracted": 2
+        }
+      },
+      "TV02": {
+        "candidates": 1,
+        "claimsSupported": 1,
+        "chunkStatuses": {
+          "Text-only": 4,
+          "No suitable relation": 1,
+          "Extracted": 1
+        }
+      },
+      "TV03": {
+        "candidates": 3,
+        "claimsSupported": 3,
+        "chunkStatuses": {
+          "Text-only": 20,
+          "Extracted": 2
+        }
+      },
+      "TV04": {
+        "candidates": 3,
+        "claimsSupported": 3,
+        "chunkStatuses": {
+          "Text-only": 5,
+          "Extracted": 3
+        }
+      },
+      "TV05": {
+        "candidates": 5,
+        "claimsSupported": 5,
+        "chunkStatuses": {
+          "Text-only": 14,
+          "Extracted": 2
+        }
+      }
+    }
+  },
+  "limitations": {
+    "kbLimitations": {
+      "K01": [
+        "KT05 bổ sung sứ xương và nguyên liệu nền của stoneware; phần chuyên sâu vẫn tách riêng. Câu về màu men ngọc còn ở HOLD vì đi cùng cơ chế hóa học.",
+        "Danh mục chưa có một mô tả đầy đủ xuyên suốt từ chuẩn bị đất tới hoàn thiện sản phẩm."
+      ],
+      "K02": [
+        "Điều kiện máy rửa bát và lò vi sóng phụ thuộc sản phẩm. Một số phát biểu rộng của BQ02 vẫn ở HOLD."
+      ],
+      "K05": [
+        "Các bảng giữ nguyên nội dung theo từng nguồn. Bảng PT03 có cột gợi ý mua hàng vẫn ở HOLD."
+      ]
+    },
+    "kgLimitations": [
+      "Các đoạn Text-only vẫn dùng được qua KB văn bản.",
+      "Màu PT01, PT02 và PT03 được công bố theo từng phạm vi nguồn.",
+      "Kết quả chỉ qua rà soát ở mức phát triển."
+    ]
+  },
+  "files": {
+    "browser_queries.cypher": "456cccd029d7ebc03094d3baa14abdd4f1af5a4673fd41f38f6f91e2daa4b9dc",
+    "domain_kg.cypher": "8258fbbe42a201dea08b4cc50680e05f4830aeba5ac26e984fb4f38e0297e117",
+    "nodes.jsonl": "b378efa9fee58f72af3a12107d985164fc878431dbbe9b49dca7532bd157e3f5",
+    "relationships.jsonl": "0104f233be3bc655b9eb9d7cf50b163dcd525579134b2d93eabaec008dd1f232",
+    "schema.json": "3367a7de83743f9b852b603a47ef7a91a3e89ab4c64420010c05539d465f8320"
+  }
+}

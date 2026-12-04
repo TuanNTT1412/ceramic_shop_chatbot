@@ -1,2 +1,5 @@
 # Preserve byte-stable report hashes across Windows and Linux checkouts.
 * text=auto eol=lf
+
+# Releases are hashed byte for byte, including the manifests and Markdown files.
+data/releases/** -text !eol -filter -ident -working-tree-encoding
