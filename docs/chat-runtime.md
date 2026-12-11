@@ -26,7 +26,7 @@ Response gồm `answer`, `citations`, `products`, `requestedModel`, `usedModel`,
 
 LLM sinh từng ý tiếng Việt trong `points`, kèm ID và trích đoạn nguyên văn làm căn cứ. `grounded_output()` bỏ cả ý khi ID hoặc trích đoạn sai, khi diễn đạt thêm số liệu hoặc khi kiểm tra từ khóa, phủ định và phạm vi phát hiện mâu thuẫn. Đây là kiểm tra bảo thủ, chưa xác minh được mọi diễn giải ngữ nghĩa. Giá, tồn kho, định danh biến thể và URL lấy từ catalog hiện hành. Phần chính sách và kết quả Can Chi, Nạp Âm, Ngũ hành dùng trực tiếp đoạn công bố hoặc claim KG đã đối chiếu.
 
-Danh sách vừa hiển thị lưu theo thứ tự ID để hiểu tham chiếu như “cái thứ hai”. Lượt hỏi nối tiếp gửi một số câu hỏi gần đây đã lọc thông tin riêng tư để nhận diện tham chiếu. Câu trả lời cũ không được dùng làm bằng chứng. Sản phẩm đang trao đổi được đối chiếu lại trong PostgreSQL. Các đoạn lớn vượt ngân sách bị bỏ nguyên khối để giữ điều kiện áp dụng.
+Danh sách vừa hiển thị lưu theo thứ tự ID để hiểu tham chiếu như “cái thứ hai”. Lượt hỏi nối tiếp gửi một số câu hỏi gần đây đã lọc thông tin riêng tư để nhận diện tham chiếu. Câu trả lời cũ không được dùng làm bằng chứng. Sản phẩm đang trao đổi được đối chiếu lại qua Catalog và Order. Tồn bằng 0 là kết quả đã xác minh. Thiếu bản ghi tồn hoặc lỗi HTTP được xử lý như nguồn dữ liệu chưa xác minh. Các đoạn lớn vượt ngân sách bị bỏ nguyên khối để giữ điều kiện áp dụng.
 
 ## Cấu hình
 

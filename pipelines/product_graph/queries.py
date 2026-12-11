@@ -59,10 +59,10 @@ def evidence(tx, pair, type_code, value_code, version, *, namespace=NAMESPACE, l
                   typeCode=type_code, valueCode=value_code, limit=limit).data()
 
 
-def search_customer(session, conn, *, namespace=NAMESPACE, product_filters=(), variant_filters=(),
+def search_customer(session, catalog, *, namespace=NAMESPACE, product_filters=(), variant_filters=(),
                     min_price=0, max_price=2_147_483_647, limit=20):
     product_filters, variant_filters = tuple(product_filters), tuple(variant_filters)
     pairs = session.execute_read(candidates, namespace=namespace, product_filters=product_filters,
                                  variant_filters=variant_filters, active_values_only=True)
-    return customer_offers(conn, pairs, product_filters, variant_filters,
+    return customer_offers(catalog, pairs, product_filters, variant_filters,
                            min_price=min_price, max_price=max_price, limit=limit)

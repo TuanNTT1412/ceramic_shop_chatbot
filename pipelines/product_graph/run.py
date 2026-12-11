@@ -1,4 +1,4 @@
-"""Import or verify the live PostgreSQL catalog projection."""
+"""Import or verify the live Catalog Service projection."""
 
 import argparse
 import json
@@ -8,10 +8,8 @@ import sys
 from tempfile import NamedTemporaryFile
 
 from neo4j.exceptions import Neo4jError, DriverError
-import psycopg
-
+from pipelines.commerce import BusinessDataError, catalog_snapshot
 from pipelines.database_config import load_database_env
-from .catalog import postgres, read_catalog
 from .neo4j_io import ensure_constraint, import_catalog, neo4j_session, verify_domain, verify_projection
 from .projection import load_domain, project, require
 from .queries import candidates, evidence, search_customer
@@ -31,7 +29,7 @@ EXAMPLES = {
 }
 
 
-def query_checks(session, conn, catalog, graph, version):
+def query_checks(session, catalog, graph, version):
     types = {row["id"]: row["code"] for row in catalog["types"]}
     values = {row["id"]: (types[row["attributeTypeId"]], row["code"]) for row in catalog["values"]}
     indexed = {}
@@ -50,7 +48,7 @@ def query_checks(session, conn, catalog, graph, version):
     matches = session.execute_read(candidates, variant_filters=(("CERAMIC_TYPE", "STONEWARE"),))
     proof = session.execute_read(evidence, matches[0], "CERAMIC_TYPE", "STONEWARE", version, limit=3) if matches else []
     legacy = {p["id"] for p in catalog["products"]} - {a["ownerId"] for a in catalog["product_assignments"]}
-    customer = search_customer(session, conn, limit=max(1, len(catalog["variants"])))
+    customer = search_customer(session, catalog, limit=max(1, len(catalog["variants"])))
     hidden = {p["id"] for p in catalog["products"] if not p["isActive"]}
     require(all(r["stockQuantity"] > 0 and r["productId"] not in hidden for r in customer),
             "Customer results include hidden or out-of-stock rows")
@@ -59,9 +57,6 @@ def query_checks(session, conn, catalog, graph, version):
             {(v["productId"], v["id"]) for v in catalog["variants"]}, "Missing Product/Variant pairs")
     attributed_variants = {a["ownerId"] for a in catalog["variant_assignments"]}
     attributed_products = {a["ownerId"] for a in catalog["product_assignments"]}
-    outbox = conn.execute("""
-        SELECT status, count(*) AS count FROM public."OutboxEvent" GROUP BY status ORDER BY status
-    """).fetchall()
     return {
         "counts": graph.counts(),
         "assignments": {"PRODUCT": len(catalog["product_assignments"]), "VARIANT": len(catalog["variant_assignments"])},
@@ -74,14 +69,14 @@ def query_checks(session, conn, catalog, graph, version):
         }),
         "inactiveProducts": len(hidden),
         "activeProductsWithProductAssignments": len(attributed_products - hidden),
-        "outboxStatusReadOnly": {row["status"]: row["count"] for row in outbox},
+        "outboxStatusReadOnly": None,
         "internal": rows,
         "evidence": [{k: v for k, v in row.items() if k != "statement"} for row in proof],
         "customer": {
             "internalCandidatePairs": len(pairs), "availablePairs": len(customer),
             "availableProducts": len({r["productId"] for r in customer}),
             "glazeMenNgocAvailablePairs": len(search_customer(
-                session, conn, variant_filters=(("GLAZE", "MEN_NGOC"),))),
+                session, catalog, variant_filters=(("GLAZE", "MEN_NGOC"),))),
         },
     }
 
@@ -109,8 +104,8 @@ def main():
     if args.command == "verify" and args.verify_repeat:
         parser.error("--verify-repeat requires import")
     domain = load_domain(PROJECT / "data/releases", args.domain_version)
-    with postgres() as conn, neo4j_session(args.no_auth) as session:
-        catalog = read_catalog(conn)
+    catalog = catalog_snapshot()
+    with neo4j_session(args.no_auth) as session:
         graph = project(catalog, domain)
         report = {
             "status": "passed", "domainVersion": domain.version, "namespace": graph.namespace,
@@ -127,7 +122,7 @@ def main():
         report["productSha256"] = session.execute_read(verify_projection, graph)
         report["domainAfter"] = session.execute_read(verify_domain, domain)
         require(report["domainBefore"] == report["domainAfter"], "Domain KG changed")
-        report.update(query_checks(session, conn, catalog, graph, domain.version))
+        report.update(query_checks(session, catalog, graph, domain.version))
     if args.output:
         write_report(args.output, report)
     print(json.dumps(report, ensure_ascii=True))
@@ -136,7 +131,9 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (psycopg.Error, Neo4jError, DriverError) as exc:
+    except BusinessDataError as exc:
+        raise SystemExit(str(exc)) from None
+    except (Neo4jError, DriverError) as exc:
         raise SystemExit(f"Database operation failed ({type(exc).__name__}). Check configuration and connectivity.") from None
     except ValueError as exc:
         print(str(exc), file=sys.stderr)

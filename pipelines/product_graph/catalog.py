@@ -1,24 +1,8 @@
-"""Read the live catalog in a consistent, read-only PostgreSQL transaction."""
+"""Catalog verification and legacy aggregate reads for projection tests."""
 
-import os
-from contextlib import contextmanager
+from collections import defaultdict
 
-import psycopg
-from psycopg.rows import dict_row
-from psycopg.types.json import Jsonb
-from pipelines.database_config import load_database_env
-
-
-@contextmanager
-def postgres():
-    load_database_env()
-    dsn = os.environ.get("CPKG_POSTGRES_DSN")
-    if not dsn:
-        raise ValueError("CPKG_POSTGRES_DSN is required")
-    with psycopg.connect(dsn, connect_timeout=8, row_factory=dict_row) as conn:
-        conn.read_only = True
-        conn.isolation_level = psycopg.IsolationLevel.REPEATABLE_READ
-        yield conn
+from pipelines.commerce import catalog_offers, confirmed_inventory
 
 
 TABLES = {
@@ -36,10 +20,6 @@ TABLES = {
                                      "attributeValueId", scope, cardinality
                               FROM public."VariantAttributeAssignment"''',
 }
-
-
-def read_catalog(conn):
-    return {key: conn.execute(sql).fetchall() for key, sql in TABLES.items()}
 
 
 def read_aggregate(conn, kind, ident):
@@ -74,52 +54,32 @@ def read_aggregate(conn, kind, ident):
     return {key: found.get(key, []) for key in TABLES}
 
 
-OFFER_SQL = """
-WITH pairs AS (
-    SELECT DISTINCT * FROM jsonb_to_recordset(%s::jsonb)
-        AS pair("productId" text, "variantId" text)
-)
-SELECT p.id AS "productId", v.id AS "variantId", p.name AS "productName", v."variantName",
-       c.name AS category, v.price, v."stockQuantity",
-       ARRAY(
-           SELECT t.code || '/' || av.code
-           FROM public."ProductAttributeAssignment" a
-           JOIN public."AttributeValue" av ON av.id = a."attributeValueId"
-           JOIN public."AttributeType" t ON t.id = a."attributeTypeId"
-           WHERE a."productId" = p.id AND av."isActive"
-       ) AS "productAttributes",
-       ARRAY(
-           SELECT t.code || '/' || av.code
-           FROM public."VariantAttributeAssignment" a
-           JOIN public."AttributeValue" av ON av.id = a."attributeValueId"
-           JOIN public."AttributeType" t ON t.id = a."attributeTypeId"
-           WHERE a."variantId" = v.id AND av."isActive"
-       ) AS "variantAttributes"
-FROM pairs
-JOIN public."ProductVariant" v ON v.id = pairs."variantId" AND v."productId" = pairs."productId"
-JOIN public."Product" p ON p.id = v."productId"
-JOIN public."Category" c ON c.id = p."categoryId"
-WHERE p."isActive" AND v."stockQuantity" > 0 AND v.price BETWEEN %s AND %s
-ORDER BY v.price, v.id
-"""
-
-
-def customer_offers(conn, pairs, product_filters=(), variant_filters=(), *,
+def customer_offers(catalog, pairs, product_filters=(), variant_filters=(), *,
                     min_price=0, max_price=2_147_483_647, limit=20):
-    """Recheck exact pairs, active assignments and business facts against PostgreSQL."""
+    """Recheck exact graph pairs, active assignments, prices and confirmed stock."""
     if not (0 <= min_price <= max_price <= 2_147_483_647 and limit > 0):
         raise ValueError("Invalid price bounds or limit")
+    pairs = {(row["productId"], row["variantId"]) for row in pairs}
     if not pairs:
         return []
-    pairs = [{"productId": p["productId"], "variantId": p["variantId"]} for p in pairs]
-    product_codes = {"/".join(pair) for pair in product_filters}
-    variant_codes = {"/".join(pair) for pair in variant_filters}
-    offers = []
-    for row in conn.execute(OFFER_SQL, (Jsonb(pairs), min_price, max_price)):
-        p_codes = row.pop("productAttributes")
-        v_codes = row.pop("variantAttributes")
-        if product_codes.issubset(p_codes) and variant_codes.issubset(v_codes):
-            offers.append(row)
-            if len(offers) == limit:
-                break
-    return offers
+    types = {row["id"]: row["code"] for row in catalog["types"]}
+    values = {row["id"]: row["code"] for row in catalog["values"] if row["isActive"]}
+    assignments = {}
+    for key in ("product_assignments", "variant_assignments"):
+        by_owner = defaultdict(set)
+        for row in catalog[key]:
+            if row["attributeValueId"] in values:
+                by_owner[row["ownerId"]].add((types[row["attributeTypeId"]], values[row["attributeValueId"]]))
+        assignments[key] = by_owner
+    product_codes, variant_codes = set(product_filters), set(variant_filters)
+    candidates = [
+        row for row in catalog_offers(catalog, min_price, max_price)
+        if (row["productId"], row["variantId"]) in pairs
+        and product_codes <= assignments["product_assignments"][row["productId"]]
+        and variant_codes <= assignments["variant_assignments"][row["variantId"]]
+    ]
+    stock = confirmed_inventory(row["variantId"] for row in candidates)
+    fields = ("productId", "variantId", "productName", "variantName", "category", "price")
+    ordered = sorted(candidates, key=lambda row: (row["price"], row["variantId"]))
+    return [{key: row[key] for key in fields} | {"stockQuantity": stock[row["variantId"]]}
+            for row in ordered if stock[row["variantId"]] > 0][:limit]

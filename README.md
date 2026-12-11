@@ -4,7 +4,7 @@ Dự án khởi tạo cho chatbot tư vấn bán gốm sứ. Bản tham khảo n
 
 ## Cài đặt trên Windows
 
-Cần Git, Python **3.14 x64** và PowerShell. Clone repository chatbot vào thư mục tự chọn. Đặt tệp `.env` được cấp riêng ở gốc repository, cạnh README. Bộ triển khai dùng Neo4j AuraDB và Neon đã được chuẩn bị. Các gói KB và Domain KG được đọc từ `data/releases/`, còn Aura cung cấp graph và hai index vector đã xây sẵn.
+Cần Git, Python **3.14 x64** và PowerShell. Clone repository chatbot vào thư mục tự chọn. Dùng `.env.example` để đối chiếu các biến cần có trong `.env` ở gốc repository. Các gói KB và Domain KG được đọc từ `data/releases/`, còn Neo4j Aura cung cấp graph và hai index vector đã xây sẵn.
 
 ```powershell
 # Thay URL_REPOSITORY_CHATBOT bằng URL repository bạn được cấp.
@@ -16,21 +16,17 @@ cd ceramic_shop_chatbot
 
 `setup.ps1` tạo hoặc dùng lại `.venv-embedding`, cài dependencies từ `requirements-embedding.txt` và PyTorch 2.15.0 CPU. Script đọc cấu hình triển khai tại chỗ, đối chiếu hash của cả 45 tệp trong hai release, kiểm hợp đồng của manifest vector và chuẩn bị cache GTE multilingual-base tại revision `6dde5e2ebcac02a5459a3cf310346901fa1dc8ff`. Script kiểm mở tokenizer và model bằng bộ nạp local của runtime. Những tệp model có sẵn tại đúng revision được dùng lại. Lần cài đầu cần truy cập PyPI, kho wheel CPU của PyTorch và Hugging Face.
 
-Nếu Python Launcher chưa nhận bản Python đã cài, dùng `.\scripts\setup.ps1 -Python <đường-dẫn-python.exe>`. Sau khi cài, `.\scripts\setup.ps1 -VerifyOnly` kiểm môi trường, release và cache tại chỗ. Cấu hình cần trỏ về Aura với `NEO4J_TARGET=aura`, cung cấp thông tin kết nối Aura, `CPKG_POSTGRES_DSN` cho Neon, `CHATBOT_INTERNAL_SECRET` và cấu hình cho provider LLM đang dùng. Git lưu mã và release, còn biến môi trường của tiến trình có độ ưu tiên theo cách nạp cấu hình của ứng dụng.
+Nếu Python Launcher chưa nhận bản Python đã cài, dùng `.\scripts\setup.ps1 -Python <đường-dẫn-python.exe>`. Sau khi cài, `.\scripts\setup.ps1 -VerifyOnly` kiểm môi trường, release và cache tại chỗ. Giữ cấu hình Aura, embedding và provider LLM đang triển khai. Điền `CATALOG_SERVICE_URL`, `ORDER_SERVICE_URL` và `POLICY_SERVICE_URL` bằng URL trực tiếp của từng service, cùng `INTERNAL_SERVICE_KEY` mà các service đó sử dụng. `CHATBOT_INTERNAL_SECRET` phải khớp Ceramic Assistant JavaScript. Biến môi trường của tiến trình có độ ưu tiên khi ứng dụng nạp cấu hình.
 
 Nếu PowerShell đang dùng chính sách `Restricted`, có thể mở một phiên `PowerShell.exe -NoProfile -ExecutionPolicy RemoteSigned` (hoặc `pwsh` với cùng tham số) để chạy script local theo chính sách của máy.
 
-Mở hai cửa sổ PowerShell ở thư mục repository để chạy hai tiến trình foreground:
+Khởi động Catalog, Order và Policy từ repository Microservices. Chạy FastAPI trong một cửa sổ PowerShell riêng:
 
 ```powershell
-# Cửa sổ FastAPI
 .\scripts\start-chatbot.ps1
-
-# Cửa sổ Worker
-.\scripts\start-worker.ps1
 ```
 
-FastAPI dùng cổng 8019 mặc định hoặc `CHATBOT_PORT` đã cấu hình và báo PID, tên tiến trình nếu cổng bận. Kết nối Aura dùng TLS và CA bundle của certifi qua cấu hình sẵn có. Worker chạy scope `all`, bật xử lý Outbox cho tiến trình được khởi động và dùng nguyên chu kỳ polling đã cấu hình, mặc định 3.600 giây. Khởi động Worker qua script để dùng khóa chống chạy trùng trên cùng máy. Worker xử lý các sự kiện đang chờ trong Neon và đồng bộ chúng lên Aura theo quy trình vận hành hiện tại. Nhấn **Ctrl+C** trong từng cửa sổ để dừng tiến trình tương ứng.
+FastAPI dùng cổng 8019 mặc định hoặc `CHATBOT_PORT` đã cấu hình. Kết nối Aura dùng TLS và CA bundle của certifi qua cấu hình sẵn có. Nhấn **Ctrl+C** để dừng FastAPI. Worker polling PostgreSQL cũ đã bị vô hiệu hóa trong script và CLI. Logic projection và checkpoint được giữ cho giai đoạn RabbitMQ. Từ khi tắt worker, Product KG và Policy Vector Index không tự cập nhật theo sự kiện mới. Runtime vẫn kiểm tra dữ liệu sản phẩm và chính sách công bố qua HTTP.
 
 Nếu dùng giao diện web của hệ thống, cấu hình backend Node kết nối đúng FastAPI bằng `CHATBOT_SERVICE_URL` và cùng `CHATBOT_INTERNAL_SECRET`. Bộ cài chatbot sử dụng release và index vector hiện có, nên quy trình vận hành trên máy mới chỉ cần các bước ở mục này. Các quy trình dựng lại dữ liệu bên dưới dành cho phát triển và tái tạo.
 
@@ -79,7 +75,7 @@ GTE multilingual-base tạo vector 768 chiều cho KB và nội dung chính sác
 
 ## Hybrid Intent Recognition và Hybrid Retrieval
 
-`app.question.build_context()` phân tích câu hỏi tiếng Việt và trả context có dẫn chứng từ KB, Neo4j và PostgreSQL. [Thiết kế và cách gọi](docs/hybrid-retrieval.md)
+`app.question.build_context()` phân tích câu hỏi tiếng Việt và trả context có dẫn chứng từ KB, Neo4j và dữ liệu nghiệp vụ hiện hành. Runtime và các pipeline dựng, kiểm chứng Product KG và Policy Vector Index đọc dữ liệu qua Internal HTTP API của Catalog, Order và Policy. Các luồng này không cần kết nối trực tiếp PostgreSQL Monolith. Worker polling Outbox cũ đã bị vô hiệu hóa và chờ tích hợp RabbitMQ. [Thiết kế và cách gọi](docs/hybrid-retrieval.md)
 
 ## Lõi chatbot nhiều lượt
 

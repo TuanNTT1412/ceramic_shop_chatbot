@@ -5,10 +5,9 @@ import os
 import re
 
 from neo4j.exceptions import DriverError, Neo4jError
-import psycopg
 
 from pipelines.database_config import load_database_env
-from pipelines.product_graph.catalog import postgres, read_catalog
+from pipelines.commerce import BusinessDataError, catalog_snapshot
 from pipelines.product_graph.neo4j_io import neo4j_session
 from pipelines.vector_index.domain import current_release
 from pipelines.vector_index.policy import chunk_rows
@@ -124,9 +123,9 @@ def policy_evidence(question, codes):
         try:
             dense = [r for r in search_policy_chunks(question, min(100, max(12, len(rows))))
                      if r["chunkId"] in rows and r["publishedAt"] == rows[r["chunkId"]][0]["publishedAt"]]
-            status = "ok" if not dense or dense[0]["retrieval"] == "neo4j" else "postgresql_fallback"
-        except VECTOR_ERRORS + (psycopg.Error,):
-            dense, status = [], "postgresql_lexical"
+            status = "ok" if not dense or dense[0]["retrieval"] == "neo4j" else "policy_fallback"
+        except VECTOR_ERRORS + (BusinessDataError,):
+            dense, status = [], "policy_lexical"
         if current_policies() != live:
             return [], [], "changed_retry"
         # Every explicitly requested public code gets at least one citation where its content exists.
@@ -143,7 +142,7 @@ def policy_evidence(question, codes):
         return [{k: v for k, v in rows[r["chunkId"]][0].items()
                  if k not in {"embeddingModel", "encodingVersion", "embeddingDimension", "embeddingContentHash",
                               "modelRevision"}} | {k: r[k] for k in ("rrf", "channels")} for r in selected[:5]], missing, status
-    except (psycopg.Error, ValueError, OSError):
+    except (BusinessDataError, ValueError, OSError):
         return [], [], "unavailable"
 
 
@@ -275,19 +274,18 @@ def build_context(question, *, mode=None, conversation=None):
     if "product" not in preliminary["intents"] and not turn.get("target") and not turn.get("targets"):
         return route(context, reference, preliminary, release)
     try:
-        with postgres() as conn:
-            catalog = read_catalog(conn)
-            if turn and turn.get("purpose") == "care":
-                pair = live_target(catalog, turn["target"])
-                if pair is not None:
-                    reference = reference + "\nĐối tượng đang trao đổi: " + pair[0]["name"]
-                    context["resolvedQuestion"] = reference
-            analysis = analyze_question(reference, kg, catalog, mode=mode,
-                                        classifier=classify_once, followup=turn)
-            if turn and "clarificationReasons" in analysis:
-                apply_turn(conn, catalog, analysis, turn)
-            return route(context, reference, analysis, release, conn, catalog)
-    except (psycopg.Error, OSError):
+        catalog = catalog_snapshot()
+        if turn and turn.get("purpose") == "care":
+            pair = live_target(catalog, turn["target"])
+            if pair is not None:
+                reference = reference + "\nĐối tượng đang trao đổi: " + pair[0]["name"]
+                context["resolvedQuestion"] = reference
+        analysis = analyze_question(reference, kg, catalog, mode=mode,
+                                    classifier=classify_once, followup=turn)
+        if turn and "clarificationReasons" in analysis:
+            apply_turn(catalog, analysis, turn)
+        return route(context, reference, analysis, release, catalog)
+    except (BusinessDataError, OSError):
         context["sources"]["catalog"] = "unavailable"
         analysis = analyze_question(reference, kg, mode=mode, classifier=classify_once, followup=turn)
         if turn and (turn.get("target") or turn.get("targets")) and "clarificationReasons" in analysis:
@@ -295,7 +293,7 @@ def build_context(question, *, mode=None, conversation=None):
         return route(context, reference, analysis, release)
 
 
-def route(context, question, analysis, release, conn=None, catalog=None):
+def route(context, question, analysis, release, catalog=None):
     sources = context["sources"]
     context["analysis"] = analysis
     intents = set(analysis["intents"])
@@ -367,10 +365,10 @@ def route(context, question, analysis, release, conn=None, catalog=None):
             sources["product"] = "needs_clarification"
         elif personal_feng and not palette:
             sources["product"] = "missing_verified_palette"
-        elif conn is None:
+        elif catalog is None:
             sources["product"] = "unavailable"
         else:
-            products, kg_status = search_products(conn, catalog, analysis, palette)
+            products, kg_status = search_products(catalog, analysis, palette)
             if analysis.get("targetOrder"):
                 positions = {key: index for index, key in enumerate(analysis["targetOrder"])}
                 products.sort(key=lambda row: positions.get(row["variantId"], len(positions)))

@@ -4,11 +4,11 @@ import json
 from neo4j.exceptions import DriverError, Neo4jError
 
 from app.embedding import EmbeddingReleaseError, get_encoder
-from pipelines.product_graph.catalog import postgres
+from pipelines.commerce import published_policies
 from pipelines.product_graph.neo4j_io import neo4j_session
 from pipelines.vector_index.domain import MANIFEST, current_release, domain_state, expected_chunks, require_active
 from pipelines.vector_index.neo4j_io import index_ready, neighbors, reusable, specs
-from pipelines.vector_index.policy import chunk_rows, published, stored_policy_chunks
+from pipelines.vector_index.policy import chunk_rows, stored_policy_chunks
 
 
 def check_limit(top_k):
@@ -79,8 +79,7 @@ def policy_hits(tx, profile, token, vector, top_k, desired):
 
 
 def current_policies():
-    with postgres() as conn:
-        return published(conn)
+    return published_policies()
 
 
 def policy_release(profile):
@@ -117,7 +116,7 @@ def search_policy_chunks(query, top_k=5):
             hits = None
         method = "neo4j"
         if hits is None:
-            method = "postgresql"
+            method = "live_policy"
             # Exact dense search over all current publications includes newly published content.
             vectors = encoder.embed_documents(text for _, text in desired.values())
             scores = [(key, min(1.0, max(0.0, (1 + sum(a * b for a, b in zip(vector, doc, strict=True))) / 2)))

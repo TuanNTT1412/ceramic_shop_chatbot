@@ -2,13 +2,10 @@ import os
 from copy import deepcopy
 from pathlib import Path
 from unittest import TestCase
+from unittest.mock import Mock, patch
 from uuid import uuid4
 
-import psycopg
-from psycopg.conninfo import conninfo_to_dict
-from psycopg.rows import dict_row
 
-from pipelines.product_graph.catalog import read_catalog
 from pipelines.product_graph.neo4j_io import (
     ensure_constraint, import_catalog, neo4j_session, reconcile, update_product,
     verify_domain, verify_projection,
@@ -123,40 +120,26 @@ class ProjectionTests(TestCase):
                 session.execute_write(reconcile, Projection(ns, {}, set()))
             self.assertEqual(session.execute_read(verify_domain, self.domain), original)
 
-    def test_customer_verifies_price_stock_visibility_and_pair_in_postgres(self):
-        dsn = os.environ.get("CPKG_TEST_POSTGRES_DSN")
-        if not dsn or not os.environ.get("CPKG_INTEGRATION"):
-            self.skipTest("requires isolated PostgreSQL and local Neo4j")
-        target = conninfo_to_dict(dsn)
-        self.assertIn(target.get("host"), {"localhost", "127.0.0.1", "::1"})
-        self.assertTrue(target["dbname"].endswith("_test"))
-        self.assertNotIn("service", target)
-        self.assertIn(target.get("hostaddr", target["host"]), {"localhost", "127.0.0.1", "::1"})
-        ns = "cpkg_test_" + uuid4().hex
-        category, product, variant, out_of_stock = (str(uuid4()) for _ in range(4))
-        with psycopg.connect(dsn, row_factory=dict_row) as conn, neo4j_session(no_auth=True) as session:
-            try:
-                conn.execute('INSERT INTO public."Category" (id, name, "updatedAt") VALUES (%s,%s,now())',
-                             (category, category))
-                conn.execute('INSERT INTO public."Product" (id, name, "categoryId", "updatedAt") VALUES (%s,%s,%s,now())',
-                             (product, "Test product", category))
-                conn.execute('INSERT INTO public."ProductVariant" (id, "productId", "variantName", price, "stockQuantity") '
-                             'VALUES (%s,%s,%s,190000,3), (%s,%s,%s,170000,0)',
-                             (variant, product, "Available", out_of_stock, product, "Unavailable"))
-                rows = read_catalog(conn)
-                graph = project(rows, self.domain, ns).subset(product)
-                ensure_constraint(session)
-                session.execute_write(import_catalog, graph, self.domain)
-                def offers(**kwargs):
-                    return [r for r in search_customer(session, conn, namespace=ns, **kwargs)
-                            if r["productId"] == product]
-                self.assertEqual([(r["variantId"], r["price"], r["stockQuantity"]) for r in offers()],
-                                 [(variant, 190000, 3)])
-                self.assertEqual(offers(max_price=189999), [])
-                conn.execute('UPDATE public."ProductVariant" SET price=120000 WHERE id=%s', (variant,))
-                self.assertEqual(offers(max_price=120000)[0]["price"], 120000)
-                conn.execute('UPDATE public."Product" SET "isActive"=false WHERE id=%s', (product,))
-                self.assertEqual(offers(), [])
-            finally:
-                conn.rollback()
-                session.execute_write(reconcile, Projection(ns, {}, set()))
+    def test_customer_verifies_live_price_stock_visibility_and_pair(self):
+        snapshot = fixture()
+        product = snapshot["products"][0]
+        product.update(description=None, widthCm=None, heightCm=None, depthCm=None)
+        snapshot["variants"] = [
+            {"id": "v", "productId": "p", "variantName": "Available", "price": 190000, "imageUrl": None},
+            {"id": "empty", "productId": "p", "variantName": "Empty", "price": 170000, "imageUrl": None},
+        ]
+        session = Mock()
+        session.execute_read.return_value = [
+            {"productId": "p", "variantId": "v"}, {"productId": "p", "variantId": "empty"},
+            {"productId": "wrong", "variantId": "v"},
+        ]
+        with patch("pipelines.commerce.inventory", side_effect=lambda ids: {
+                key: {"v": 3, "empty": 0}[key] for key in ids}):
+            offers = search_customer(session, snapshot)
+            self.assertEqual([(r["variantId"], r["price"], r["stockQuantity"]) for r in offers],
+                             [("v", 190000, 3)])
+            self.assertEqual(search_customer(session, snapshot, max_price=189999), [])
+            snapshot["variants"][0]["price"] = 120000
+            self.assertEqual(search_customer(session, snapshot, max_price=120000)[0]["price"], 120000)
+            product["isActive"] = False
+            self.assertEqual(search_customer(session, snapshot), [])

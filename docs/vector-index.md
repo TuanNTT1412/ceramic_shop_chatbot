@@ -15,9 +15,9 @@ Hai index dùng cosine với dimension của profile đang hoạt động, hiệ
 
 `pipelines/vector_index/domain.py` đối chiếu manifest KB, KG và toàn bộ node/cạnh tri thức gốc. Pipeline tái sử dụng vector hợp lệ theo SHA-256 của văn bản đã định dạng, revision, cấu hình encoding và dimension. `VectorState` khóa truy xuất trong lúc cập nhật và chỉ bật `ready` sau khi xác minh độ phủ của cả hai index. Retrieval đối chiếu profile và release trước khi tạo query embedding. Policy worker kiểm tra cùng release trước khi claim sự kiện và trước khi ghi. [Manifest](../artifacts/vector_index/manifest.json)
 
-`pipelines/vector_index/policy.py` chia nội dung công bố theo heading và ranh giới văn bản. Ngưỡng chia tính theo byte để ranh giới và ID đoạn không phụ thuộc model đang chọn. Handler dùng PostgreSQL hiện hành, khóa cập nhật từng policy trong Neo4j, giữ mốc aggregate version và ghi đủ đoạn trước khi worker xác nhận sự kiện. Publication mới thay phần đã lỗi thời. Withdrawal gỡ các đoạn của policy khỏi index. Khi chỉ lưu nháp, Backend không phát sinh sự kiện công bố.
+`pipelines/vector_index/policy.py` chia nội dung công bố theo heading và ranh giới văn bản. Ngưỡng chia tính theo byte để ranh giới và ID đoạn không phụ thuộc model đang chọn. Pipeline lấy nội dung và aggregate version qua Policy Service. Projection khóa cập nhật từng policy trong Neo4j và lưu version cùng lúc cập nhật các chunk. Publication mới thay phần đã lỗi thời. Withdrawal gỡ các đoạn của policy khỏi index. Khi chỉ lưu nháp, Backend không phát sinh sự kiện công bố.
 
-`app/retrieval.py` cung cấp `search_domain_chunks(query, top_k)` và `search_policy_chunks(query, top_k)`. Domain kiểm tra release đang sẵn sàng và trả Source, locator. Policy đối chiếu toàn bộ snapshot công bố với Neo4j. Khi snapshot lệch hoặc index không khả dụng, hàm xếp hạng các đoạn hiện hành lấy trực tiếp từ PostgreSQL bằng cùng encoder. Cách này đưa cả bản mới chưa vào index vào tập ứng viên. Hàm kiểm tra lại snapshot công bố trước khi trả kết quả.
+`app/retrieval.py` cung cấp `search_domain_chunks(query, top_k)` và `search_policy_chunks(query, top_k)`. Domain kiểm tra release đang sẵn sàng và trả Source, locator. Policy đối chiếu toàn bộ snapshot công bố với Neo4j. Khi snapshot lệch hoặc index không khả dụng, hàm xếp hạng các đoạn hiện hành lấy qua Internal API của Policy bằng cùng encoder. Hàm kiểm tra lại snapshot công bố trước khi trả kết quả.
 
 ## Vận hành
 
@@ -25,11 +25,9 @@ Dùng môi trường Python embedding riêng, bản CPU PyTorch 2.15.0 và `requ
 
 ```powershell
 .\.venv-embedding\Scripts\python.exe -m pipelines.vector_index.run
-$env:OUTBOX_WORKER_ENABLED = 'true'
-.\.venv-embedding\Scripts\python.exe -m pipelines.product_graph.worker --once --scope policy
 ```
 
-Lệnh build xác minh cả hai index và ghi manifest. `--domain-only` làm mới Domain của release đang hoạt động và kiểm tra các vector policy hiện có. Worker dùng một tiến trình cho catalog và chính sách, với `--scope all` mặc định khi bật. `--scope product` chỉ lấy sự kiện catalog. Polling mặc định là 3600 giây.
+Lệnh build xác minh cả hai index và ghi manifest. `--domain-only` làm mới Domain của release đang hoạt động và kiểm tra các vector policy hiện có. Worker polling PostgreSQL đã tắt trong thời gian chuẩn bị RabbitMQ.
 
 ### Chuyển model trong tương lai
 

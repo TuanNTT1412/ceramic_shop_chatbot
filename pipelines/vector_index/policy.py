@@ -95,7 +95,8 @@ def prepare(tx, policy_id, desired, profile):
     return stored, changed
 
 
-def reconcile(tx, conn, policy_id, encoder, event=None, lease_seconds=None, *, build_token=None):
+def project_publication(tx, policy_id, encoder, read_snapshot, *, build_token=None,
+                        renew=None, owned=None):
     release = lock_state(tx, STATE_KEY)
     if build_token is None:
         require_active(release, encoder.profile)
@@ -103,31 +104,22 @@ def reconcile(tx, conn, policy_id, encoder, event=None, lease_seconds=None, *, b
         require_build(release, build_token)
     key = "policy/" + policy_id
     state = lock_state(tx, key)
-    with conn.transaction():
-        conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
-        if event is not None and not outbox.owned(conn, event):
-            return {"outcome": "lost_lease"}
-        policies = published(conn, policy_id)
-        version = conn.execute("""
-            SELECT coalesce(max("aggregateVersion"), 0) AS version FROM public."OutboxEvent"
-            WHERE "aggregateType" = 'STORE_POLICY' AND "aggregateId" = %s
-        """, (policy_id,)).fetchone()["version"]
-        if event is not None:
-            require(version >= event["aggregateVersion"] and
-                    (not policies or event["payload"]["code"] == policies[0]["code"]),
-                    "Store policy event does not match PostgreSQL")
+    snapshot = read_snapshot(policy_id)
+    if snapshot is None:
+        return {"outcome": "lost_lease"}
+    policies, version = snapshot
     if state.get("version", -1) > version:
-        raise ValueError("Store policy projection is ahead of PostgreSQL")
+        raise ValueError("Store policy projection is ahead of the source")
     desired = chunk_rows(policies, encoder)
     stored, changed = prepare(tx, policy_id, desired, encoder.profile)
     to_encode = [text for _, text, existing in changed if existing is None]
     encoded = []
     for start in range(0, len(to_encode), encoder.batch_size):
-        if event is not None and not outbox.renew(conn, event, lease_seconds):
+        if renew is not None and not renew():
             return {"outcome": "lost_lease"}
         encoded.extend(encoder.embed_documents(to_encode[start:start + encoder.batch_size]))
     vectors = iter(encoded)
-    if event is not None and not outbox.owned(conn, event):
+    if owned is not None and not owned():
         return {"outcome": "lost_lease"}
     obsolete = list(stored.keys() - desired.keys())
     if obsolete:
@@ -144,11 +136,35 @@ def reconcile(tx, conn, policy_id, encoder, event=None, lease_seconds=None, *, b
         require(write_vectors(tx, "PolicyChunk", writes) == len(writes), "Incomplete policy vector write")
     result = stored_policy_chunks(tx, policy_id)
     require(result.keys() == desired.keys() and all(reusable(result[k], p) for k, (p, _) in desired.items()),
-            "Policy vector contents differ from PostgreSQL")
+            "Policy vector contents differ from the source")
     tx.run("MATCH (s:VectorState {key:$key}) SET s.version=$version",
            key=key, version=version).consume()
     return {"outcome": "applied" if changed or obsolete else "already_applied",
             "encoded": len(to_encode), "written": len(changed), "deleted": len(obsolete)}
+
+
+def reconcile(tx, conn, policy_id, encoder, event, lease_seconds):
+    """Legacy SQL adapter retained for isolated worker tests."""
+    def read_snapshot(ident):
+        with conn.transaction():
+            conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+            if not outbox.owned(conn, event):
+                return None
+            policies = published(conn, ident)
+            version = conn.execute("""
+                SELECT coalesce(max("aggregateVersion"), 0) AS version FROM public."OutboxEvent"
+                WHERE "aggregateType" = 'STORE_POLICY' AND "aggregateId" = %s
+            """, (ident,)).fetchone()["version"]
+            require(version >= event["aggregateVersion"] and
+                    (not policies or event["payload"]["code"] == policies[0]["code"]),
+                    "Store policy event does not match PostgreSQL")
+            return policies, version
+
+    return project_publication(
+        tx, policy_id, encoder, read_snapshot,
+        renew=lambda: outbox.renew(conn, event, lease_seconds),
+        owned=lambda: outbox.owned(conn, event),
+    )
 
 
 def worker_ready(tx, profile):

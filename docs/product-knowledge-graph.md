@@ -26,20 +26,20 @@ Các node có thêm label `CPKGNode`, thuộc tính `namespace` và `key`. Const
 
 | Module trong `pipelines/product_graph/` | Thành phần |
 | --- | --- |
-| `catalog.py` | `postgres()` và `read_catalog()` đọc snapshot PostgreSQL trong transaction chỉ đọc, mức REPEATABLE READ. `customer_offers()` xác minh cặp ID, thuộc tính đang dùng, giá, tồn kho và trạng thái đang bán bằng truy vấn PostgreSQL. |
+| `../commerce.py`, `catalog.py` | Đọc snapshot Catalog qua Internal API. `customer_offers()` xác minh cặp ID, thuộc tính đang dùng, giá và trạng thái đang bán bằng snapshot, rồi đọc tồn từ Order. |
 | `projection.py` | `load_domain()` kiểm tra SHA-256 của release. `project()` kiểm tra quan hệ, scope, cardinality và mapping rồi xây các node và cạnh. |
-| `neo4j_io.py` | `import_catalog()` đối chiếu toàn bộ snapshot và chỉ ghi các node, cạnh thuộc Product KG. `update_product()` thay một aggregate trong một transaction Neo4j. Import toàn phần dọn các tham chiếu dùng chung đã mất ở PostgreSQL. |
-| `queries.py` | `candidates()` tìm theo catalog nội bộ, `evidence()` lấy Claim → Chunk → Source, `search_customer()` xác minh lại ứng viên ở PostgreSQL trước khi trả kết quả. |
+| `neo4j_io.py` | `import_catalog()` đối chiếu toàn bộ snapshot và chỉ ghi các node, cạnh thuộc Product KG. `update_product()` thay một aggregate trong một transaction Neo4j. |
+| `queries.py` | `candidates()` tìm theo catalog nội bộ, `evidence()` lấy Claim → Chunk → Source, `search_customer()` xác minh lại ứng viên qua dữ liệu Catalog và Order. |
 | `run.py` | CLI import, verify, chạy lại và ghi báo cáo. |
 
-Đặt tệp `.env` được cấp riêng ở gốc chatbot theo [hướng dẫn cài đặt](../README.md#cài-đặt-trên-windows). Pipeline và Worker tự nạp tệp này. Biến môi trường của tiến trình được ưu tiên. Đặt `CPKG_POSTGRES_DSN` theo `DATABASE_URL` của Backend, dùng cấu hình Neo4j đang chứa Domain KG và cài dependencies theo `requirements.txt`. Với instance thử nghiệm local, tùy chọn `--no-auth` chỉ dùng được cho loopback.
+Đặt tệp `.env` theo [hướng dẫn cài đặt](../README.md#cài-đặt-trên-windows). Pipeline đọc các URL dịch vụ và khóa nội bộ giống runtime. Số liệu trạng thái Outbox trong báo cáo mới là `null` cho đến khi có tích hợp sự kiện. Với instance thử nghiệm local, tùy chọn `--no-auth` chỉ dùng được cho loopback.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m pipelines.product_graph.run import --verify-repeat --output artifacts/product_graph/verification.json
 .\.venv\Scripts\python.exe -m pipelines.product_graph.run verify
 ~~~
 
-Lệnh import toàn phần chạy khi Worker đã dừng. Worker gọi `update_product()` cho từng aggregate và lưu version cùng transaction Neo4j. Tìm kiếm khách hàng cần mở transaction PostgreSQL mới cho mỗi lần lấy dữ liệu bán hàng. Nếu graph chưa đồng bộ, bộ lọc có thể bỏ sót ứng viên mới.
+Lệnh import toàn phần dành cho đợt đối soát có chủ đích. Pipeline lấy snapshot giá và thuộc tính từ Catalog, kiểm tra tồn qua Order. Kết quả Cypher có thể thiếu ứng viên mới khi graph chưa đồng bộ.
 
 ## Kiểm chứng
 
@@ -60,9 +60,11 @@ MATCH (p)-[:HAS_ATTRIBUTE]->(:CPKGAttributeValue {code: 'FLOWER_ARRANGEMENT'})
 RETURN p.name, v.variantName;
 ~~~
 
-Báo cáo lần import đầu nằm trong [verification.json](../artifacts/product_graph/verification.json). Trạng thái bán hàng thực tế dùng PostgreSQL.
+Báo cáo lần import đầu từ Monolith nằm trong [verification.json](../artifacts/product_graph/verification.json).
 
-## Transactional Outbox Worker
+## Transactional Outbox Worker trước khi chuyển sang Microservices
+
+CLI và script khởi động polling PostgreSQL đã được vô hiệu hóa. Mô tả dưới đây ghi lại cơ chế cũ. Logic projection và checkpoint được giữ để tích hợp với RabbitMQ.
 
 | Thành phần | Trách nhiệm |
 | --- | --- |
@@ -74,15 +76,5 @@ Báo cáo lần import đầu nằm trong [verification.json](../artifacts/produ
 Worker xác nhận PROCESSED sau khi Neo4j commit. Nếu tiến trình dừng sau commit, lần nhận lại kiểm tra version trong Neo4j và có thể hoàn tất acknowledgement. Retry bắt đầu từ 5 giây, tăng theo cấp số nhân đến 300 giây, với tối đa 8 lần nhận. Thời điểm đủ điều kiện retry được lưu trong PostgreSQL. Khi Worker đã vào thời gian chờ, lần kiểm tra tiếp theo có thể cách tối đa một chu kỳ polling 3.600 giây. Event dùng hết lượt chuyển DEAD và giữ lý do lỗi đã loại chi tiết kết nối.
 
 Category đổi tên cập nhật node dùng chung. AttributeValue mới, chỉnh tên, alias hoặc trạng thái cập nhật node dùng chung kể cả khi chưa được gắn. Giá và tồn kho tiếp tục đọc trực tiếp từ PostgreSQL. Store-policy event nằm ngoài phạm vi consumer này. Thay đổi trực tiếp qua SQL nằm ngoài transactional producer và cần đối soát bằng pipeline full sync.
-
-Sau khi thiết lập `.env`, chạy từ thư mục chatbot. File local giữ `OUTBOX_WORKER_ENABLED=false`. Bật rõ ràng trong process khi cần xử lý Outbox.
-
-~~~powershell
-$env:OUTBOX_WORKER_ENABLED='true'
-..venvScriptspython.exe -m pipelines.product_graph.worker
-..venvScriptspython.exe -m pipelines.product_graph.worker --once
-~~~
-
-Dùng Ctrl+C để dừng process đang chạy. Worker hoàn tất thao tác đang xử lý và trả các event đã claim nhưng chưa bắt đầu. Khởi động lại bằng cùng lệnh, các lease còn lại do lần dừng đột ngột sẽ được lấy lại khi hết hạn. Nếu cần import toàn phần để đối soát, dừng các process Worker trước. Bản phục hồi PostgreSQL cũ cần đối soát version Outbox trước khi khởi động lại.
 
 Kiểm chứng nhiệm vụ 13 đã xử lý 70 event Neon trong lần nhận đầu, từ PENDING sang PROCESSED, và đối chiếu version của 35 aggregate. Lượt chạy tiếp theo lấy 0 event. Product KG giữ 191 node và 619 cạnh, Domain KG giữ 511 node và 811 cạnh. Neo4j có thêm 36 node kỹ thuật gồm một khóa và 35 cursor. Xem [báo cáo Outbox](../artifacts/product_graph/outbox-verification.json).

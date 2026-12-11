@@ -25,7 +25,7 @@ class ChatRegressionTests(TestCase):
     def test_partial_birth_survives_reload_and_requires_only_year(self):
         with patch("app.question.current_release", return_value=(DOMAIN,)), \
              patch("app.question.classify", side_effect=IntentUnavailable("rate_limited")), \
-             patch("app.question.postgres"), patch("app.question.read_catalog", return_value=CATALOG):
+             patch("app.question.catalog_snapshot", return_value=CATALOG):
             first = chat("Tôi cần tìm đồ gốm hợp mệnh.")
             partial = chat("Ngày 2 tháng 1.", conversation=json.loads(json.dumps(first["conversationState"])))
         self.assertEqual(partial["status"], "needs_clarification")
@@ -61,7 +61,7 @@ class ChatRegressionTests(TestCase):
     def test_feng_shui_without_birth_blocks_retrieval_even_when_intent_provider_fails(self):
         with patch("app.question.current_release", return_value=(DOMAIN,)), \
              patch("app.question.classify", side_effect=IntentUnavailable("rate_limited")) as classify, \
-             patch("app.question.postgres") as postgres, patch("app.question.read_catalog", return_value=CATALOG), \
+             patch("app.question.catalog_snapshot", return_value=CATALOG), \
              patch("app.question.search_products") as search, patch("app.question.knowledge") as knowledge:
             result = build_context("Tôi cần tìm đồ gốm hợp với mệnh của bản thân.", mode="hybrid")
         self.assertEqual(result["status"], "needs_clarification")
@@ -78,7 +78,7 @@ class ChatRegressionTests(TestCase):
     def test_generic_reply_recovers_pending_gift_request(self):
         state = {"pending": {"question": "Tư vấn ấm chén tặng sếp.", "intents": ["selection", "product"]}}
         with patch("app.question.current_release", return_value=(DOMAIN,)), \
-             patch("app.question.postgres"), patch("app.question.read_catalog", return_value=CATALOG), \
+             patch("app.question.catalog_snapshot", return_value=CATALOG), \
              patch("app.question.knowledge", return_value=([], {})), \
              patch("app.question.search_products", return_value=([], "ok")):
             result = build_context("Tôi muốn hỏi về đồ gốm.", mode="rule", conversation={"state": state})

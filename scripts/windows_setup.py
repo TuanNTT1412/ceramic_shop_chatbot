@@ -37,9 +37,9 @@ def verify_files(directory, manifest):
     return len(manifest["files"]) + 1
 
 
-def check_config(*, chat):
+def check_config():
+    from pipelines.commerce import BusinessDataError, SERVICE_URLS, internal_key, service_url
     from pipelines.database_config import load_database_env, neo4j_connection
-    from psycopg.conninfo import conninfo_to_dict
 
     if not (ROOT / ".env").is_file():
         raise SetupError("Supply the deployment .env in the repository root.")
@@ -51,27 +51,26 @@ def check_config(*, chat):
     except (ValueError, OSError):
         raise SetupError("Check AURA_NEO4J_URI, AURA_NEO4J_PASSWORD and TLS configuration.") from None
     try:
-        if not os.environ.get("CPKG_POSTGRES_DSN", "").strip():
-            raise ValueError
-        conninfo_to_dict(os.environ["CPKG_POSTGRES_DSN"])
-    except Exception:
-        raise SetupError("Supply a valid CPKG_POSTGRES_DSN for Neon.") from None
-    if chat:
-        from app.llm_provider import ProviderError, generation_models
-        from app.openrouter import configured_int
+        for name in SERVICE_URLS:
+            service_url(name)
+        internal_key()
+    except BusinessDataError as exc:
+        raise SetupError(str(exc)) from None
+    from app.llm_provider import ProviderError, generation_models
+    from app.openrouter import configured_int
 
-        if len(os.environ.get("CHATBOT_INTERNAL_SECRET", "")) < 32:
-            raise SetupError("CHATBOT_INTERNAL_SECRET must contain at least 32 characters.")
-        if os.environ.get("INTENT_MODE", "hybrid") not in {"hybrid", "rule", "llm"}:
-            raise SetupError("Check INTENT_MODE.")
-        try:
-            generation_models()
-        except ProviderError:
-            raise SetupError("Check CHAT_LLM_PROVIDER and its configured credential and model IDs.") from None
-        try:
-            return configured_int("CHATBOT_PORT", 8019, 1, 65535)
-        except ProviderError:
-            raise SetupError("Check CHATBOT_PORT.") from None
+    if len(os.environ.get("CHATBOT_INTERNAL_SECRET", "")) < 32:
+        raise SetupError("CHATBOT_INTERNAL_SECRET must contain at least 32 characters.")
+    if os.environ.get("INTENT_MODE", "hybrid") not in {"hybrid", "rule", "llm"}:
+        raise SetupError("Check INTENT_MODE.")
+    try:
+        generation_models()
+    except ProviderError:
+        raise SetupError("Check CHAT_LLM_PROVIDER and its configured credential and model IDs.") from None
+    try:
+        return configured_int("CHATBOT_PORT", 8019, 1, 65535)
+    except ProviderError:
+        raise SetupError("Check CHATBOT_PORT.") from None
 
 
 def prepare(*, offline):
@@ -80,11 +79,9 @@ def prepare(*, offline):
     import torch
 
     from app.embedding import get_encoder
-    from pipelines.product_graph.worker import Config
     from pipelines.vector_index.domain import current_release, expected_chunks, require_active
 
-    check_config(chat=True)
-    Config.from_env()
+    check_config()
     if torch.__version__ != "2.15.0+cpu" or torch.version.cuda or torch.version.hip:
         raise SetupError("Install the PyTorch 2.15.0 CPU wheel with setup.ps1.")
     published = read_json(VECTOR_MANIFEST)
@@ -120,19 +117,14 @@ def prepare(*, offline):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=("prepare", "port", "worker-config"))
+    parser.add_argument("action", choices=("prepare", "port"))
     parser.add_argument("--offline", action="store_true")
     args = parser.parse_args()
     try:
         if args.action == "prepare":
             prepare(offline=args.offline)
-        elif args.action == "port":
-            print(check_config(chat=True))
         else:
-            from pipelines.product_graph.worker import Config
-
-            check_config(chat=False)
-            Config.from_env()
+            print(check_config())
     except SetupError as error:
         print(error, file=sys.stderr)
         return 1

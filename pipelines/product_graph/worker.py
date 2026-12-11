@@ -1,6 +1,5 @@
-"""Process catalog and store policy Outbox events in one polling process."""
+"""Legacy Outbox adapter and replay-safe graph projection for future event delivery."""
 
-import argparse
 from collections import Counter
 from contextlib import ExitStack
 from dataclasses import dataclass
@@ -8,22 +7,18 @@ import json
 import logging
 import os
 import re
-import signal
-from threading import Event
 
 from neo4j.exceptions import DriverError, Neo4jError
 import psycopg
 from psycopg.rows import dict_row
 
-from pipelines.database_config import load_database_env
-from app.embedding import EmbeddingReleaseError, get_encoder
+from app.embedding import EmbeddingReleaseError
 from pipelines.vector_index import policy
 
 from . import outbox
 from .catalog import read_aggregate
 from .neo4j_io import ensure_constraint, neo4j_session, reconcile, update_product, verify_domain, verify_projection
-from .projection import NAMESPACE, load_domain, node_key, project
-from .run import DOMAIN_VERSION, PROJECT
+from .projection import NAMESPACE, node_key, project
 
 
 LOG = logging.getLogger("catalog_outbox")
@@ -210,42 +205,5 @@ class Worker:
             self.stop.wait(self.config.poll_seconds)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--once", action="store_true", help="drain ready events and exit")
-    parser.add_argument("--scope", choices=("product", "policy", "all"), default="all")
-    parser.add_argument("--no-auth", action="store_true", help="allow unauthenticated Neo4j on loopback")
-    args = parser.parse_args()
-    load_database_env()
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    logging.getLogger("neo4j.notifications").setLevel(logging.WARNING)
-    if os.environ.get("OUTBOX_WORKER_ENABLED", "false").lower() != "true":
-        LOG.info("Catalog Outbox Worker disabled")
-        return 0
-    dsn = os.environ.get("CPKG_POSTGRES_DSN")
-    if not dsn:
-        raise ValueError("CPKG_POSTGRES_DSN is required")
-    scopes = tuple(outbox.EVENTS) if args.scope == "all" else (args.scope,)
-    domain = (load_domain(PROJECT / "data/releases", os.environ.get("CPKG_DOMAIN_VERSION", DOMAIN_VERSION))
-              if "product" in scopes else None)
-    stop = Event()
-    for sig in (signal.SIGINT, signal.SIGTERM):
-        signal.signal(sig, lambda *_: stop.set())
-    worker = Worker(dsn, domain, Config.from_env(), stop, no_auth=args.no_auth,
-                    scopes=scopes, encoder=get_encoder() if "policy" in scopes else None)
-    if args.once:
-        report = worker.drain()
-        print(json.dumps(report))
-        return int(any(report.get(key) for key in ("pending", "dead", "lost_lease", "blocked")))
-    worker.run()
-    return 0
-
-
 if __name__ == "__main__":
-    try:
-        raise SystemExit(main())
-    except psycopg.Error as exc:
-        raise SystemExit(safe_error(exc)) from None
-    except ValueError as exc:
-        # Configuration and release validation messages contain only field names.
-        raise SystemExit(str(exc)) from None
+    raise SystemExit("Legacy PostgreSQL Outbox worker is disabled. Projection delivery will be configured with RabbitMQ.")

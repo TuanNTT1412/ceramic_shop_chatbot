@@ -4,6 +4,8 @@ from copy import deepcopy
 from datetime import date
 import re
 
+from pipelines.commerce import lookup_variants
+
 from .privacy import redact
 from .query_analysis import LIMIT, MONEY, birth, fold, words
 
@@ -208,7 +210,7 @@ def live_target(catalog, target):
     return (product, variant) if product and variant else None
 
 
-def apply_turn(conn, catalog, analysis, plan):
+def apply_turn(catalog, analysis, plan):
     targets = plan.get("targets") or ([plan["target"]] if plan.get("target") else [])
     if targets:
         pairs = [live_target(catalog, target) for target in targets]
@@ -275,8 +277,9 @@ def apply_turn(conn, catalog, analysis, plan):
         reference = live_target(catalog, plan["anchor"])
         price = None
         if reference:
-            price = conn.execute('SELECT price FROM public."ProductVariant" WHERE id=%s AND "productId"=%s',
-                                 (reference[1]["id"], reference[0]["id"])).fetchone()
+            variant = lookup_variants([reference[1]["id"]]).get(reference[1]["id"])
+            if variant and variant["productId"] == reference[0]["id"] and variant["product"]["isActive"]:
+                price = variant
         if price is None:
             analysis["clarificationReasons"].append("Biến thể dùng để so giá không còn khả dụng. Bạn muốn dùng mức giá nào?")
         else:

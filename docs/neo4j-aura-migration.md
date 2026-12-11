@@ -23,17 +23,10 @@ Khi chọn Aura, tiến trình Python tự nạp CA bundle của `certifi` nếu
 
    Dữ liệu được chép trong một transaction. Chạy lại trên cùng snapshot chỉ bổ sung những mục còn thiếu. Nếu Aura có ID trùng nhưng dữ liệu khác, script dừng. Hai lookup index có sẵn trên Aura được đối chiếu theo loại node/relationship vì tên tự sinh có thể khác. Schema được tạo trước transaction dữ liệu nên có thể còn lại nếu một lần chép bị lỗi.
 
-4. Khi `verify` in `"verified":true` và `"vectorIndexes":"ONLINE"`, đặt `NEO4J_TARGET=aura` trong `.env`. Khởi động lại FastAPI, rồi bật lại Worker nếu trước đó đang chạy. Cả hai đọc cùng cấu hình Neo4j.
+4. Khi `verify` in `"verified":true` và `"vectorIndexes":"ONLINE"`, đặt `NEO4J_TARGET=aura` trong `.env` và khởi động lại FastAPI. Worker polling PostgreSQL cũ đã bị vô hiệu hóa.
 
    ```powershell
    .\.venv-embedding\Scripts\python.exe -m app.api
    ```
 
-   Trong terminal khác:
-
-   ```powershell
-   $env:OUTBOX_WORKER_ENABLED = 'true'
-   .\.venv-embedding\Scripts\python.exe -m pipelines.product_graph.worker --scope all
-   ```
-
-   Nếu cần quay lại local **trước khi Worker ghi lên Aura**, đặt `NEO4J_TARGET=local` và khởi động lại các tiến trình. Sau khi Worker đã đồng bộ sự kiện lên Aura, cần đối chiếu phiên bản trước khi dùng local trở lại.
+   Nếu cần quay lại local trước khi có ghi mới trên Aura, đặt `NEO4J_TARGET=local` và khởi động lại FastAPI. Nếu Aura đã nhận ghi mới, cần đối chiếu phiên bản trước khi dùng lại local.

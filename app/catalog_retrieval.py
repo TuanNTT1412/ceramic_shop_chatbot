@@ -1,32 +1,16 @@
-"""Match catalog candidates against the current PostgreSQL snapshot."""
+"""Match graph candidates against live Catalog and Order data."""
 
 from collections import defaultdict
 from urllib.parse import quote
 
 from neo4j.exceptions import DriverError, Neo4jError
 
+from pipelines.commerce import catalog_offers, confirmed_inventory
+
 from pipelines.product_graph.neo4j_io import neo4j_session
 from pipelines.product_graph.queries import candidates, evidence
 
 from .query_analysis import LIMIT, fold, phrase, words
-
-OFFERS = """
-SELECT p.id AS "productId", v.id AS "variantId", p.name AS "productName",
-       v."variantName", p.description, c.id AS "categoryId", c.name AS category,
-       v.price, v."stockQuantity", image."imageUrl", p."widthCm", p."heightCm", p."depthCm"
-FROM public."Product" p JOIN public."Category" c ON c.id=p."categoryId"
-JOIN public."ProductVariant" v ON v."productId"=p.id
-LEFT JOIN LATERAL (
-    SELECT "imageUrl" FROM public."VariantImage" WHERE "variantId"=v.id
-    ORDER BY "isPrimary" DESC, "displayOrder", id LIMIT 1
-) image ON true
-WHERE p."isActive" AND v.price BETWEEN %s AND %s
-  AND (%s::int IS NULL OR v."stockQuantity" >= %s::int)
-  AND (%s::text IS DISTINCT FROM 'out_of_stock' OR v."stockQuantity"=0)
-ORDER BY v.price, p.id, v.id
-"""
-
-
 
 def filters(analysis):
     terms = analysis["productFilters"]
@@ -34,7 +18,7 @@ def filters(analysis):
             for scope in ("PRODUCT", "VARIANT")}
 
 
-def search_products(conn, catalog, analysis, palette=(), limit=5):
+def search_products(catalog, analysis, palette=(), limit=5):
     mandatory = filters(analysis)
     expected = {(r["kind"], r["id"]) for r in analysis["productFilters"]}
     categories = {identifier for kind, identifier in expected if kind == "category"}
@@ -77,8 +61,8 @@ def search_products(conn, catalog, analysis, palette=(), limit=5):
     at_least = max(1, analysis.get("quantity") or 0) if availability == "in_stock" or analysis.get("quantity") else None
     if lo > hi or (at_least is not None and availability == "out_of_stock"):
         return [], status
-    rows = []
-    for item in conn.execute(OFFERS, (lo, hi, at_least, at_least, availability)):
+    matched = []
+    for item in catalog_offers(catalog, lo, hi):
         pid, vid = item["productId"], item["variantId"]
         if analysis["compare"]:
             if (product_ids or variant_ids) and pid not in product_ids and vid not in variant_ids:
@@ -100,8 +84,7 @@ def search_products(conn, catalog, analysis, palette=(), limit=5):
                                     key=lambda a: (a["scope"], a["type"], a["code"]))
         item["url"] = "/products/" + quote(pid, safe="")
         item["currency"] = "VND"
-        item["inStock"] = item["stockQuantity"] > 0
-        item["verifiedBy"] = "postgresql"
+        item["verifiedBy"] = "catalog_order"
         item["productKgCandidate"] = (pid, vid) in kg_ids
         constraints = soft.intersection(attributes) | palette_attrs.intersection(attributes)
         if analysis.get("giftAdvice") and not family and not expected and not any(
@@ -110,7 +93,16 @@ def search_products(conn, catalog, analysis, palette=(), limit=5):
         if item["description"] and len(item["description"]) > 800:
             item["description"] = item["description"][:800]
             item["descriptionExcerpt"] = True
-        rows.append(((-len(constraints), not item["inStock"], item["price"], pid, vid), item))
+        matched.append((item, len(constraints)))
+    quantities = confirmed_inventory(item["variantId"] for item, _ in matched)
+    rows = []
+    for item, constraint_count in matched:
+        stock = quantities[item["variantId"]]
+        if (at_least is not None and stock < at_least) or (availability == "out_of_stock" and stock != 0):
+            continue
+        item["stockQuantity"] = stock
+        item["inStock"] = stock > 0
+        rows.append(((-constraint_count, not item["inStock"], item["price"], item["productId"], item["variantId"]), item))
     ordered = [row for _, row in sorted(rows, key=lambda x: x[0])]
     if analysis["compare"]:
         result = []
