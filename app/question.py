@@ -19,6 +19,7 @@ from .embedding_text import policy_sections
 from .intent_llm import IntentUnavailable, classify
 from .knowledge_retrieval import (LexicalIndex, domain_lexical, evidence_row, feng_shui, fuse,
                                   related_claims)
+from .llm_provider import ProviderError, provider
 from .query_analysis import GREETING, analyze_question, birth, fold
 from .retrieval import current_policies, search_domain_chunks, search_policy_chunks
 
@@ -177,6 +178,17 @@ def build_context(question, *, mode=None, conversation=None):
             proposal = classify(question, intent_context({} if turn.get("reset") else state))
         except IntentUnavailable as exc:
             proposal = exc
+        except ProviderError as exc:
+            if (mode != "hybrid" or exc.reason not in {"invalid_output", "provider_unavailable"}
+                    or provider() != "google"):
+                raise
+            # Use only the explicit question here so prior turns cannot
+            # supply a missing policy topic when Gemini fails.
+            rule = analyze_question(question, kg, mode="rule")
+            if (rule["intents"] != ["policy"] or rule["needsClarification"]
+                    or len(rule["policyCodes"]) != 1):
+                raise
+            proposal = IntentUnavailable(exc.reason)
 
     def classify_once(_):
         if isinstance(proposal, IntentUnavailable):

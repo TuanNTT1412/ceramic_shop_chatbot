@@ -26,7 +26,20 @@ Khởi động Catalog, Order và Policy từ repository Microservices. Chạy F
 .\scripts\start-chatbot.ps1
 ```
 
-FastAPI dùng cổng 8019 mặc định hoặc `CHATBOT_PORT` đã cấu hình. Kết nối Aura dùng TLS và CA bundle của certifi qua cấu hình sẵn có. Nhấn **Ctrl+C** để dừng FastAPI. Worker polling PostgreSQL cũ đã bị vô hiệu hóa trong script và CLI. Logic projection và checkpoint được giữ cho giai đoạn RabbitMQ. Từ khi tắt worker, Product KG và Policy Vector Index không tự cập nhật theo sự kiện mới. Runtime vẫn kiểm tra dữ liệu sản phẩm và chính sách công bố qua HTTP.
+FastAPI dùng cổng 8019 mặc định hoặc `CHATBOT_PORT` đã cấu hình. Kết nối Aura dùng TLS và CA bundle của certifi qua cấu hình sẵn có. Nhấn **Ctrl+C** để dừng FastAPI. Consumer RabbitMQ chạy độc lập với FastAPI và dùng lại projection cùng checkpoint hiện có. Adapter polling PostgreSQL Monolith đã được gỡ.
+
+### Chạy consumer projection
+
+Trong môi trường local cô lập, cài dependencies từ `requirements.txt` bằng Python của `.venv-embedding`. Dùng vhost RabbitMQ 4.x chuyên biệt, cấu hình `PROJECTION_RABBITMQ_URL`, `CATALOG_SERVICE_URL`, `POLICY_SERVICE_URL`, `INTERNAL_SERVICE_KEY` và cấu hình Neo4j thử nghiệm. Neo4j cần có sẵn Domain KG đúng release và Policy Vector Index tương thích với embedding đang dùng. Sau khi HTTP Catalog và Policy sẵn sàng, chạy hai lệnh ở hai terminal:
+
+```powershell
+.\.venv-embedding\Scripts\python.exe -m pipelines.projection_consumer product-kg
+.\.venv-embedding\Scripts\python.exe -m pipelines.projection_consumer policy-vector
+```
+
+Thêm `--declare-only` nếu chỉ cần tạo queue, retry queue và DLQ mà không kết nối Neo4j. Consumer dùng các quorum queue với at-least-once dead lettering. Mỗi queue chính có một consumer hoạt động và prefetch 1. Lỗi tạm thời được thử lại sau 5, 30 và 120 giây, rồi chuyển DLQ. Projection và checkpoint cùng commit trước khi ACK. Khi cắt chuyển, thực hiện đối soát backlog và checkpoint theo README của `ceramic_shop`, sau đó bật publisher Catalog và Policy. Dừng bằng **Ctrl+C**. Lượt chưa ACK có thể được broker giao lại.
+
+Chạy `python -m unittest discover -s tests -p test_projection_consumer.py`. Đặt `PROJECTION_TEST_RABBITMQ_URL` trỏ tới vhost `ceramic_projection_test` trên loopback để kiểm thử vận chuyển bằng broker thật và projection giả lập. Đặt `PROJECTION_TEST_NEO4J_URI=bolt://127.0.0.1:18687` với instance thử nghiệm để kiểm tra khóa, phát lại và version bằng Neo4j thật. Các ca dùng queue hoặc namespace riêng và tự dọn fixture.
 
 Nếu dùng giao diện web của hệ thống, cấu hình backend Node kết nối đúng FastAPI bằng `CHATBOT_SERVICE_URL` và cùng `CHATBOT_INTERNAL_SECRET`. Bộ cài chatbot sử dụng release và index vector hiện có, nên quy trình vận hành trên máy mới chỉ cần các bước ở mục này. Các quy trình dựng lại dữ liệu bên dưới dành cho phát triển và tái tạo.
 
@@ -75,7 +88,7 @@ GTE multilingual-base tạo vector 768 chiều cho KB và nội dung chính sác
 
 ## Hybrid Intent Recognition và Hybrid Retrieval
 
-`app.question.build_context()` phân tích câu hỏi tiếng Việt và trả context có dẫn chứng từ KB, Neo4j và dữ liệu nghiệp vụ hiện hành. Runtime và các pipeline dựng, kiểm chứng Product KG và Policy Vector Index đọc dữ liệu qua Internal HTTP API của Catalog, Order và Policy. Các luồng này không cần kết nối trực tiếp PostgreSQL Monolith. Worker polling Outbox cũ đã bị vô hiệu hóa và chờ tích hợp RabbitMQ. [Thiết kế và cách gọi](docs/hybrid-retrieval.md)
+`app.question.build_context()` phân tích câu hỏi tiếng Việt và trả context có dẫn chứng từ KB, Neo4j và dữ liệu nghiệp vụ hiện hành. Runtime và các pipeline dựng, kiểm chứng Product KG và Policy Vector Index đọc dữ liệu qua Internal HTTP API của Catalog, Order và Policy. Consumer nhận sự kiện projection qua RabbitMQ và đọc snapshot qua HTTP. [Thiết kế và cách gọi](docs/hybrid-retrieval.md)
 
 ## Lõi chatbot nhiều lượt
 

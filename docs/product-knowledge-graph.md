@@ -64,7 +64,7 @@ Báo cáo lần import đầu từ Monolith nằm trong [verification.json](../a
 
 ## Transactional Outbox Worker trước khi chuyển sang Microservices
 
-CLI và script khởi động polling PostgreSQL đã được vô hiệu hóa. Mô tả dưới đây ghi lại cơ chế cũ. Logic projection và checkpoint được giữ để tích hợp với RabbitMQ.
+Mô tả dưới đây ghi lại cơ chế lịch sử trước khi chuyển sang RabbitMQ. Adapter polling PostgreSQL, CLI và script khởi động cũ đã được gỡ. Luồng hiện hành nhận sự kiện Catalog qua RabbitMQ, đọc snapshot qua Internal HTTP API và dùng lại logic projection cùng checkpoint `CPKGSync`. [Cách khởi động và kiểm thử](../README.md#chạy-consumer-projection)
 
 | Thành phần | Trách nhiệm |
 | --- | --- |

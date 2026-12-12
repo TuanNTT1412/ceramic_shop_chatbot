@@ -5,31 +5,13 @@ from urllib.parse import quote
 
 from app.embedding import EmbeddingReleaseError, VECTOR
 from app.embedding_text import embedding_text, policy_sections, split_piece
-from pipelines.product_graph import outbox
 from pipelines.product_graph.projection import require
 
 from .domain import STATE_KEY, domain_state, require_active, require_build
 from .neo4j_io import index_ready, lock_state, reusable, specs, write_vectors
 
 POLICY_SECTION_MAX_BYTES = 8000
-
-def published(conn, policy_id=None):
-    where = 'WHERE "isActive" AND content IS NOT NULL AND "publishedAt" IS NOT NULL'
-    params = ()
-    if policy_id is not None:
-        where += " AND id = %s"
-        params = (policy_id,)
-    rows = conn.execute(f"""
-        SELECT id AS "policyId", code, title, content, "publishedAt"
-        FROM public."StorePolicy" {where} ORDER BY code
-    """, params).fetchall()
-    for row in rows:
-        value = row["publishedAt"]
-        row["publishedAt"] = value.isoformat(timespec="milliseconds")
-        if value.tzinfo is None:
-            row["publishedAt"] += "Z"
-    return rows
-
+POLICY_EVENTS = {"STORE_POLICY_PUBLISHED", "STORE_POLICY_WITHDRAWN"}
 
 def chunk_rows(policies, encoder):
     rows = {}
@@ -72,10 +54,10 @@ def stored_policy_chunks(tx, policy_id=None):
 
 def event_target(event):
     payload = event["payload"]
-    require(isinstance(payload, dict) and payload.get("schemaVersion") == 1
+    require(isinstance(payload, dict) and type(payload.get("schemaVersion")) is int and payload["schemaVersion"] == 1
             and isinstance(event["aggregateId"], str) and bool(event["aggregateId"])
             and payload.get("policyId") == event["aggregateId"] and isinstance(payload.get("code"), str)
-            and event["eventType"] in outbox.EVENTS["policy"][1], "Invalid store policy event payload")
+            and event["eventType"] in POLICY_EVENTS, "Invalid store policy event payload")
     return event["aggregateId"]
 
 
@@ -95,8 +77,7 @@ def prepare(tx, policy_id, desired, profile):
     return stored, changed
 
 
-def project_publication(tx, policy_id, encoder, read_snapshot, *, build_token=None,
-                        renew=None, owned=None):
+def project_publication(tx, policy_id, encoder, read_snapshot, *, build_token=None, min_version=None):
     release = lock_state(tx, STATE_KEY)
     if build_token is None:
         require_active(release, encoder.profile)
@@ -104,10 +85,13 @@ def project_publication(tx, policy_id, encoder, read_snapshot, *, build_token=No
         require_build(release, build_token)
     key = "policy/" + policy_id
     state = lock_state(tx, key)
-    snapshot = read_snapshot(policy_id)
-    if snapshot is None:
-        return {"outcome": "lost_lease"}
-    policies, version = snapshot
+    if state.get("source") not in (None, "policy"):
+        raise ValueError("Policy checkpoint source mismatch")
+    if min_version is not None and state.get("version", -1) >= min_version:
+        return {"outcome": "already_applied"}
+    policies, version = read_snapshot(policy_id)
+    if min_version is not None and version < min_version:
+        raise ValueError("Policy snapshot is behind the event")
     if state.get("version", -1) > version:
         raise ValueError("Store policy projection is ahead of the source")
     desired = chunk_rows(policies, encoder)
@@ -115,12 +99,8 @@ def project_publication(tx, policy_id, encoder, read_snapshot, *, build_token=No
     to_encode = [text for _, text, existing in changed if existing is None]
     encoded = []
     for start in range(0, len(to_encode), encoder.batch_size):
-        if renew is not None and not renew():
-            return {"outcome": "lost_lease"}
         encoded.extend(encoder.embed_documents(to_encode[start:start + encoder.batch_size]))
     vectors = iter(encoded)
-    if owned is not None and not owned():
-        return {"outcome": "lost_lease"}
     obsolete = list(stored.keys() - desired.keys())
     if obsolete:
         tx.run("MATCH (n:PolicyChunk {policyId:$id}) WHERE n.chunkId IN $keys DELETE n",
@@ -137,43 +117,13 @@ def project_publication(tx, policy_id, encoder, read_snapshot, *, build_token=No
     result = stored_policy_chunks(tx, policy_id)
     require(result.keys() == desired.keys() and all(reusable(result[k], p) for k, (p, _) in desired.items()),
             "Policy vector contents differ from the source")
-    tx.run("MATCH (s:VectorState {key:$key}) SET s.version=$version",
+    tx.run("MATCH (s:VectorState {key:$key}) SET s.version=$version, s.source='policy'",
            key=key, version=version).consume()
     return {"outcome": "applied" if changed or obsolete else "already_applied",
             "encoded": len(to_encode), "written": len(changed), "deleted": len(obsolete)}
-
-
-def reconcile(tx, conn, policy_id, encoder, event, lease_seconds):
-    """Legacy SQL adapter retained for isolated worker tests."""
-    def read_snapshot(ident):
-        with conn.transaction():
-            conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
-            if not outbox.owned(conn, event):
-                return None
-            policies = published(conn, ident)
-            version = conn.execute("""
-                SELECT coalesce(max("aggregateVersion"), 0) AS version FROM public."OutboxEvent"
-                WHERE "aggregateType" = 'STORE_POLICY' AND "aggregateId" = %s
-            """, (ident,)).fetchone()["version"]
-            require(version >= event["aggregateVersion"] and
-                    (not policies or event["payload"]["code"] == policies[0]["code"]),
-                    "Store policy event does not match PostgreSQL")
-            return policies, version
-
-    return project_publication(
-        tx, policy_id, encoder, read_snapshot,
-        renew=lambda: outbox.renew(conn, event, lease_seconds),
-        owned=lambda: outbox.owned(conn, event),
-    )
 
 
 def worker_ready(tx, profile):
     require_active(domain_state(tx), profile)
     if not index_ready(tx, specs()[1], profile.dimension):
         raise EmbeddingReleaseError("Policy vector index is unavailable")
-
-
-def sync_event(session, conn, event, encoder, lease_seconds):
-    policy_id = event_target(event)
-    session.execute_read(worker_ready, encoder.profile)
-    return session.execute_write(reconcile, conn, policy_id, encoder, event, lease_seconds)["outcome"]

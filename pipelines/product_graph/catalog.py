@@ -1,57 +1,8 @@
-"""Catalog verification and legacy aggregate reads for projection tests."""
+"""Verify Product KG candidates against business data."""
 
 from collections import defaultdict
 
 from pipelines.commerce import catalog_offers, confirmed_inventory
-
-
-TABLES = {
-    "categories": 'SELECT id, name FROM public."Category"',
-    "products": 'SELECT id, name, "categoryId", "isActive" FROM public."Product"',
-    "variants": 'SELECT id, "productId", "variantName" FROM public."ProductVariant"',
-    "types": 'SELECT id, code, "displayName", scope, cardinality FROM public."AttributeType"',
-    "values": '''SELECT id, "attributeTypeId", code, "displayName", scope, cardinality,
-                        aliases, "isActive", "domainEntityId", "domainKgVersion"
-                 FROM public."AttributeValue"''',
-    "product_assignments": '''SELECT "productId" AS "ownerId", "attributeTypeId",
-                                     "attributeValueId", scope, cardinality
-                              FROM public."ProductAttributeAssignment"''',
-    "variant_assignments": '''SELECT "variantId" AS "ownerId", "attributeTypeId",
-                                     "attributeValueId", scope, cardinality
-                              FROM public."VariantAttributeAssignment"''',
-}
-
-
-def read_aggregate(conn, kind, ident):
-    """Read one Product or one shared catalog record and its projection dependencies."""
-    if kind == "product":
-        predicates = {
-            "products": "id = %s",
-            "categories": 'id IN (SELECT "categoryId" FROM products)',
-            "variants": '"productId" IN (SELECT id FROM products)',
-            "product_assignments": '"ownerId" IN (SELECT id FROM products)',
-            "variant_assignments": '"ownerId" IN (SELECT id FROM variants)',
-            "values": ('id IN (SELECT "attributeValueId" FROM product_assignments '
-                       'UNION SELECT "attributeValueId" FROM variant_assignments)'),
-            "types": 'id IN (SELECT "attributeTypeId" FROM values_rows)',
-        }
-    elif kind == "category":
-        predicates = {"categories": "id = %s"}
-    elif kind == "attribute-value":
-        predicates = {"values": "id = %s", "types": 'id IN (SELECT "attributeTypeId" FROM values_rows)'}
-    else:
-        raise ValueError("Unsupported catalog aggregate")
-    names = {key: "values_rows" if key == "values" else key for key in predicates}
-    ctes = ", ".join(
-        f"{names[key]} AS (SELECT * FROM ({TABLES[key]}) AS rows WHERE {where})"
-        for key, where in predicates.items()
-    )
-    fields = ", ".join(
-        f"'{key}', COALESCE((SELECT jsonb_agg(to_jsonb(t)) FROM {name} t), '[]'::jsonb)"
-        for key, name in names.items()
-    )
-    found = conn.execute(f"WITH {ctes} SELECT jsonb_build_object({fields}) AS catalog", (ident,)).fetchone()["catalog"]
-    return {key: found.get(key, []) for key in TABLES}
 
 
 def customer_offers(catalog, pairs, product_filters=(), variant_filters=(), *,

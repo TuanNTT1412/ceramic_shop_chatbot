@@ -69,6 +69,33 @@ def catalog_snapshot():
     return data
 
 
+def projection_version(value):
+    if (not isinstance(value, str) or not 1 <= len(value) <= 19 or
+            not value.isascii() or not value.isdecimal() or int(value) > 2**63 - 1):
+        raise BusinessDataError("Service returned an invalid projection version")
+    return int(value)
+
+
+def catalog_projection_snapshot(kind, ident):
+    path = "/internal/chat/catalog-snapshot/" + quote(kind, safe="") + "/" + quote(ident, safe="")
+    data = request("CATALOG_SERVICE_URL", path)
+    root = {"product": "products", "category": "categories", "attribute-value": "values"}[kind]
+    if (not isinstance(data, dict) or data.get("kind") != kind or data.get("id") != ident or
+            type(data.get("deleted")) is not bool):
+        raise BusinessDataError("Catalog returned a different or invalid projection aggregate")
+    catalog = data.get("catalog")
+    if not isinstance(catalog, dict) or any(not isinstance(catalog.get(key), list) for key in CATALOG_KEYS):
+        raise BusinessDataError("Catalog returned an invalid projection snapshot")
+    version = projection_version(data.get("version"))
+    roots = catalog[root]
+    if data["deleted"]:
+        if version < 1 or any(catalog[key] for key in CATALOG_KEYS):
+            raise BusinessDataError("Catalog returned an invalid deletion snapshot")
+    elif len(roots) != 1 or not isinstance(roots[0], dict) or roots[0].get("id") != ident:
+        raise BusinessDataError("Catalog did not confirm the projection aggregate or its deletion")
+    return catalog, version
+
+
 def lookup_variants(variant_ids):
     ids = list(dict.fromkeys(variant_ids))
     result = {}
@@ -144,11 +171,9 @@ def published_policies():
 
 def policy_snapshot(policy_id):
     data = request("POLICY_SERVICE_URL", "/internal/chat/policies/" + quote(policy_id, safe=""))
-    if (not isinstance(data, dict) or "publication" not in data or
-            not isinstance(data.get("version"), str) or not data["version"].isascii() or
-            not data["version"].isdecimal()):
+    if not isinstance(data, dict) or "publication" not in data:
         raise BusinessDataError("Policy returned an invalid projection snapshot")
     row = data["publication"]
     if row is not None and validate_publication(row)["policyId"] != policy_id:
         raise BusinessDataError("Policy returned a different aggregate")
-    return ([] if row is None else [row], int(data["version"]))
+    return ([] if row is None else [row], projection_version(data.get("version")))

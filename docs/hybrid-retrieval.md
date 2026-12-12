@@ -20,7 +20,7 @@ Kết quả Product KG được đối chiếu với snapshot Catalog, bao gồm
 
 Policy lexical đọc nội dung đang công bố qua Internal HTTP API của Policy. Dense dùng index chính sách và tìm trên nội dung công bố hiện tại bằng cùng encoder khi index thiếu hoặc chưa khớp. Code giới hạn theo mã chính sách được hỏi và kiểm tra lại snapshot trước khi trả dẫn chứng. Khi thiếu bản công bố, context nêu trạng thái và hướng dẫn liên hệ cửa hàng.
 
-Các pipeline dựng và kiểm chứng Product KG và Policy Vector Index cũng đọc dữ liệu nghiệp vụ qua Internal HTTP API của Catalog, Order và Policy. Runtime và các pipeline này không cần kết nối trực tiếp PostgreSQL Monolith. Worker polling Outbox cũ đang vô hiệu hóa và chờ RabbitMQ. Trong thời gian này, thay đổi mới chưa tự đồng bộ vào Product KG và Policy Vector Index.
+Các pipeline dựng và kiểm chứng Product KG và Policy Vector Index đọc dữ liệu nghiệp vụ qua Internal HTTP API của Catalog, Order và Policy. Khi consumer projection chạy, nó nhận sự kiện Catalog hoặc Policy qua RabbitMQ, lấy snapshot có version qua Internal HTTP API, rồi cập nhật Neo4j cùng checkpoint trước khi ACK. Luồng truy xuất trực tuyến tiếp tục dùng các API nghiệp vụ hiện tại.
 
 ~~~powershell
 @'
