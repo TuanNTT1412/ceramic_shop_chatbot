@@ -1,7 +1,6 @@
 # Local configuration and environments
 .env
 .env.*
-!.env.example
 .envrc
 secrets/
 credentials.json

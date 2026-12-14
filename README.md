@@ -4,7 +4,7 @@ Dự án khởi tạo cho chatbot tư vấn bán gốm sứ. Bản tham khảo n
 
 ## Cài đặt trên Windows
 
-Cần Git, Python **3.14 x64** và PowerShell. Clone repository chatbot vào thư mục tự chọn. Dùng `.env.example` để đối chiếu các biến cần có trong `.env` ở gốc repository. Các gói KB và Domain KG được đọc từ `data/releases/`, còn Neo4j Aura cung cấp graph và hai index vector đã xây sẵn.
+Cần Git, Python **3.14 x64** và PowerShell. Nhận tệp cấu hình chatbot của môi trường cần chạy từ người quản lý dự án và đặt tại `ceramic_shop_chatbot/.env` sau khi clone. Từ gốc repo, `scripts/setup.ps1` và `scripts/start-chatbot.ps1` tự đọc tệp này. Các gói KB và Domain KG được đọc từ `data/releases/`, còn Neo4j Aura cung cấp graph và hai index vector đã xây sẵn cho môi trường triển khai.
 
 ```powershell
 # Thay URL_REPOSITORY_CHATBOT bằng URL repository bạn được cấp.
@@ -30,7 +30,7 @@ FastAPI dùng cổng 8019 mặc định hoặc `CHATBOT_PORT` đã cấu hình. 
 
 ### Chạy consumer projection
 
-Trong môi trường local cô lập, cài dependencies từ `requirements.txt` bằng Python của `.venv-embedding`. Dùng vhost RabbitMQ 4.x chuyên biệt, cấu hình `PROJECTION_RABBITMQ_URL`, `CATALOG_SERVICE_URL`, `POLICY_SERVICE_URL`, `INTERNAL_SERVICE_KEY` và cấu hình Neo4j thử nghiệm. Neo4j cần có sẵn Domain KG đúng release và Policy Vector Index tương thích với embedding đang dùng. Sau khi HTTP Catalog và Policy sẵn sàng, chạy hai lệnh ở hai terminal:
+Trong môi trường local cô lập, cài dependencies từ `requirements.txt` bằng Python của `.venv-embedding`. Hai lệnh consumer tự đọc `.env` ở gốc repo. Dùng tệp thử được cấp cho checkout dành riêng cho fixture, hoặc đặt biến môi trường thử theo phiên PowerShell để ưu tiên chúng hơn tệp hiện có. Dùng vhost RabbitMQ 4.x chuyên biệt, cấu hình `PROJECTION_RABBITMQ_URL`, `CATALOG_SERVICE_URL`, `POLICY_SERVICE_URL`, `INTERNAL_SERVICE_KEY` và kết nối Neo4j thử nghiệm. Neo4j cần có sẵn Domain KG đúng release và Policy Vector Index tương thích với embedding đang dùng. Sau khi HTTP Catalog và Policy sẵn sàng, chạy hai lệnh ở hai terminal từ gốc repo:
 
 ```powershell
 .\.venv-embedding\Scripts\python.exe -m pipelines.projection_consumer product-kg
