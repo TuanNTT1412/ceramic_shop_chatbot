@@ -170,10 +170,11 @@ def plan_turn(question, state):
 
     if re.search(FENG_TOPIC, q) and (state.get("birth") or state.get("fengSubject")):
         return question, {"fengReference": True}
+    if search and re.match(r"^(?:(?:toi|minh) muon\s+|cho minh\s+)?(?:tim|mua)\b", q) and not re.search(
+            r"\b(re hon|dat hon)\b", q):
+        return question, {"reset": True}
     if not search or not (FOLLOW.search(q) or SLOT_UPDATE.search(q)
                           or re.match(rf"^(?:duoi|tren|toi da|khong qua)\s+{MONEY}", q)):
-        return question, {}
-    if re.match(r"^(?:toi muon\s+|cho minh\s+)?(?:tim|mua)\b", q) and not re.search(r"\b(re hon|dat hon)\b", q):
         return question, {}
     if re.search(CARE_TOPIC, q) and not re.search(r"\b(tim|mua|con hang|re hon|gia)\b", q):
         return question, {}
@@ -242,6 +243,9 @@ def apply_turn(catalog, analysis, plan):
 
     remove = plan.get("remove")
     analysis["giftAdvice"] |= inherited.get("giftAdvice", False)
+    if analysis["giftAdvice"]:
+        analysis["softPreferences"] += [row for row in current if row.get("type") == "OCCASION"]
+        current = [row for row in current if row.get("type") != "OCCASION"]
     exclusions = {(r["type"], r["code"]): r for r in analysis.get("excluded", [])}
     wanted = {(r["type"], r["code"]) for r in current if r["kind"] == "attribute"}
     for row in inherited.get("excluded", []):
@@ -321,9 +325,9 @@ def next_state(state, question, context, response, history_limit, plan):
         result["purpose"] = demand
         result["intents"] = analysis["intents"]
         result["taskStatus"] = "awaiting_information" if response["status"] == "needs_clarification" else "complete"
-    waiting_for_birth = bool(set(context.get("missingSlots", ())) & BIRTH_FIELDS.keys())
+    preserve_search = bool(set(context.get("missingSlots", ())) & (BIRTH_FIELDS.keys() | {"colorPriority"}))
     if ("product" in analysis.get("intents", ()) and "productFilters" in analysis
-            and (response["status"] != "needs_clarification" or waiting_for_birth)
+            and (response["status"] != "needs_clarification" or preserve_search)
             and not (plan.get("target") or plan.get("targets"))):
         filters = [{k: row[k] for k in ("kind", "id", "name", "scope", "type", "code", "domainId") if k in row}
                    for row in analysis["productFilters"]]

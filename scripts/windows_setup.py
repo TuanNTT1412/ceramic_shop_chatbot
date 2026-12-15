@@ -56,8 +56,7 @@ def check_config():
         internal_key()
     except BusinessDataError as exc:
         raise SetupError(str(exc)) from None
-    from app.llm_provider import ProviderError, generation_models
-    from app.openrouter import configured_int
+    from app.llm_provider import ProviderError, configured_int, generation_models
 
     if len(os.environ.get("CHATBOT_INTERNAL_SECRET", "")) < 32:
         raise SetupError("CHATBOT_INTERNAL_SECRET must contain at least 32 characters.")
@@ -65,8 +64,10 @@ def check_config():
         raise SetupError("Check INTENT_MODE.")
     try:
         generation_models()
-    except ProviderError:
-        raise SetupError("Check CHAT_LLM_PROVIDER and its configured credential and model IDs.") from None
+    except ProviderError as exc:
+        if exc.reason == "invalid_provider":
+            raise SetupError("CHAT_LLM_PROVIDER must be openai.") from None
+        raise SetupError("Check OPENAI_API_KEY and the configured model IDs.") from None
     try:
         return configured_int("CHATBOT_PORT", 8019, 1, 65535)
     except ProviderError:

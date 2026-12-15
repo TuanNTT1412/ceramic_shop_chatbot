@@ -18,6 +18,13 @@ def filters(analysis):
             for scope in ("PRODUCT", "VARIANT")}
 
 
+def catalog_palette(catalog, palette, version):
+    types = {row["id"]: row["code"] for row in catalog["types"]}
+    return {("COLOR", row["code"]) for row in catalog["values"] if row["isActive"]
+            and row["domainEntityId"] in palette and row["domainKgVersion"] == version
+            and types[row["attributeTypeId"]] == "COLOR"}
+
+
 def search_products(catalog, analysis, palette=(), limit=5):
     mandatory = filters(analysis)
     expected = {(r["kind"], r["id"]) for r in analysis["productFilters"]}
@@ -51,9 +58,7 @@ def search_products(catalog, analysis, palette=(), limit=5):
     soft = {(r["type"], r["code"]) for r in analysis["softPreferences"] if r["kind"] == "attribute"}
     excluded = {(r["type"], r["code"]) for r in analysis.get("excluded", [])}
     palette = set(palette)
-    palette_attrs = {(types[v["attributeTypeId"]]["code"], v["code"]) for v in values.values()
-                     if v["domainEntityId"] in palette and v["domainKgVersion"] == analysis.get("kgVersion")
-                     and types[v["attributeTypeId"]]["code"] == "COLOR"}
+    palette_attrs = catalog_palette(catalog, palette, analysis.get("kgVersion"))
     price = analysis["price"]
     lo = price.get("min", 0) + (price.get("minOperator") == ">")
     hi = price.get("max", LIMIT) - (price.get("maxOperator") == "<")

@@ -13,8 +13,7 @@ from pydantic import BaseModel, ConfigDict, StringConstraints, ValidationError
 from pipelines.database_config import load_database_env
 
 from .chat import chat, generation_models
-from .llm_provider import ProviderError, allowed_generation_models
-from .openrouter import configured_int
+from .llm_provider import ProviderError, allowed_generation_models, configured_int
 
 MAX_BODY = 128 * 1024
 

@@ -44,6 +44,7 @@ FAMILIES = {
 GENERIC_CATEGORY = r"\b(binh|lo hoa|am chen|am tra|bo tra|coc|tach|ly|bat|dia|chau cay|tuong)\b"
 GIFT = r"\b(qua tang|lam qua|tan gia|qua bien|tang (?!gia\b|ngan sach\b)\w+)\b"
 ADVICE = r"\b(goi y|tu van|chon|tim|mua|muon|nen (?:dung|tang)|can)\b"
+OCEAN_BLUE_ALIASES = ("Xanh dương", "Xanh lam")
 ELEMENT_CONTEXT = r"\b(?:menh|hanh)\s+(?:(?:kim|moc|thuy|hoa|tho)\s+(?:(?:va|hoac|hay)\s+)?)?$"
 
 
@@ -144,21 +145,31 @@ def resolve(question, domain, catalog):
 
     for key, node in domain.entities.items():
         item = node["properties"]
+        aliases = OCEAN_BLUE_ALIASES if key == "Color:xanh-nuoc-bien" else ()
         add({"kind": "domain", "id": key, "type": item["domainType"], "name": item["name"]},
-            [item["name"], *item["aliases"], key])
+            [item["name"], *item["aliases"], *aliases, key])
     if catalog:
         types = {r["id"]: r for r in catalog["types"]}
         active_products = {r["id"] for r in catalog["products"] if r["isActive"]}
+        ocean_blue = []
         for v in catalog["values"]:
             t = types[v["attributeTypeId"]]
             if v["isActive"]:
                 mapped = domain.entities.get(v["domainEntityId"]) if v["domainKgVersion"] == domain.version else None
                 synonyms = [] if mapped is None else [mapped["properties"]["name"], *mapped["properties"]["aliases"]]
-                add({"kind": "attribute", "id": v["id"], "type": t["code"], "name": v["displayName"],
-                     "scope": t["scope"], "cardinality": t["cardinality"], "code": v["code"],
-                     "domainId": v["domainEntityId"] if v["domainKgVersion"] == domain.version else None},
+                row = {"kind": "attribute", "id": v["id"], "type": t["code"], "name": v["displayName"],
+                       "scope": t["scope"], "cardinality": t["cardinality"], "code": v["code"],
+                       "domainId": v["domainEntityId"] if v["domainKgVersion"] == domain.version else None}
+                add(row,
                     [v["displayName"], *v["aliases"], *synonyms, v["code"].replace("_", " "),
                      f"{t['code']} {v['code']}"])
+                if row["type"] == "COLOR" and (row["code"] == "OCEAN_BLUE" or row["domainId"] == "Color:xanh-nuoc-bien"):
+                    ocean_blue.append(row)
+        for alias in OCEAN_BLUE_ALIASES:
+            if not any(row["kind"] == "attribute" and row["type"] == "COLOR"
+                       for row, _ in lexicon[words(alias)]):
+                for row in ocean_blue:
+                    add(row, [alias])
         for t in types.values():
             add({"kind": "attribute_type", "id": t["id"], "name": t["displayName"], "type": t["code"]},
                 [t["displayName"], t["code"]])
@@ -202,9 +213,9 @@ def resolve(question, domain, catalog):
                 negative = bool(re.search(r"(khong muon|khong lay|ngoai tru|loai tru|tranh|khong phai)\s+(?:\w+\s+){0,2}$", before))
                 chosen.append({**row, "term": term, "start": start, "end": end,
                                "soft": soft, "negative": negative})
-    color_cues = {"COLOR": r"\bmau(?: sac)?\s*$", "GLAZE": r"\b(?:loai )?men\s*$"}
-    attribute_spans = {(row["start"], row["end"]) for row in chosen if row["kind"] == "attribute"
-                       and row["type"] in color_cues
+    color_cues = {"COLOR": r"\bmau(?: sac)?\s*$", "Color": r"\bmau(?: sac)?\s*$", "GLAZE": r"\b(?:loai )?men\s*$"}
+    attribute_spans = {(row["start"], row["end"]) for row in chosen
+                       if row.get("type") in color_cues
                        and re.search(color_cues[row["type"]], normalized[:row["start"]])}
     out = []
     for row in sorted(chosen, key=lambda r: (r["start"], -r["end"], r["kind"])):
@@ -228,6 +239,9 @@ def analyze_question(question, domain, catalog=None, *, mode="hybrid", classifie
     if "ORDER_CANCELLATION" in policies and len(policies) > 1 and not re.search(r"dat hang|huy don", q):
         policies.remove("ORDER_CANCELLATION")
     entities = resolve(question, domain, catalog)
+    normalized = words(question)
+    color_reply = any(r.get("type") == "Color" and normalized[:r["start"]].strip() in {"mau", "mau sac"}
+                      and r["end"] == len(normalized) for r in entities)
     intents = {k for k, regex in ROUTES.items() if re.search(regex, q)}
     if any(e.get("type") in ("CanChi", "NapAm") for e in entities):
         intents.add("feng_shui")
@@ -299,6 +313,9 @@ def analyze_question(question, domain, catalog=None, *, mode="hybrid", classifie
             r"\b(?:gom|su|men|nguyen lieu|ky thuat|bao quan)\b", q):
         intents.discard("knowledge")
 
+    if color_reply:
+        intents.add("product")
+        intents.difference_update({"greeting", "out_of_scope"})
     if followup:
         intents.update(followup.get("intents", ()))
         if followup.get("purpose") in {"care", "product"}:
@@ -353,18 +370,18 @@ def analyze_question(question, domain, catalog=None, *, mode="hybrid", classifie
             errors.append("Vui lòng ghi rõ đơn vị ngân sách bằng đồng, nghìn hoặc triệu.")
         if re.search(r"\b(?:so sanh|khac nhau)\b", q) and catalog_exact and not is_comparison:
             errors.append("Bạn muốn so sánh hai sản phẩm hoặc biến thể nào?")
-        if re.search(r"\b(?:mau|men)\s+xanh\b", q) and not any(
-                r["kind"] == "attribute" and r["type"] in ("COLOR", "GLAZE") and not r["negative"] for r in entities):
-            errors.append("Bạn muốn màu hoặc loại men cụ thể nào?")
         if not named and re.search(r"\b(?:ma san pham|ma binh|ma bien the)\b", q):
             errors.append("Chưa xác định được mã sản phẩm hoặc biến thể. Bạn kiểm tra lại mã giúp tôi.")
         unresolved_colors = [r for r in entities if r.get("type") == "Color" and not r["soft"] and not r["negative"]
-                             and re.search(r"\bmau\s*$", words(question)[:r["start"]])
+                             and re.search(r"\bmau(?: sac)?\s*$", normalized[:r["start"]])
                              and not any(a["kind"] == "attribute" and a["type"] == "COLOR"
                                          and a["start"] <= r["start"] < a["end"] for a in hard)]
-        if unresolved_colors and not named:
-            errors.append("Màu đã nêu chưa khớp với giá trị trong catalog. Vui lòng xác nhận màu cần tìm.")
-        if not followup and not hard and not prices and not available and not gift_advice and not re.search(GENERIC_CATEGORY, q) and "feng_shui" not in intents:
+        if unresolved_colors and not named and catalog is not None:
+            errors.append("Danh mục hiện chưa có bộ lọc cho màu bạn nêu. Bạn có muốn xem màu khác không?")
+        elif re.search(r"\b(?:mau|men)\s+xanh\b", q) and not unresolved_colors and not any(
+                r["kind"] == "attribute" and r["type"] in ("COLOR", "GLAZE") and not r["negative"] for r in entities):
+            errors.append("Bạn muốn màu hoặc loại men cụ thể nào?")
+        if not errors and not followup and not unresolved_colors and not hard and not prices and not available and not gift_advice and not re.search(GENERIC_CATEGORY, q) and "feng_shui" not in intents:
             errors.append("Bạn muốn tìm loại sản phẩm hoặc thuộc tính nào?")
     if re.search(r"\bso sanh\b", q) and product and not is_comparison and not (
             catalog_exact or followup and followup.get("targets")):

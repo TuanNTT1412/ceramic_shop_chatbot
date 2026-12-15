@@ -5,7 +5,7 @@ import re
 from itertools import zip_longest
 from urllib.parse import urlsplit
 
-from .openrouter import OpenRouterError
+from .openai_responses import ProviderError
 from .privacy import redact
 from .query_analysis import fold, words
 
@@ -150,7 +150,7 @@ def prompt_for(question, context, state, bank, budget):
             {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}], permitted
 
 
-def grounded_output(text, permitted):
+def grounded_output(text, permitted, *, strict_structure=False):
     fence = re.fullmatch(r"\s*\x60\x60\x60(?:json)?\s*(\{.*\})\s*\x60\x60\x60\s*", text, re.I | re.S)
     try:
         result = json.loads(fence[1] if fence else text)
@@ -158,9 +158,11 @@ def grounded_output(text, permitted):
         if set(result) != {"points"} or not isinstance(points, list) or len(points) > 6:
             raise ValueError
     except (KeyError, ValueError, TypeError) as exc:
-        raise OpenRouterError("invalid_output") from exc
+        raise ProviderError("invalid_output") from exc
     accepted = []
     for point in points:
+        if strict_structure and not point_shape(point):
+            raise ProviderError("invalid_output")
         candidate = validate_point(point, permitted)
         if candidate and candidate not in accepted:
             accepted.append(candidate)
@@ -181,19 +183,23 @@ def terms(text):
     return set(words(text).split()) - STOP
 
 
+def point_shape(point):
+    return (isinstance(point, dict) and set(point) == {"text", "supports"} and isinstance(point["text"], str)
+            and isinstance(point["supports"], list) and all(
+                isinstance(link, dict) and set(link) == {"id", "quote"}
+                and all(isinstance(value, str) for value in link.values()) for link in point["supports"]))
+
+
 def validate_point(point, permitted):
-    if not isinstance(point, dict) or set(point) != {"text", "supports"}:
+    if not point_shape(point):
         return None
     text, links = point["text"], point["supports"]
-    if (not isinstance(text, str) or not 1 <= len(text.strip()) <= 460 or "\n" in text
-            or not isinstance(links, list) or not 1 <= len(links) <= 3):
+    if not 1 <= len(text.strip()) <= 460 or "\n" in text or not 1 <= len(links) <= 3:
         return None
     known = {}
     for link in links:
-        if not isinstance(link, dict) or set(link) != {"id", "quote"}:
-            return None
         key, quote = link["id"], link["quote"]
-        if not isinstance(key, str) or key not in permitted or not isinstance(quote, str) or not 14 <= len(quote) <= 400:
+        if key not in permitted or not 14 <= len(quote) <= 400:
             return None
         original = source_text(key, permitted[key][1])
         if " ".join(quote.split()) not in " ".join(original.split()):

@@ -5,8 +5,8 @@
 | Module | Trách nhiệm |
 | --- | --- |
 | `app/chat.py` | Entry point, chọn model, gọi retrieval và trả response |
-| `app/openrouter.py` | Transport OpenRouter dùng chung cho intent và generation, timeout, retry và phân loại lỗi |
-| `app/llm_provider.py`, `app/google_gemini.py` | Chọn provider, xác định danh sách model và gọi Gemini Developer API với JSON Schema |
+| `app/openai_responses.py` | Gọi OpenAI Responses API với Structured Outputs, timeout và phân loại lỗi |
+| `app/llm_provider.py` | Kiểm tra cấu hình OpenAI và quản lý danh sách model generation |
 | `app/conversation.py` | Kế thừa và đổi điều kiện, tra lại biến thể theo ID, giữ state riêng cho mỗi cuộc hội thoại |
 | `app/answer.py` | Tạo prompt giới hạn, xác thực ID dẫn chứng và kết xuất câu trả lời có căn cứ |
 
@@ -17,7 +17,7 @@ from app.chat import chat, generation_models
 
 first = chat("Tìm bình men rạn dưới 700 nghìn còn hàng")
 second = chat("Tăng ngân sách lên 800 nghìn",
-              model="google/gemma-4-26b-a4b-it:free",
+              model="gpt-5.6-luna",
               conversation=first["conversationState"])
 models = generation_models()
 ~~~
@@ -30,8 +30,6 @@ Danh sách vừa hiển thị lưu theo thứ tự ID để hiểu tham chiếu 
 
 ## Cấu hình
 
-`CHAT_LLM_PROVIDER=groq` là mặc định. Điền `GROQ_API_KEY` vào `ceramic_shop_chatbot/.env` rồi khởi động lại FastAPI và Backend Node.js. `GROQ_BASE_URL=https://api.groq.com/openai/v1`; `GROQ_INTENT_MODEL` và `GROQ_GENERATION_MODEL` cùng mặc định là `openai/gpt-oss-120b`. Cả hai gửi strict JSON Schema qua Chat Completions. Dropdown hiển thị model generation của provider đã chọn. Groq trả lỗi phân loại khi quá quota, quá tải, timeout hoặc vượt giới hạn token. [Groq Structured Outputs](https://console.groq.com/docs/structured-outputs)
+`CHAT_LLM_PROVIDER=openai` là cấu hình được hỗ trợ. Đặt `OPENAI_API_KEY` trong `.env` gốc chatbot hoặc môi trường của tiến trình FastAPI. `OPENAI_INTENT_MODEL` và `OPENAI_GENERATION_MODEL` mặc định là `gpt-6-luna`. Biến tiến trình có ưu tiên khi trùng với biến trong tệp.
 
-Để chọn Gemini, đặt `CHAT_LLM_PROVIDER=google` và cấu hình `GOOGLE_API_KEY`, `GOOGLE_INTENT_MODEL`, `GOOGLE_GENERATION_MODEL`. Mặc định hai vai trò dùng `gemini-3.5-flash-lite`. [Gemini 3.5 Flash-Lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite)
-
-Để chọn OpenRouter, đặt `CHAT_LLM_PROVIDER=openrouter`. Provider này dùng `OPENROUTER_API_KEY`, `OPENROUTER_API_BASE_URL`, `INTENT_MODEL` và `GENERATION_MODEL` như trước. `GENERATION_FALLBACK_MODEL` chỉ áp dụng cho OpenRouter khi được cấu hình tường minh. Gemini trả lỗi phân loại khi thiếu cấu hình, sai model, bị giới hạn quota hoặc timeout. Mỗi lần gọi Gemini dùng provider đã cấu hình. `usedModel` ghi model thực tế đã trả nội dung. Xem [hướng dẫn cài đặt và cấp cấu hình triển khai](../README.md#cài-đặt-trên-windows).
+`GET /internal/models` công bố `gpt-6-luna`, `gpt-5.6-luna` và `gpt-4.1-mini` theo thứ tự hiển thị. Model generation lưu theo hội thoại. Khi model cũ nằm ngoài danh sách, chọn lại trong ô nhập để giữ lịch sử và state. Intent dùng cấu hình riêng. Cả hai bước dùng JSON Schema qua Responses API. [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)

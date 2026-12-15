@@ -6,8 +6,8 @@ import re
 
 from pipelines.database_config import load_database_env
 
-from .llm_provider import ProviderError, complete, intent_model, provider
-from .openrouter import configured_int
+from . import openai_responses
+from .llm_provider import ProviderError, complete, configured_int, intent_model
 from .privacy import redact
 
 INTENTS = ("knowledge", "care", "style", "selection", "feng_shui", "product", "policy", "greeting", "out_of_scope")
@@ -92,22 +92,21 @@ def parse_analysis(content):
 
 def classify(question, context=None):
     load_database_env()
-    active = provider()
+    model = ""
     try:
         model = intent_model()
-        timeout = configured_int("INTENT_TIMEOUT_SECONDS", 12, 1, 60)
+        timeout = min(configured_int("INTENT_TIMEOUT_SECONDS", 12, 1, 60), 12)
         max_tokens = configured_int("INTENT_MAX_OUTPUT_TOKENS", 1200, 64, 3000)
         payload = {"question": redact(question), "context": context or {}}
         content = complete(model, [{"role": "system", "content": PROMPT},
                                    {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
-                           timeout=timeout, max_tokens=max_tokens, temperature=0,
+                           timeout=timeout, max_tokens=max_tokens,
                            schema=("question_intents", SCHEMA))
         return parse_analysis(content)
     except ProviderError as exc:
-        if active != "openrouter":
-            raise
-        raise IntentUnavailable(exc.reason) from exc
-    except IntentUnavailable as exc:
-        if active != "openrouter":
-            raise ProviderError("invalid_output") from None
+        openai_responses.log_failure(model, "intent", exc)
         raise
+    except IntentUnavailable:
+        error = ProviderError("invalid_output")
+        openai_responses.log_failure(model, "intent", error)
+        raise error from None

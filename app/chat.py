@@ -1,14 +1,12 @@
 """Public chatbot entry point. The caller owns each conversation state."""
 
-import os
-
 from pipelines.database_config import load_database_env
 
+from . import openai_responses
 from .answer import SCHEMA, evidence_bank, grounded_output, prompt_for, public_products, render
 from .conversation import RESUME, TASK_KEYS, next_state, plan_turn, prior_state
 from .llm_provider import (ProviderError, allowed_generation_models, complete, default_generation_model,
-                           generation_models, provider)
-from .openrouter import RETRYABLE, configured_int
+                           configured_int, generation_models)
 from .question import build_context
 from .query_analysis import fold
 
@@ -20,38 +18,19 @@ NOTICES = {
     "no_matching_product": "Hiện chưa tìm thấy sản phẩm đáp ứng đủ các điều kiện bạn nêu.",
     "no_evidence": "Mình chưa có đủ dữ liệu để xác nhận. Bạn có thể mô tả rõ hơn nhu cầu của mình.",
 }
-MODEL_FAILURES = RETRYABLE | {"model_unavailable", "empty_response", "invalid_response",
-                             "invalid_output", "output_truncated", "request_rejected"}
 
 
 def generate(model, messages, permitted):
-    timeout = configured_int("GENERATION_TIMEOUT_SECONDS", 20, 1, 60)
-    tokens = configured_int("GENERATION_MAX_OUTPUT_TOKENS", 3000, 128, 4000)
-    retries = configured_int("GENERATION_RETRIES", 1, 0, 2)
-    allowed = allowed_generation_models()
-    fallback = os.environ.get("GENERATION_FALLBACK_MODEL", "").strip() if provider() == "openrouter" else ""
-    if fallback and fallback not in allowed:
-        raise ProviderError("invalid_fallback_model")
-
-    def invoke(selected):
-        schema = ("grounded_answer", SCHEMA) if allowed[selected] else None
-        reasoning = {"effort": "low", "exclude": True} if selected.startswith("nvidia/") else None
-        return grounded_output(complete(selected, messages, timeout=timeout, max_tokens=tokens,
-                                        temperature=0, schema=schema, retries=retries, reasoning=reasoning), permitted)
-
     try:
-        ids, discarded = invoke(model)
+        if model not in allowed_generation_models():
+            raise ProviderError("model_unavailable")
+        timeout = min(configured_int("GENERATION_TIMEOUT_SECONDS", 20, 1, 60), 20)
+        tokens = configured_int("GENERATION_MAX_OUTPUT_TOKENS", 3000, 128, 4000)
+        content = complete(model, messages, timeout=timeout, max_tokens=tokens, schema=("grounded_answer", SCHEMA))
+        return grounded_output(content, permitted, strict_structure=True)
     except ProviderError as exc:
-        # A configured fallback is the only alternate. Honor a provider's explicit backoff.
-        if (not fallback or fallback == model or exc.reason not in MODEL_FAILURES
-                or exc.account_limited or (exc.retry_after is not None and exc.retry_after > 0)):
-            raise
-        try:
-            ids, discarded = invoke(fallback)
-        except ProviderError as fallback_exc:
-            raise ProviderError(fallback_exc.reason) from exc
-        return fallback, ids, discarded, exc.reason
-    return model, ids, discarded, None
+        openai_responses.log_failure(model, "generation", exc)
+        raise
 
 
 def chat(question, model=None, conversation=None):
@@ -64,7 +43,7 @@ def chat(question, model=None, conversation=None):
     allowed = allowed_generation_models()
     previous_model = state.get("generationModel")
     selected = model if model is not None else (
-        previous_model if isinstance(previous_model, str) and previous_model in allowed else default_generation_model())
+        previous_model if previous_model is not None else default_generation_model())
     result = {"answer": "", "citations": [], "products": [], "requestedModel": selected if isinstance(selected, str) else None,
               "usedModel": None, "conversationState": state, "status": "invalid_model", "clarification": [], "warnings": []}
     if not isinstance(selected, str) or selected not in allowed:
@@ -112,19 +91,19 @@ def answer_from_context(question, context, state, products, selected):
     if not permitted:
         return {"answer": NOTICES["no_evidence"], "status": "no_evidence", "warnings": ["context_limit"]}
     try:
-        used, ids, discarded, fallback_reason = generate(selected, messages, permitted)
+        ids, discarded = generate(selected, messages, permitted)
     except ProviderError as exc:
         return provider_failure(exc)
     answer, citations = render(context, products, ids, bank)
     warnings = ["unsupported_points_removed"] if discarded else []
-    if fallback_reason:
-        warnings.append(f"generation_fallback:{fallback_reason}")
-    return {"answer": answer or NOTICES["no_evidence"], "citations": citations, "usedModel": used,
+    return {"answer": answer or NOTICES["no_evidence"], "citations": citations, "usedModel": selected,
             "status": "ok" if citations else "no_evidence", "warnings": warnings}
 
 
 def provider_failure(error):
     messages = {"rate_limited": "Model đang giới hạn lượt gọi. Bạn vui lòng thử lại sau.",
+                "quota_exhausted": "Tài khoản dịch vụ AI đã hết hạn mức sử dụng.",
+                "invalid_output": "Dịch vụ AI trả về dữ liệu sai định dạng.",
                 "provider_busy": "Dịch vụ AI đang quá tải. Bạn vui lòng thử lại sau.",
                 "input_too_large": "Nội dung vượt giới hạn của model. Bạn có thể thử câu hỏi ngắn hơn.",
                 "output_truncated": "Câu trả lời vượt giới hạn của model. Bạn có thể thử câu hỏi hẹp hơn.",

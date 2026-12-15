@@ -12,7 +12,7 @@ from pipelines.product_graph.neo4j_io import neo4j_session
 from pipelines.vector_index.domain import current_release
 from pipelines.vector_index.policy import chunk_rows
 
-from .catalog_retrieval import mapped_evidence, search_products
+from .catalog_retrieval import catalog_palette, mapped_evidence, search_products
 from .conversation import PENDING_REPLY, POLICY_TOPIC, apply_turn, birth_parts, fill_birth, intent_context, live_target
 from .embedding import EmbeddingReleaseError, get_encoder
 from .embedding_text import policy_sections
@@ -20,7 +20,7 @@ from .intent_llm import IntentUnavailable, classify
 from .knowledge_retrieval import (LexicalIndex, domain_lexical, evidence_row, feng_shui, fuse,
                                   related_claims)
 from .llm_provider import ProviderError
-from .query_analysis import GREETING, analyze_question, fold
+from .query_analysis import GREETING, analyze_question, fold, resolve
 from .retrieval import current_policies, search_domain_chunks, search_policy_chunks
 
 TOPICS = {"knowledge": {"K01"}, "care": {"K02"}, "style": {"K03"}, "selection": {"K04"}, "feng_shui": {"K05"}}
@@ -183,6 +183,11 @@ def build_context(question, *, mode=None, conversation=None):
                           "missingSlots": (["comparisonTargets"] if "comparisonTargets" in turn else ["reference"])
                           if turn.get("clarify") else pending.get("missingSlots", [])}
     q = fold(question)
+    relax_occasion = re.search(r"\b(?:neu khong co|khong can|bo dieu kien)\b[^.!?]*?\bdip\b", q)
+    prefer_palette = re.search(r"\b(?:uu tien|chi can|mien la|cu goi y|cu tim|chon mau|dung mau)\b"
+                               r"[^.!?]*?\bhop (?:voi )?menh\b", q)
+    choosing_color = "colorPriority" in pending.get("missingSlots", [])
+    keep_color = choosing_color and re.search(r"\bgiu\s+mau\b", q)
     feng_active = "feng_shui" in active_intents and not (turn.get("reset") or re.search(POLICY_TOPIC, q))
     personal_request = bool(re.search(r"\b(?:menh|nap am|can chi|phong thuy|nam sinh|ngay sinh)\b", q))
     supplied_birth = birth_parts(question, allow_bare_year=bool(feng_active and pending)) if (
@@ -276,6 +281,12 @@ def build_context(question, *, mode=None, conversation=None):
                             "needsClarification": False}
     if continuation and not turn and not pending and state.get("search") and "product" in proposal["intents"]:
         turn["inherit"] = state["search"]
+    if (relax_occasion or (choosing_color and (prefer_palette or keep_color))) and state.get("search") and not turn.get("reset"):
+        turn["inherit"] = state["search"]
+        turn["intents"] = active_intents
+        if choosing_color and state.get("fengSubject"):
+            reference += "\n" + state["fengSubject"]
+        continuation = True
     if turn.get("inherit") and not turn.get("intents"):
         turn["intents"] = [i for i in active_intents if i in ("product", "selection", "style")]
     extends_task = turn.get("fengReference") and "product" not in active_intents and (
@@ -305,6 +316,17 @@ def build_context(question, *, mode=None, conversation=None):
                                     classifier=classify_once, followup=turn)
         if turn and "clarificationReasons" in analysis:
             apply_turn(catalog, analysis, turn)
+        if relax_occasion:
+            for field in ("productFilters", "softPreferences"):
+                analysis[field] = [row for row in analysis[field] if row.get("type") != "OCCASION"]
+        if turn.get("inherit"):
+            current_colors = {row["id"] for row in resolve(question, kg, catalog)
+                              if row.get("type") == "COLOR" and row["kind"] == "attribute"}
+            inherited_colors = {row["id"] for row in turn["inherit"].get("filters", [])
+                                if row.get("type") == "COLOR"} - current_colors
+            context["inheritedColors"] = sorted(inherited_colors)
+            context["preferPalette"] = bool(prefer_palette)
+            context["keepColor"] = bool(keep_color)
         return route(context, reference, analysis, release, catalog)
     except (BusinessDataError, OSError):
         context["sources"]["catalog"] = "unavailable"
@@ -384,6 +406,19 @@ def route(context, question, analysis, release, catalog=None):
             context["policyNote"] = "Chưa có chính sách công khai đã xác nhận. Vui lòng liên hệ cửa hàng."
 
     if "product" in intents:
+        if catalog is not None and palette and context.get("inheritedColors"):
+            palette_codes = catalog_palette(catalog, palette, kg.version)
+            conflicting = [row for row in analysis["productFilters"]
+                           if row["id"] in context["inheritedColors"] and row.get("type") == "COLOR"
+                           and ("COLOR", row["code"]) not in palette_codes]
+            if conflicting and context["preferPalette"] and palette_codes:
+                analysis["productFilters"] = [row for row in analysis["productFilters"] if row not in conflicting]
+            elif conflicting and context["keepColor"] and palette_codes:
+                palette = []
+                personal_feng = False
+            elif conflicting and palette_codes and not reasons:
+                context["missingSlots"] = ["colorPriority"]
+                reasons.append("Bạn muốn giữ màu đã chọn hay ưu tiên màu hợp mệnh?")
         if reasons:
             sources["product"] = "needs_clarification"
         elif personal_feng and not palette:

@@ -30,7 +30,7 @@ CATALOG = {
 
 
 class ChatRegressionTests(TestCase):
-    def test_hybrid_policy_uses_valid_gemini_or_falls_back_on_intent_errors(self):
+    def test_hybrid_policy_uses_valid_openai_or_falls_back_on_intent_errors(self):
         question = "Theo chính sách giao hàng, phí giao hàng cho mỗi đơn là bao nhiêu?"
         valid = json.dumps({
             "intents": ["policy"], "mentions": ["phí giao hàng"], "concepts": [],
@@ -43,7 +43,7 @@ class ChatRegressionTests(TestCase):
             (None, ProviderError("provider_unavailable"), "rule", "provider_unavailable"),
         ):
             with self.subTest(status=status), \
-                 patch.dict(os.environ, {"CHAT_LLM_PROVIDER": "google"}), \
+                 patch.dict(os.environ, {"CHAT_LLM_PROVIDER": "openai"}), \
                  patch("app.intent_llm.complete", return_value=output, side_effect=error) as classify, \
                  patch("app.question.current_release", return_value=(DOMAIN,)), \
                  patch("app.question.knowledge", return_value=([], {})), \
@@ -55,11 +55,11 @@ class ChatRegressionTests(TestCase):
                 self.assertEqual(context["analysis"]["method"], method)
                 self.assertEqual(context["analysis"]["llmStatus"], status)
 
-    def test_hybrid_does_not_guess_policy_topic_when_gemini_fails(self):
+    def test_hybrid_does_not_guess_policy_topic_when_openai_fails(self):
         for question in ("Phí đó là bao nhiêu?", "Chính sách bên mình thế nào?",
                          "Chính sách giao hàng và đổi trả thế nào?"):
             with self.subTest(question=question), \
-                 patch.dict(os.environ, {"CHAT_LLM_PROVIDER": "google"}), \
+                 patch.dict(os.environ, {"CHAT_LLM_PROVIDER": "openai"}), \
                  patch("app.intent_llm.complete", side_effect=ProviderError("provider_unavailable")), \
                  patch("app.question.current_release", return_value=(DOMAIN,)), \
                  patch("app.question.policy_evidence") as lookup:
@@ -72,7 +72,7 @@ class ChatRegressionTests(TestCase):
         question = "Theo chính sách giao hàng, phí giao hàng cho mỗi đơn là bao nhiêu?"
         for mode, reason in (("llm", "provider_unavailable"), ("hybrid", "authentication_failed")):
             with self.subTest(mode=mode, reason=reason), \
-                 patch.dict(os.environ, {"CHAT_LLM_PROVIDER": "google"}), \
+                 patch.dict(os.environ, {"CHAT_LLM_PROVIDER": "openai"}), \
                  patch("app.intent_llm.complete", side_effect=ProviderError(reason)), \
                  patch("app.question.current_release", return_value=(DOMAIN,)), \
                  patch("app.question.policy_evidence") as lookup:
@@ -196,10 +196,11 @@ class ConversationRoutingTests(TestCase):
             "variant_assignments": [{"ownerId": ident + "-vase", "attributeValueId": ident, "attributeTypeId": "color"}
                                     for ident, _, _, _ in colors],
         }
-        stack.enter_context(patch.dict(os.environ, {"INTENT_MODE": "hybrid", "CHAT_LLM_PROVIDER": "google",
-                                                  "GOOGLE_GENERATION_MODEL": "gemini-test"}))
+        stack.enter_context(patch.dict(os.environ, {"INTENT_MODE": "hybrid", "CHAT_LLM_PROVIDER": "openai",
+                                                  "OPENAI_GENERATION_MODEL": "gpt-6-luna"}))
         stack.enter_context(patch("app.question.current_release", return_value=self.release))
         stack.enter_context(patch("app.question.catalog_snapshot", return_value=catalog))
+        self.catalog = catalog
         stack.enter_context(patch("app.catalog_retrieval.neo4j_session", side_effect=DriverError))
         stack.enter_context(patch("app.question.search_domain_chunks", side_effect=DriverError))
         stack.enter_context(patch("app.question.related_claims", side_effect=DriverError))
@@ -263,6 +264,74 @@ class ConversationRoutingTests(TestCase):
         self.assertEqual(context["analysis"]["intents"], ["care"])
         self.assertEqual(context["analysis"]["method"], "llm")
         self.classify.assert_called_once()
+
+    def test_new_gift_search_relaxed_occasion_and_color_priority(self):
+        green = next(row for row in self.catalog["values"] if row["id"] == "green")
+        occasion = self.catalog["types"][1] | {"id": "occasion", "code": "OCCASION", "displayName": "Dịp"}
+        self.catalog["types"].append(occasion)
+        self.catalog["values"].append({
+            "id": "birthday", "code": "BIRTHDAY", "displayName": "Sinh nhật", "aliases": [],
+            "attributeTypeId": "occasion", "isActive": True, "domainEntityId": None, "domainKgVersion": None,
+        })
+        self.feng.execute_read.side_effect = None
+        self.feng.execute_read.return_value = ([], [green["domainEntityId"]], None, None)
+        self.propose("product")
+        first = chat("Tìm đồ gốm màu xanh dương")
+        self.propose("feng_shui", "product", "selection", continuation=True, action="add_information")
+        gift = chat("Tôi muốn tìm sản phẩm tặng sếp dịp sinh nhật, sếp tôi mệnh Mộc, ngân sách khoảng 1 triệu.",
+                    conversation=first["conversationState"])
+        self.assertEqual(gift["status"], "ok")
+        self.assertEqual([row["variantId"] for row in gift["products"]], ["green-vase"])
+        self.assertEqual([row["code"] for row in gift["conversationState"]["search"]["preferences"]
+                          if row.get("type") == "OCCASION" and row["kind"] == "attribute"], ["BIRTHDAY"])
+        self.propose("feng_shui", "product", "selection", continuation=True, action="replace_slot")
+        relaxed = chat("Nếu không có món gắn dịp sinh nhật thì cứ gợi ý đồ gốm hợp mệnh Mộc, vẫn khoảng 1 triệu.",
+                       conversation=gift["conversationState"])
+        self.assertEqual(relaxed["status"], "ok")
+        self.assertFalse(any(row.get("type") == "OCCASION"
+                             for row in relaxed["conversationState"]["search"]["preferences"]))
+        self.assertEqual(relaxed["conversationState"]["search"]["price"]["max"], 1_000_000)
+        conflict = chat("Vậy thêm điều kiện hợp mệnh Mộc", conversation=first["conversationState"])
+        self.assertEqual(conflict["clarification"], ["Bạn muốn giữ màu đã chọn hay ưu tiên màu hợp mệnh?"])
+        chose = chat("Ưu tiên màu hợp mệnh", conversation=conflict["conversationState"])
+        self.assertEqual([row["variantId"] for row in chose["products"]], ["green-vase"])
+        self.assertEqual(chose["conversationState"]["search"]["filters"], [])
+
+        kept = chat("Giữ màu đã chọn", conversation=conflict["conversationState"])
+        self.assertEqual([row["variantId"] for row in kept["products"]], ["blue-vase"])
+
+    def test_color_followup_retains_original_price_limit(self):
+        self.propose("product")
+        first = chat("Tìm bình dưới 500k")
+        self.propose("product", continuation=True, action="add_information")
+        second = chat("Tôi thích màu đỏ", conversation=first["conversationState"])
+        search = second["conversationState"]["search"]
+        self.assertEqual(search["price"], {"max": 500_000, "maxOperator": "<"})
+        self.assertEqual([row["code"] for row in search["filters"]], ["RED"])
+
+    def test_ocean_blue_uses_catalog_color_in_search_and_pending_reply(self):
+        blue = next(row for row in self.catalog["values"] if row["id"] == "blue")
+        blue.update(code="OCEAN_BLUE", displayName="Xanh nước biển", aliases=[])
+        self.propose("product")
+        first = chat(normalize("NFD", "tìm sản phẩm màu xanh dương đi"))
+        self.assertEqual(first["status"], "ok")
+        self.assertEqual([item["variantId"] for item in first["products"]], ["blue-vase"])
+        self.assertEqual(first["conversationState"]["search"]["filters"][0]["code"], "OCEAN_BLUE")
+
+        pending = {"pending": {"intents": ["product"], "question": "Tìm sản phẩm màu xanh dương đi",
+                               "reasons": ["Bạn muốn màu hoặc loại men cụ thể nào?"]}}
+        self.propose("out_of_scope")
+        reply = chat(normalize("NFD", "màu xanh dương"), conversation=pending)
+        self.assertEqual(reply["status"], "ok")
+        self.assertEqual([item["variantId"] for item in reply["products"]], ["blue-vase"])
+        self.assertNotIn("pending", reply["conversationState"])
+
+        blue["isActive"] = False
+        missing = chat("Màu xanh dương", conversation=pending)
+        self.assertEqual(missing["products"], [])
+        self.assertEqual(missing["clarification"], [
+            "Danh mục hiện chưa có bộ lọc cho màu bạn nêu. Bạn có muốn xem màu khác không?",
+        ])
 
     def test_year_only_and_exact_date_keep_birth_and_budget(self):
         domain = self.release[0]

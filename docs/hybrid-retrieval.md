@@ -12,7 +12,7 @@
 
 ## Phân tích và điều phối
 
-`INTENT_MODE=hybrid` (mặc định) và `llm` gọi một lần provider đã cấu hình cho mỗi lượt cần phân tích, kèm tối đa ba lượt gần nhất đã ẩn dữ liệu định danh và tóm tắt hội thoại. Lời chào đơn giản và `rule` dùng quy tắc. Code xác minh bộ lọc giá, tồn kho và thuộc tính trên dữ liệu hiện hành. Sở thích suy ra chỉ dùng để xếp hạng sau khi ánh xạ vào giá trị catalog có thật. Groq và Gemini trả lỗi đã phân loại khi phân tích thất bại. OpenRouter giữ cơ chế dự phòng bằng quy tắc. Xem [cấu hình provider](chat-runtime.md).
+`INTENT_MODE=hybrid` (mặc định) và `llm` gọi một lần provider đã cấu hình cho mỗi lượt cần phân tích, kèm tối đa ba lượt gần nhất đã ẩn dữ liệu định danh và tóm tắt hội thoại. Lời chào đơn giản và `rule` dùng quy tắc. Code xác minh bộ lọc giá, tồn kho và thuộc tính trên dữ liệu hiện hành. Sở thích suy ra chỉ dùng để xếp hạng sau khi ánh xạ vào giá trị catalog có thật. OpenAI Responses API tr? l?i ?? ph?n lo?i. Ch? ?? hybrid gi? d? ph?ng b?ng quy t?c cho c?c tr??ng h?p ?? d? ki?n. Xem [cấu hình provider](chat-runtime.md).
 
 Từ vựng lấy từ Domain KG release và snapshot qua Internal HTTP API của Catalog. Lexical dùng biến thể BM25 trên văn bản Unicode đã chuẩn hóa, kèm alias và cụm từ. Domain kết hợp lexical, GTE và claim có nguồn qua RRF theo từng intent. Graph dùng mẫu Cypher có tham số và giữ polarity, scope, conditions, answerConstraints cùng locator. Tra cứu Can Chi và Nạp Âm dùng các claim PT03. Ngày sinh dương lịch dùng mốc Tết theo UTC+7, trong khoảng năm tham chiếu PT03. Khi chỉ có năm, kết quả ghi rõ giả định sau Tết. Màu phong thủy được trình bày theo quy chiếu truyền thống. [Lịch Việt của Hồ Ngọc Đức](https://www.xemamlich.uhm.vn/histcal.html)
 
