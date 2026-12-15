@@ -19,8 +19,8 @@ from .embedding_text import policy_sections
 from .intent_llm import IntentUnavailable, classify
 from .knowledge_retrieval import (LexicalIndex, domain_lexical, evidence_row, feng_shui, fuse,
                                   related_claims)
-from .llm_provider import ProviderError, provider
-from .query_analysis import GREETING, analyze_question, birth, fold
+from .llm_provider import ProviderError
+from .query_analysis import GREETING, analyze_question, fold
 from .retrieval import current_policies, search_domain_chunks, search_policy_chunks
 
 TOPICS = {"knowledge": {"K01"}, "care": {"K02"}, "style": {"K03"}, "selection": {"K04"}, "feng_shui": {"K05"}}
@@ -163,30 +163,50 @@ def build_context(question, *, mode=None, conversation=None):
 
     conversation = conversation or {}
     state = conversation.get("state") or {}
-    turn = conversation.get("turn", {})
+    turn = dict(conversation.get("turn", {}))
     reference = question
     if re.search(r"\b(loai nay|mau nay|loai do|mau do|san pham nay)\b", fold(question)):
         subject = conversation.get("subject")
         if isinstance(subject, str) and 0 < len(subject) <= 180:
             reference += "\nĐối tượng đang trao đổi: " + subject
+    context = {"question": question, "status": "no_evidence", "sources": {}}
+    pending = state.get("pending") or {}
+    if not pending and state.get("history") and state["history"][-1].get("status") == "needs_clarification":
+        previous = state["history"][-1]
+        pending = {"question": previous.get("question"), "intents": previous.get("intents", [])}
+    active_intents = pending.get("intents") or state.get("intents") or []
+    if turn.get("resumePending") or turn.get("clarify"):
+        return context | {"demand": pending.get("question") or state.get("purpose") or question,
+                          "continuation": True, "status": "needs_clarification",
+                          "analysis": {"intents": active_intents, "clarificationReasons":
+                                       [turn["clarify"]] if turn.get("clarify") else pending["reasons"]},
+                          "missingSlots": (["comparisonTargets"] if "comparisonTargets" in turn else ["reference"])
+                          if turn.get("clarify") else pending.get("missingSlots", [])}
+    q = fold(question)
+    feng_active = "feng_shui" in active_intents and not (turn.get("reset") or re.search(POLICY_TOPIC, q))
+    personal_request = bool(re.search(r"\b(?:menh|nap am|can chi|phong thuy|nam sinh|ngay sinh)\b", q))
+    supplied_birth = birth_parts(question, allow_bare_year=bool(feng_active and pending)) if (
+        personal_request or feng_active and (len(q.split()) <= 9 or re.search(r"\bsinh\b", q))) else {}
+    explicit_element = re.fullmatch(r"(?:toi |minh )?(?:thuoc )?(?:menh )?(kim|moc|thuy|hoa|tho)[.!?]*", q)
+    direct_birth = bool(feng_active and supplied_birth and re.fullmatch(
+        r"(?:(?:toi|minh|sinh|ngay|thang|nam|duong lich|am lich)\b|[\d\s/.,!?-])+", q))
+    analysis_mode = "rule" if feng_active and (explicit_element or direct_birth) else mode
     release = current_release()
     kg = release[0]
-    context = {"question": question, "status": "no_evidence", "sources": {}}
     proposal = None
-    if mode != "rule":
+    if analysis_mode != "rule":
         try:
             proposal = classify(question, intent_context({} if turn.get("reset") else state))
         except IntentUnavailable as exc:
             proposal = exc
         except ProviderError as exc:
-            if (mode != "hybrid" or exc.reason not in {"invalid_output", "provider_unavailable"}
-                    or provider() != "google"):
+            if exc.reason not in {"invalid_output", "provider_unavailable", "timeout", "rate_limited", "provider_busy"}:
                 raise
-            # Use only the explicit question here so prior turns cannot
-            # supply a missing policy topic when Gemini fails.
-            rule = analyze_question(question, kg, mode="rule")
-            if (rule["intents"] != ["policy"] or rule["needsClarification"]
-                    or len(rule["policyCodes"]) != 1):
+            if mode == "llm" and exc.reason != "invalid_output":
+                raise
+            rule = analyze_question(question, kg, mode="rule", followup=turn)
+            if (not rule["intents"] or "policy" in rule["intents"] and
+                    (rule["intents"] != ["policy"] or rule["needsClarification"] or len(rule["policyCodes"]) != 1)):
                 raise
             proposal = IntentUnavailable(exc.reason)
 
@@ -195,35 +215,23 @@ def build_context(question, *, mode=None, conversation=None):
             raise proposal
         return proposal
 
-    pending = state.get("pending") or {}
-    if not pending and state.get("history") and state["history"][-1].get("status") == "needs_clarification":
-        previous = state["history"][-1]
-        pending = {"question": previous.get("question"), "intents": previous.get("intents", [])}
-    if turn.get("resumePending"):
-        return context | {"demand": pending["question"], "missingSlots": pending.get("missingSlots", []),
-                          "status": "needs_clarification",
-                          "analysis": {"intents": pending["intents"], "clarificationReasons": pending["reasons"]}}
     has_proposal = isinstance(proposal, dict)
-    continuation = bool(not turn.get("reset") and (turn or has_proposal and proposal["continuation"]))
-    active_intents = pending.get("intents") or state.get("intents") or []
-    q = fold(question)
+    model_continuation = has_proposal and proposal["continuation"] and proposal["action"] != "new_task"
+    continuation = bool(not turn.get("reset") and (turn or model_continuation and active_intents))
     if re.search(POLICY_TOPIC, q) and active_intents and "policy" not in active_intents:
         continuation = False
-    feng_active = "feng_shui" in active_intents and not (turn.get("reset") or re.search(POLICY_TOPIC, q))
-    personal_request = bool(re.search(r"\b(?:menh|nap am|can chi|phong thuy|nam sinh|ngay sinh)\b", q))
-    allow_bare_year = feng_active and bool(pending)
-    supplied_birth = birth_parts(question, allow_bare_year=allow_bare_year) if (
-        personal_request or feng_active and (len(q.split()) <= 9 or re.search(r"\bsinh\b", q))) else {}
-    explicit_element = re.fullmatch(r"(?:toi |minh )?(?:thuoc )?(?:menh )?(kim|moc|thuy|hoa|tho)[.!?]*", q)
     if feng_active and explicit_element:
         reference = "mệnh " + explicit_element[1]
+        if pending.get("question"):
+            reference = pending["question"] + "\n" + reference
         context["birthSlots"] = {}
         turn["intents"] = active_intents
         if state.get("search"):
             turn["inherit"] = state["search"]
         continuation = True
-    elif supplied_birth or (feng_active and (turn.get("inherit") or continuation and pending)):
-        previous_birth = state.get("birth", {}) if feng_active else {}
+    elif supplied_birth or (feng_active and (turn.get("fengReference") or turn.get("inherit") or continuation and pending)):
+        inherits_birth = feng_active and (direct_birth or continuation)
+        previous_birth = state.get("birth", {}) if inherits_birth else {}
         if supplied_birth or previous_birth:
             slots, missing, clarification = fill_birth(previous_birth, supplied_birth)
             context["birthSlots"] = slots
@@ -231,54 +239,55 @@ def build_context(question, *, mode=None, conversation=None):
                 context["birthSlots"] = previous_birth
                 missing = ["birthDay", "birthMonth", "birthYear"]
                 clarification = "Bạn cho mình ngày sinh dương lịch để đối chiếu với lịch âm nhé."
-            if feng_active:
-                turn["intents"] = active_intents
+            if inherits_birth:
+                turn["intents"] = list(active_intents)
                 if state.get("search"):
                     turn["inherit"] = state["search"]
                 continuation = True
-            if clarification:
-                intents = active_intents if feng_active else (["feng_shui", "product"] if re.search(r"\b(tim|chon|goi y)\b", q) else ["feng_shui"])
-                return context | {"demand": state.get("purpose") or question, "missingSlots": missing,
+                if direct_birth and pending.get("question"):
+                    reference = pending["question"]
+            year_only = set(slots) == {"birthYear"} and missing == ["birthDay", "birthMonth"] and not re.search(
+                r"\b(?:am lich|lich am)\b", q)
+            if clarification and not year_only:
+                intents = sorted(set(turn.get("intents", ())) | (set(proposal["intents"]) if has_proposal else set())
+                                 | {"feng_shui"})
+                return context | {"demand": reference if not continuation or not pending else pending["question"],
+                                  "continuation": continuation, "newTopic": bool(state.get("purpose") and not continuation),
+                                  "missingSlots": missing,
                                   "status": "needs_clarification",
                                   "analysis": {"intents": intents, "clarificationReasons": [clarification]}}
-            if feng_active:
+            turn["birthSlots"] = slots
+            if slots.get("birthDate") and (inherits_birth or not supplied_birth):
                 reference += "\nSinh ngày " + slots["birthDate"]
-    if feng_active and turn.get("inherit"):
-        turn["intents"] = active_intents
+            elif year_only and (inherits_birth or not re.search(r"\bnam\s+\d{4}\b", q)):
+                reference += f"\nSinh năm {slots['birthYear']}"
+    if feng_active and (turn.get("inherit") or turn.get("fengReference")):
+        turn["intents"] = sorted(set(turn.get("intents", ())) | set(active_intents))
         if not context.get("birthSlots") and state.get("fengSubject") and not explicit_element:
             reference += "\n" + state["fengSubject"]
     if pending.get("question") and not turn.get("reset") and not turn.get("intents"):
-        try:
-            supplied_birth = bool(birth(fold(question), True)[0])
-        except ValueError:
-            supplied_birth = True
-        element = re.fullmatch(r"(?:toi |minh )?(?:thuoc )?(?:menh )?(kim|moc|thuy|hoa|tho)[.!?]*", fold(question))
-        feng_reply = "feng_shui" in pending.get("intents", ()) and (supplied_birth or element)
-        if continuation or feng_reply or PENDING_REPLY.fullmatch(fold(question)):
-            reply = "mệnh " + element[1] if feng_reply and element else question
-            reference = pending["question"] + "\n" + reply
+        if continuation or PENDING_REPLY.fullmatch(q):
+            reference = pending["question"] + "\n" + question
             continuation = True
             # The model sees the latest reply, but routing must retain the pending task.
             if has_proposal:
                 inherited = set(pending.get("intents", ())) | set(proposal["intents"])
                 proposal = {**proposal, "intents": sorted(inherited - {"greeting", "out_of_scope"}) or proposal["intents"],
                             "needsClarification": False}
-    if has_proposal and proposal["continuation"] and not turn and not pending and state.get("search") and "product" in proposal["intents"]:
+    if continuation and not turn and not pending and state.get("search") and "product" in proposal["intents"]:
         turn["inherit"] = state["search"]
     if turn.get("inherit") and not turn.get("intents"):
         turn["intents"] = [i for i in active_intents if i in ("product", "selection", "style")]
-    demand = (state.get("purpose") or pending.get("question") or question) if continuation else question
+    extends_task = turn.get("fengReference") and "product" not in active_intents and (
+        has_proposal and "product" in proposal["intents"] or re.search(r"\b(?:tim|mua|chon|goi y)\b", q))
+    demand = (state.get("purpose") or pending.get("question") or question) if continuation and not extends_task else question
     context.update(demand=demand,
                    continuation=continuation, newTopic=bool(state.get("purpose") and not continuation))
     if reference != question:
         context["resolvedQuestion"] = reference
     elif continuation and has_proposal and proposal["resolvedQuestion"]:
         context["resolvedQuestion"] = proposal["resolvedQuestion"]
-    if turn.get("clarify"):
-        return context | {"status": "needs_clarification", "analysis": {"intents": active_intents,
-                          "clarificationReasons": [turn["clarify"]]},
-                          "missingSlots": ["comparisonTargets"] if "comparisonTargets" in turn else ["reference"]}
-    preliminary = analyze_question(reference, kg, mode=mode, classifier=classify_once, followup=turn)
+    preliminary = analyze_question(reference, kg, mode=analysis_mode, classifier=classify_once, followup=turn)
     if pending.get("reasons") and not turn.get("reset") and not preliminary["intents"]:
         return context | {"demand": pending["question"], "missingSlots": pending.get("missingSlots", []),
                           "status": "needs_clarification",
@@ -292,14 +301,14 @@ def build_context(question, *, mode=None, conversation=None):
             if pair is not None:
                 reference = reference + "\nĐối tượng đang trao đổi: " + pair[0]["name"]
                 context["resolvedQuestion"] = reference
-        analysis = analyze_question(reference, kg, catalog, mode=mode,
+        analysis = analyze_question(reference, kg, catalog, mode=analysis_mode,
                                     classifier=classify_once, followup=turn)
         if turn and "clarificationReasons" in analysis:
             apply_turn(catalog, analysis, turn)
         return route(context, reference, analysis, release, catalog)
     except (BusinessDataError, OSError):
         context["sources"]["catalog"] = "unavailable"
-        analysis = analyze_question(reference, kg, mode=mode, classifier=classify_once, followup=turn)
+        analysis = analyze_question(reference, kg, mode=analysis_mode, classifier=classify_once, followup=turn)
         if turn and (turn.get("target") or turn.get("targets")) and "clarificationReasons" in analysis:
             analysis["clarificationReasons"].append("Chưa thể xác minh sản phẩm đang được nhắc tới.")
         return route(context, reference, analysis, release)
@@ -331,8 +340,6 @@ def route(context, question, analysis, release, catalog=None):
             reasons.append("Bạn thuộc mệnh gì? Nếu chưa biết, bạn có thể cho mình ngày sinh dương lịch để tra cứu.")
         if personal_feng and any(len(ids) > 1 for ids in seeds.values()):
             reasons.append("Bạn muốn tra theo mệnh hoặc thông tin ngày sinh nào?")
-        if personal_feng and analysis["birthYear"] and not analysis["birthDate"] and not any(seeds.values()):
-            reasons.append("Bạn cho mình ngày sinh dương lịch để xác định đúng năm âm lịch quanh dịp Tết nhé.")
         if reasons:
             sources["fengShui"] = "needs_clarification"
             if "product" in intents:
@@ -352,7 +359,11 @@ def route(context, question, analysis, release, catalog=None):
                 context["fengShui"] = {"basis": "traditional", "calendar": calendar,
                                       "claims": exact[:18], "paletteEntityIds": palette}
                 if issue:
-                    reasons.append("Chưa thể đối chiếu thông tin năm sinh, Can Chi hoặc Nạp Âm với bảng PT03.")
+                    if calendar and calendar.get("assumption"):
+                        context["missingSlots"] = ["birthDay", "birthMonth"]
+                        reasons.append("Bạn sinh ngày và tháng nào theo dương lịch để mình đối chiếu đúng mốc Tết?")
+                    else:
+                        reasons.append("Chưa thể đối chiếu thông tin năm sinh, Can Chi hoặc Nạp Âm với bảng PT03.")
             except GRAPH_ERRORS:
                 sources["fengShui"] = "unavailable"
         elif structured:

@@ -328,9 +328,15 @@ def render(context, products, points, bank):
         lines.append(context["policyNote"])
     if context.get("sources", {}).get("product") == "no_matching_product":
         lines.append("Hiện chưa tìm thấy sản phẩm đáp ứng đủ các điều kiện bạn nêu.")
-    if intents & {"knowledge", "care", "style", "selection", "feng_shui"} and not any(
-            citation["type"] == "knowledge" for citation in citations.values()):
-        lines.append("Mình chưa có đủ dẫn chứng phù hợp để xác nhận phần tư vấn này.")
+    supported_intents = {intent for key, citation in citations.items() if citation["type"] == "knowledge"
+                         for intent in (("feng_shui",) if key.startswith("G") else bank[key][1].get("intents", ()))}
+    if products:
+        supported_intents.add("selection")
+    topics = {"knowledge": "kiến thức về gốm", "care": "cách sử dụng hoặc bảo quản", "style": "phối hợp thẩm mỹ",
+              "selection": "lựa chọn theo nhu cầu", "feng_shui": "phong thủy"}
+    missing = [label for intent, label in topics.items() if intent in intents - supported_intents]
+    if missing:
+        lines.append(f"Mình chưa có đủ dẫn chứng cho phần {' và '.join(missing)}.")
     if "policy" in intents and not context.get("policyNote") and not any(c["type"] == "policy" for c in citations.values()):
         lines.append("Mình chưa có đủ thông tin chính sách công khai phù hợp. Bạn có thể liên hệ cửa hàng.")
     return "\n\n".join(lines), list(citations.values())

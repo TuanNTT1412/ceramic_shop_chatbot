@@ -19,7 +19,7 @@ POLICY_PATTERNS = {
     "ORDER_CANCELLATION": r"dat hang|huy don|don hang",
 }
 ROUTES = {
-    "care": r"bao quan|ve sinh|soc nhiet|va dap|lau chui|lo vi song|may rua bat|cat giu|rua sach|ngam nuoc",
+    "care": r"bao quan|ve sinh|soc nhiet|va dap|lau chui|lo vi song|may rua bat|cat giu|rua sach|lam sach|ngam nuoc",
     "knowledge": r"la gi|dinh nghia|phan biet|quy trinh|san xuat|dac diem|lam tu|nguyen lieu|nung o",
     "style": r"phong cach|tham my|noi that|phoi mau|anh sang|trang tri|phong khach|phong an",
     "selection": r"qua tang|lam qua|tan gia|sinh nhat|cong dung|nen chon|chon loai|muc dich|dung de",
@@ -43,7 +43,8 @@ FAMILIES = {
 }
 GENERIC_CATEGORY = r"\b(binh|lo hoa|am chen|am tra|bo tra|coc|tach|ly|bat|dia|chau cay|tuong)\b"
 GIFT = r"\b(qua tang|lam qua|tan gia|qua bien|tang (?!gia\b|ngan sach\b)\w+)\b"
-ADVICE = r"\b(goi y|tu van|chon|tim|mua|muon|nen dung|can)\b"
+ADVICE = r"\b(goi y|tu van|chon|tim|mua|muon|nen (?:dung|tang)|can)\b"
+ELEMENT_CONTEXT = r"\b(?:menh|hanh)\s+(?:(?:kim|moc|thuy|hoa|tho)\s+(?:(?:va|hoac|hay)\s+)?)?$"
 
 
 def fold(text):
@@ -51,8 +52,9 @@ def fold(text):
                    if unicodedata.category(c) != "Mn")
 
 
-def words(text):
-    return " ".join(re.findall(r"\w+", fold(text).replace("_", " ")))
+def words(text, *, accents=False):
+    normalized = unicodedata.normalize("NFC", text.casefold()) if accents else fold(text)
+    return " ".join(re.findall(r"\w+", normalized.replace("_", " ")))
 
 
 def phrase(text, term):
@@ -131,14 +133,14 @@ def birth(q, feng):
 
 def resolve(question, domain, catalog):
     normalized = words(question)
-    original_tokens = re.findall(r"\w+", unicodedata.normalize("NFC", question.casefold()).replace("_", " "))
+    original_tokens = words(question, accents=True).split()
     chosen = []
     lexicon = defaultdict(list)
 
     def add(row, aliases):
-        for term in dict.fromkeys(words(a) for a in aliases if a):
-            if term:
-                lexicon[term].append(row)
+        for alias in dict.fromkeys(words(a, accents=True) for a in aliases if a):
+            if alias:
+                lexicon[fold(alias)].append((row, alias))
 
     for key, node in domain.entities.items():
         item = node["properties"]
@@ -178,25 +180,36 @@ def resolve(question, domain, catalog):
                 add({"kind": kind, "id": row["id"], "name": label}, aliases)
     for term, candidates in lexicon.items():
         for match in re.finditer(r"(?<!\w)" + re.escape(term) + r"(?!\w)", normalized):
-            for row in candidates:
-                if term == "su" and normalized[max(0, match.start()-4):match.start()] == "gom ":
+            start, end = match.span()
+            index = normalized.count(" ", 0, start)
+            original = " ".join(original_tokens[index:index + len(term.split())])
+            before = normalized[:start]
+            if term == "su" and before.endswith("gom "):
+                continue
+            exact_groups = {(row["kind"], row.get("type")) for row, alias in candidates if original == alias}
+            for row, alias in candidates:
+                group = row["kind"], row.get("type")
+                if original != alias and (original != term or group in exact_groups):
                     continue
-                before = normalized[max(0, match.start()-45):match.start()]
                 if term == "do" and (row.get("type"), row.get("code")) in {("COLOR", "RED"), ("Color", None)}:
-                    index = normalized.count(" ", 0, match.start())
-                    original = original_tokens[index]
-                    if original != "đỏ" and not (original in ("do", "đo") and re.search(r"\b(?:mau|men)\s*$", before)):
+                    if original != "đỏ" and not (original == "do" and re.search(r"\b(?:mau|men)\s*$", before)):
                         continue
-                if row.get("type") == "Element" and not re.search(r"\b(menh|hanh)\s*$", before):
+                if row.get("type") == "Element" and not re.search(ELEMENT_CONTEXT, before):
                     if not re.search(r"\b(ngu hanh|tuong sinh|tuong khac)\b", normalized) and normalized != term:
                         continue
                 # Keep explicit negation/preferences; colors contained in a longer glaze name are part of the glaze.
                 soft = bool(re.search(r"(uu tien|neu co the|thi tot|thich hon|cang tot)\s+(?:\w+\s+){0,3}$", before))
                 negative = bool(re.search(r"(khong muon|khong lay|ngoai tru|loai tru|tranh|khong phai)\s+(?:\w+\s+){0,2}$", before))
-                chosen.append({**row, "term": term, "start": match.start(), "end": match.end(),
+                chosen.append({**row, "term": term, "start": start, "end": end,
                                "soft": soft, "negative": negative})
+    color_cues = {"COLOR": r"\bmau(?: sac)?\s*$", "GLAZE": r"\b(?:loai )?men\s*$"}
+    attribute_spans = {(row["start"], row["end"]) for row in chosen if row["kind"] == "attribute"
+                       and row["type"] in color_cues
+                       and re.search(color_cues[row["type"]], normalized[:row["start"]])}
     out = []
     for row in sorted(chosen, key=lambda r: (r["start"], -r["end"], r["kind"])):
+        if row["kind"] in ("product", "variant") and (row["start"], row["end"]) in attribute_spans:
+            continue
         if row["kind"] in ("attribute", "domain") and any(
                 old["kind"] == row["kind"] and old["start"] <= row["start"] and old["end"] >= row["end"]
                 and (old["start"], old["end"]) != (row["start"], row["end"]) for old in out):
@@ -226,17 +239,9 @@ def analyze_question(question, domain, catalog=None, *, mode="hybrid", classifie
     except (ArithmeticError, ValueError):
         prices = {}
         errors.append("Vui lòng ghi lại khoảng giá bằng đồng Việt Nam.")
-    try:
-        year, birthday = birth(q, "feng_shui" in intents)
-    except ValueError:
-        year, birthday = None, None
-        errors.append("Ngày sinh chưa hợp lệ. Vui lòng nhập ngày/tháng/năm dương lịch.")
-    if birthday and re.search(r"am lich|lich am", q):
-        errors.append("Vui lòng xác nhận ngày sinh dương lịch để đối chiếu mốc Tết.")
     if policies or "chinh sach" in q:
         intents.add("policy")
-    if re.search(r"\b(tinh trang|trang thai|kiem tra|tra cuu|o dau|den dau)\b.{0,30}\bdon\b|\bdon.{0,25}\b(den dau|o dau)\b", q):
-        return {"intents": ["out_of_scope"], "method": "rule", "needsClarification": False}
+    order_tracking = re.search(r"\b(tinh trang|trang thai|kiem tra|tra cuu|o dau|den dau)\b.{0,30}\bdon\b|\bdon.{0,25}\b(den dau|o dau)\b", q)
     catalog_exact = any(e["kind"] in ("product", "category", "variant") for e in entities)
     available = "out_of_stock" if re.search(r"het hang|khong con hang", q) else (
         "in_stock" if re.search(r"con hang|co san", q) else None)
@@ -258,29 +263,26 @@ def analyze_question(question, domain, catalog=None, *, mode="hybrid", classifie
     if mode != "rule":
         try:
             proposal = classifier(question)
-            grounded = [term for term in proposal["mentions"] if phrase(words(question), words(term))]
+            literal = words(question, accents=True)
+            grounded = [term for term in proposal["mentions"] if phrase(literal, words(term, accents=True))]
             mentions = grounded
             for concept in proposal["concepts"]:
-                if not phrase(words(question), words(concept["mention"])):
+                if not phrase(literal, words(concept["mention"], accents=True)):
                     continue
                 matches = [r for r in resolve(concept["label"], domain, catalog)
                            if r["kind"] == "attribute" and r["term"] == words(concept["label"])]
                 if len(matches) == 1:
                     inferred_preferences.append({**matches[0], "soft": True, "evidence": concept["mention"],
                                                  "origin": "llm_inference"})
-            protected = set()
-            if policies and re.search(r"chinh sach|phi |bao lau|the nao|khong\s*[?]?$", q):
-                protected.add("policy")
-            if (prices or available or gift_advice or select_item or buy_signal and re.search(GENERIC_CATEGORY, q)
-                    or followup and (followup.get("inherit") or followup.get("targets") or followup.get("target"))):
-                protected.update(intents & {"product", "selection"})
-            if re.search(ROUTES["feng_shui"], q):
-                protected.add("feng_shui")
-            if followup and followup.get("purpose") == "care":
-                protected.add("care")
-            intents = (set(proposal["intents"]) - {"greeting", "out_of_scope"}) | protected
-            if not intents and not proposal["needsClarification"]:
-                intents = set(proposal["intents"])
+            intents_from_llm = set(proposal["intents"])
+            if mode == "hybrid":
+                if "selection" in intents_from_llm and (gift_advice or select_item):
+                    intents_from_llm.add("product")
+                if "product" in intents_from_llm and gift_advice:
+                    intents_from_llm.add("selection")
+                if "product" in intents_from_llm and re.search(ROUTES["feng_shui"], q):
+                    intents_from_llm.add("feng_shui")
+            intents = intents_from_llm
             if not policies and "policy" in intents:
                 policies = proposal["policyCodes"]
             if proposal["needsClarification"] and (not intents or "product" in intents and not (
@@ -291,14 +293,31 @@ def analyze_question(question, domain, catalog=None, *, mode="hybrid", classifie
         except IntentUnavailable as exc:
             llm_status = str(exc)
 
-    if policies and intents <= {"policy", "knowledge"} and "policy" in intents and not re.search(
+    if order_tracking and llm_status != "accepted":
+        return {"intents": ["out_of_scope"], "method": "rule", "needsClarification": False}
+    if policies and (mode != "llm" or llm_status != "accepted") and intents <= {"policy", "knowledge"} and "policy" in intents and not re.search(
             r"\b(?:gom|su|men|nguyen lieu|ky thuat|bao quan)\b", q):
         intents.discard("knowledge")
 
     if followup:
         intents.update(followup.get("intents", ()))
+        if followup.get("purpose") in {"care", "product"}:
+            intents.add(followup["purpose"])
+        if followup.get("inherit"):
+            intents.add("product")
         if intents - {"greeting", "out_of_scope"}:
             intents.difference_update({"greeting", "out_of_scope"})
+    slots = (followup or {}).get("birthSlots")
+    if slots is not None:
+        year, birthday = slots.get("birthYear"), slots.get("birthDate")
+    else:
+        try:
+            year, birthday = birth(q, "feng_shui" in intents)
+        except ValueError:
+            year, birthday = None, None
+            errors.append("Ngày sinh chưa hợp lệ. Vui lòng nhập ngày/tháng/năm dương lịch.")
+        if birthday and re.search(r"am lich|lich am", q):
+            errors.append("Vui lòng xác nhận ngày sinh dương lịch để đối chiếu mốc Tết.")
     product = "product" in intents
     excluded = [row for row in entities if row["negative"] and row["kind"] == "attribute"]
     hard = [row for row in entities if row["kind"] in ("attribute", "product", "variant", "category")
@@ -334,8 +353,8 @@ def analyze_question(question, domain, catalog=None, *, mode="hybrid", classifie
             errors.append("Vui lòng ghi rõ đơn vị ngân sách bằng đồng, nghìn hoặc triệu.")
         if re.search(r"\b(?:so sanh|khac nhau)\b", q) and catalog_exact and not is_comparison:
             errors.append("Bạn muốn so sánh hai sản phẩm hoặc biến thể nào?")
-        if re.search(r"\bmau xanh\b(?! la| nuoc| da| ngoc)", q) or re.search(r"\b(?:mau|men)\s+xanh ngoc\b", q) and not any(
-                r["kind"] == "attribute" and r["type"] in ("COLOR", "GLAZE") for r in hard):
+        if re.search(r"\b(?:mau|men)\s+xanh\b", q) and not any(
+                r["kind"] == "attribute" and r["type"] in ("COLOR", "GLAZE") and not r["negative"] for r in entities):
             errors.append("Bạn muốn màu hoặc loại men cụ thể nào?")
         if not named and re.search(r"\b(?:ma san pham|ma binh|ma bien the)\b", q):
             errors.append("Chưa xác định được mã sản phẩm hoặc biến thể. Bạn kiểm tra lại mã giúp tôi.")

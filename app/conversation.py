@@ -7,7 +7,7 @@ import re
 from pipelines.commerce import lookup_variants
 
 from .privacy import redact
-from .query_analysis import LIMIT, MONEY, birth, fold, words
+from .query_analysis import LIMIT, MONEY, ROUTES, birth, fold, words
 
 REFERENCE = re.compile(r"\b(?:cai|chiec|mau|mon|san pham|loai|bien the)(?:\s+(?:thu\s+)?"
                        r"(nhat|mot|hai|ba|tu|bon|nam|[1-9])|\s+(do|nay|kia|vua roi))\b")
@@ -21,13 +21,13 @@ ATTRIBUTE_FIELDS = {"mau": "COLOR", "mau sac": "COLOR", "men": "GLAZE", "loai me
                     "hinh dang": "SHAPE", "be mat": "FINISH", "khong gian": "SPACE",
                     "cong dung": "USAGE", "ky thuat": "TECHNIQUE", "dip tang": "OCCASION"}
 POLICY_TOPIC = r"\b(chinh sach|hoan tien|doi tra|tra hang|thanh toan|giao hang|huy don)\b"
-CARE_TOPIC = r"\b(bao quan|ve sinh|chau rua|lau|lo vi song|may rua bat|soc nhiet)\b"
+CARE_TOPIC = rf"(?:{ROUTES['care']})|\b(?:chau rua|lau)\b"
 FENG_TOPIC = r"\b(?:menh|tuoi|nap am|can chi|ngu hanh)\s+(?:do|nay|vua roi)\b"
 REMOVE = re.compile(r"^(?:bo|khong can)\s+(?:yeu cau\s+|dieu kien\s+)?(.+?)(?:\s+nua)?[.!?]*$")
 PENDING_REPLY = re.compile(r"^(?:toi |minh )?(?:muon |can )?(?:hoi ve |tim )?(?:do )?gom(?: su)?[.!?]*$")
 SLOT_UPDATE = re.compile(rf"^(?:khoang\s+)?{MONEY}[.!?]*$|"
                          r"\b(?:phong cach|mau sac|chat lieu|loai men|loai mau|loai tru|ngoai tru|khong lay)\b|"
-                         r"^(?:mau|men|con hang|het hang)\b")
+                         r"^(?:(?:(?:toi|minh)\s+)?(?:thich|uu tien|muon)\s+)?(?:mau|men|con hang|het hang)\b")
 BIRTH_FIELDS = {"birthDay": "ngày", "birthMonth": "tháng", "birthYear": "năm"}
 TASK_KEYS = ("search", "focus", "displayed", "birth", "purpose", "pending", "intents", "taskStatus", "fengSubject")
 RESUME = re.compile(r"^(?:hay )?(?:quay lai|tiep tuc)\s+(?:nhu cau|yeu cau|viec|chu de)\s+(?:truoc|cu|luc nay|vua roi)[.!?]*$")
@@ -145,7 +145,11 @@ def plan_turn(question, state):
         if len(shown) != 2:
             return question, {"clarify": "Bạn muốn so sánh hai biến thể nào trong danh sách?"}
         return question, {"targets": shown, "purpose": "product"}
-    reference = REFERENCE.search(q)
+    reference_text = words(question)
+    original_tokens = words(question, accents=True).split()
+    reference = next((match for match in REFERENCE.finditer(reference_text)
+                      if match[2] != "do" or original_tokens[
+                          reference_text[:match.end()].count(" ")] in {"đó", "do"}), None)
     if reference:
         ordinal, _ = reference.groups()
         if ordinal:
@@ -164,12 +168,8 @@ def plan_turn(question, state):
     if re.search(r"\b(?:la gi|dinh nghia|giai thich khai niem)\b", q):
         return question, {}
 
-    if re.search(FENG_TOPIC, q) and isinstance(state.get("birth"), dict):
-        previous = state["birth"]
-        if previous.get("birthDate"):
-            return question + " Sinh ngày " + previous["birthDate"], {}
-        if previous.get("birthYear"):
-            return question + f" Sinh năm {previous['birthYear']}", {}
+    if re.search(FENG_TOPIC, q) and (state.get("birth") or state.get("fengSubject")):
+        return question, {"fengReference": True}
     if not search or not (FOLLOW.search(q) or SLOT_UPDATE.search(q)
                           or re.match(rf"^(?:duoi|tren|toi da|khong qua)\s+{MONEY}", q)):
         return question, {}
@@ -217,7 +217,7 @@ def apply_turn(catalog, analysis, plan):
         if not all(pairs):
             analysis["clarificationReasons"].append("Biến thể đã chọn không còn khả dụng trong catalog.")
             return
-        if plan["purpose"] == "product":
+        if "product" in analysis["intents"]:
             analysis["productFilters"] = [{"kind": "variant", "id": variant["id"], "name": variant["variantName"]}
                                           for _, variant in pairs] + [
                                               row for row in analysis["productFilters"] if row["kind"] == "attribute"
@@ -321,8 +321,10 @@ def next_state(state, question, context, response, history_limit, plan):
         result["purpose"] = demand
         result["intents"] = analysis["intents"]
         result["taskStatus"] = "awaiting_information" if response["status"] == "needs_clarification" else "complete"
-    if "product" in analysis.get("intents", ()) and response["status"] != "needs_clarification" and not (
-            plan.get("target") or plan.get("targets")):
+    waiting_for_birth = bool(set(context.get("missingSlots", ())) & BIRTH_FIELDS.keys())
+    if ("product" in analysis.get("intents", ()) and "productFilters" in analysis
+            and (response["status"] != "needs_clarification" or waiting_for_birth)
+            and not (plan.get("target") or plan.get("targets"))):
         filters = [{k: row[k] for k in ("kind", "id", "name", "scope", "type", "code", "domainId") if k in row}
                    for row in analysis["productFilters"]]
         result["search"] = {"filters": filters, "preferences": analysis["softPreferences"],

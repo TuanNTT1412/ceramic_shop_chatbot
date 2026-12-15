@@ -87,7 +87,7 @@ def search_products(catalog, analysis, palette=(), limit=5):
         item["verifiedBy"] = "catalog_order"
         item["productKgCandidate"] = (pid, vid) in kg_ids
         constraints = soft.intersection(attributes) | palette_attrs.intersection(attributes)
-        if analysis.get("giftAdvice") and not family and not expected and not any(
+        if analysis.get("giftAdvice") and not family and not expected and not palette and not any(
                 kind == "OCCASION" for kind, _ in constraints):
             continue
         if item["description"] and len(item["description"]) > 800:
