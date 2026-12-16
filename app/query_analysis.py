@@ -10,7 +10,7 @@ from .intent_llm import IntentUnavailable, classify
 
 LIMIT = 2_147_483_647
 AMOUNT = r"\d+(?:[.,]\d+)*"
-UNIT = r"trieu|nghin|ngan|dong|tr|k|d"
+UNIT = r"trieu|nghin|ngan|dong|vnd|tr|k|d"
 MONEY = rf"({AMOUNT})\s*({UNIT})\b"
 POLICY_PATTERNS = {
     "SHIPPING": r"giao hang|van chuyen|phi ship|phi giao|nhan tai cua hang",
@@ -79,7 +79,7 @@ def vnd(number, unit):
     else:
         number = number.replace(",", ".")
     factor = {"trieu": 1_000_000, "tr": 1_000_000, "nghin": 1000, "ngan": 1000, "k": 1000,
-              "dong": 1, "d": 1}
+              "dong": 1, "vnd": 1, "d": 1}
     value = Decimal(number) * factor[unit]
     if value != value.to_integral_value() or not 0 <= value <= LIMIT:
         raise ValueError
@@ -88,21 +88,27 @@ def vnd(number, unit):
 
 def price_limits(q):
     interval = re.search(rf"\btu\s+({AMOUNT})\s*({UNIT})?\s*(?:den|toi|-)\s*{MONEY}", q)
+    result = {}
     if interval:
         a, left_unit, b, right_unit = interval.groups()
-        return {"min": vnd(a, left_unit or right_unit), "max": vnd(b, right_unit),
-                "minOperator": ">=", "maxOperator": "<="}
-    result = {}
+        result.update(min=vnd(a, left_unit or right_unit), max=vnd(b, right_unit),
+                      minOperator=">=", maxOperator="<=")
     for m in re.finditer(MONEY, q):
+        if interval and interval.start() <= m.start() < interval.end():
+            continue
         value = vnd(*m.groups())
         prefix = q[:m.start()]
-        comparison = re.search(r"(khong qua|khong vuot qua|toi da|duoi|nho hon|it hon|"
+        comparison = re.search(r"(khoang|tam|xap xi|tren duoi|khong qua|khong vuot qua|toi da|duoi|nho hon|it hon|"
                                r"it nhat|toi thieu|tro len tu|tren|hon|tu|dung|chinh xac|>=|<=|>|<|=)\s*$", prefix)
         operator = comparison[1] if comparison else ""
         if re.match(r"\s+tro len\b", q[m.end():]):
             operator = "it nhat"
-        if operator in ("dung", "chinh xac", "="):
-            if result:
+        if operator in ("khoang", "tam", "xap xi", "tren duoi"):
+            if "target" in result:
+                raise ValueError
+            result["target"] = value
+        elif operator in ("dung", "chinh xac", "="):
+            if "min" in result or "max" in result:
                 raise ValueError
             result.update(min=value, max=value, minOperator=">=", maxOperator="<=")
         elif operator in ("it nhat", "toi thieu", "tro len tu", "tren", "hon", "tu", ">=", ">"):
@@ -217,9 +223,13 @@ def resolve(question, domain, catalog):
     attribute_spans = {(row["start"], row["end"]) for row in chosen
                        if row.get("type") in color_cues
                        and re.search(color_cues[row["type"]], normalized[:row["start"]])}
+    color_spans = {(row["start"], row["end"]) for row in chosen
+                   if row["kind"] == "attribute" and row.get("type") == "COLOR"}
     out = []
     for row in sorted(chosen, key=lambda r: (r["start"], -r["end"], r["kind"])):
         if row["kind"] in ("product", "variant") and (row["start"], row["end"]) in attribute_spans:
+            continue
+        if row["kind"] == "variant" and (row["start"], row["end"]) in color_spans:
             continue
         if row["kind"] in ("attribute", "domain") and any(
                 old["kind"] == row["kind"] and old["start"] <= row["start"] and old["end"] >= row["end"]

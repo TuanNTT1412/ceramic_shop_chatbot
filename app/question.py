@@ -12,15 +12,16 @@ from pipelines.product_graph.neo4j_io import neo4j_session
 from pipelines.vector_index.domain import current_release
 from pipelines.vector_index.policy import chunk_rows
 
-from .catalog_retrieval import catalog_palette, mapped_evidence, search_products
-from .conversation import PENDING_REPLY, POLICY_TOPIC, apply_turn, birth_parts, fill_birth, intent_context, live_target
+from .catalog_retrieval import catalog_palette, mapped_evidence, outside_target_band, search_products
+from .conversation import (CONDITIONAL_PRICE, PENDING_REPLY, POLICY_TOPIC, RELAX_OCCASION, apply_turn, birth_parts,
+                           fill_birth, intent_context, live_target)
 from .embedding import EmbeddingReleaseError, get_encoder
 from .embedding_text import policy_sections
 from .intent_llm import IntentUnavailable, classify
 from .knowledge_retrieval import (LexicalIndex, domain_lexical, evidence_row, feng_shui, fuse,
                                   related_claims)
 from .llm_provider import ProviderError
-from .query_analysis import GREETING, analyze_question, fold, resolve
+from .query_analysis import GREETING, analyze_question, fold, resolve, words, phrase
 from .retrieval import current_policies, search_domain_chunks, search_policy_chunks
 
 TOPICS = {"knowledge": {"K01"}, "care": {"K02"}, "style": {"K03"}, "selection": {"K04"}, "feng_shui": {"K05"}}
@@ -183,10 +184,13 @@ def build_context(question, *, mode=None, conversation=None):
                           "missingSlots": (["comparisonTargets"] if "comparisonTargets" in turn else ["reference"])
                           if turn.get("clarify") else pending.get("missingSlots", [])}
     q = fold(question)
-    relax_occasion = re.search(r"\b(?:neu khong co|khong can|bo dieu kien)\b[^.!?]*?\bdip\b", q)
-    prefer_palette = re.search(r"\b(?:uu tien|chi can|mien la|cu goi y|cu tim|chon mau|dung mau)\b"
+    relax_occasion = RELAX_OCCASION.search(q)
+    conditional_occasion = bool(relax_occasion and relax_occasion.group().startswith("neu"))
+    relax_price = CONDITIONAL_PRICE.search(q)
+    prefer_palette = re.search(r"\b(?:uu tien|chi can|mien la|cu goi y|cu tim|chon mau|dung mau|doi sang|thay bang)\b"
                                r"[^.!?]*?\bhop (?:voi )?menh\b", q)
     choosing_color = "colorPriority" in pending.get("missingSlots", [])
+    prefer_palette = prefer_palette or (choosing_color and words(question) in {"mau hop menh", "hop menh"})
     keep_color = choosing_color and re.search(r"\bgiu\s+mau\b", q)
     feng_active = "feng_shui" in active_intents and not (turn.get("reset") or re.search(POLICY_TOPIC, q))
     personal_request = bool(re.search(r"\b(?:menh|nap am|can chi|phong thuy|nam sinh|ngay sinh)\b", q))
@@ -281,12 +285,22 @@ def build_context(question, *, mode=None, conversation=None):
                             "needsClarification": False}
     if continuation and not turn and not pending and state.get("search") and "product" in proposal["intents"]:
         turn["inherit"] = state["search"]
-    if (relax_occasion or (choosing_color and (prefer_palette or keep_color))) and state.get("search") and not turn.get("reset"):
+    palette_choice = prefer_palette and state.get("fengSubject")
+    if (relax_occasion or relax_price or palette_choice or (choosing_color and (prefer_palette or keep_color))) and state.get("search") and not turn.get("reset"):
         turn["inherit"] = state["search"]
         turn["intents"] = active_intents
         if choosing_color and state.get("fengSubject"):
             reference += "\n" + state["fengSubject"]
         continuation = True
+    if model_continuation and not turn.get("reset") and state.get("search") and proposal["action"] in {
+            "add_information", "replace_slot", "remove_slot", "relax_slot", "answer_clarification"}:
+        turn.setdefault("inherit", state["search"])
+        if proposal["action"] == "remove_slot" and not (relax_price or relax_occasion):
+            turn["removeFields"] = sorted(set(turn.get("removeFields", ())) | set(proposal.get("updateFields", ())))
+        continuation = True
+    if relax_price:
+        context["relaxPrice"] = True
+        turn.setdefault("intents", ["product"])
     if turn.get("inherit") and not turn.get("intents"):
         turn["intents"] = [i for i in active_intents if i in ("product", "selection", "style")]
     extends_task = turn.get("fengReference") and "product" not in active_intents and (
@@ -305,6 +319,7 @@ def build_context(question, *, mode=None, conversation=None):
                           "analysis": {"intents": pending["intents"], "clarificationReasons": pending["reasons"]}}
     if "product" not in preliminary["intents"] and not turn.get("target") and not turn.get("targets"):
         return route(context, reference, preliminary, release)
+    catalog = None
     try:
         catalog = catalog_snapshot()
         if turn and turn.get("purpose") == "care":
@@ -312,24 +327,57 @@ def build_context(question, *, mode=None, conversation=None):
             if pair is not None:
                 reference = reference + "\nĐối tượng đang trao đổi: " + pair[0]["name"]
                 context["resolvedQuestion"] = reference
+        removed = set(turn.get("removeFields", ())) | {turn.get("remove")}
+        if relax_occasion and not conditional_occasion:
+            removed.add("OCCASION")
+            turn["removeFields"] = sorted(removed - {None})
+        literal_entities = resolve(question, kg, catalog)
+        explicit_colors = {row["id"] for row in literal_entities if row.get("type") == "COLOR"
+                           and row["kind"] == "attribute" and not row["negative"]}
+        explicit_feng = any(row.get("type") in {"Element", "NapAm", "CanChi"} for row in literal_entities)
+        replaces_palette = (bool(removed & {"COLOR", "fengColor", "feng_shui"}) or
+                            (explicit_colors and not explicit_feng and not prefer_palette))
+        old_search = turn.get("inherit") or {}
+        saved_feng = old_search.get("fengColor", "feng_shui" in active_intents)
+        if (old_search and (saved_feng or palette_choice) and state.get("fengSubject")
+                and not (explicit_feng or replaces_palette)):
+            reference += "\n" + state["fengSubject"]
+            turn["intents"] = sorted(set(turn.get("intents", ())) | {"feng_shui"})
         analysis = analyze_question(reference, kg, catalog, mode=analysis_mode,
                                     classifier=classify_once, followup=turn)
         if turn and "clarificationReasons" in analysis:
             apply_turn(catalog, analysis, turn)
-        if relax_occasion:
+        if conditional_occasion:
+            context["conditionalOccasion"] = [row for row in analysis["softPreferences"]
+                                              if row.get("type") == "OCCASION" and row["kind"] == "attribute"]
+        elif relax_occasion:
             for field in ("productFilters", "softPreferences"):
                 analysis[field] = [row for row in analysis[field] if row.get("type") != "OCCASION"]
         if turn.get("inherit"):
-            current_colors = {row["id"] for row in resolve(question, kg, catalog)
-                              if row.get("type") == "COLOR" and row["kind"] == "attribute"}
             inherited_colors = {row["id"] for row in turn["inherit"].get("filters", [])
-                                if row.get("type") == "COLOR"} - current_colors
+                                if row.get("type") == "COLOR"} - explicit_colors
             context["inheritedColors"] = sorted(inherited_colors)
             context["preferPalette"] = bool(prefer_palette)
             context["keepColor"] = bool(keep_color)
+        if replaces_palette or (old_search.get("fengColor") is False and not explicit_feng and not prefer_palette
+                                and not re.search(r"\bhop (?:voi )?menh\b", q)):
+            analysis["intents"] = [intent for intent in analysis["intents"] if intent != "feng_shui"]
+            context["fengColor"] = False
+        if "feng_shui" in removed:
+            context["removeFengSubject"] = True
+        recipient = proposal.get("recipient", "") if has_proposal else ""
+        context["recipient"] = (None if "recipient" in removed else
+                                recipient if recipient and phrase(words(question), words(recipient)) else
+                                state.get("recipient") if continuation else None)
         return route(context, reference, analysis, release, catalog)
     except (BusinessDataError, OSError):
-        context["sources"]["catalog"] = "unavailable"
+        if catalog is None:
+            context["sources"]["catalog"] = "unavailable"
+        if "product" in preliminary["intents"]:
+            context["sources"]["product"] = "unavailable"
+            context["productLookupFailed"] = True
+            context.pop("productNote", None)
+            return context | {"status": "no_evidence", "analysis": preliminary}
         analysis = analyze_question(reference, kg, mode=analysis_mode, classifier=classify_once, followup=turn)
         if turn and (turn.get("target") or turn.get("targets")) and "clarificationReasons" in analysis:
             analysis["clarificationReasons"].append("Chưa thể xác minh sản phẩm đang được nhắc tới.")
@@ -406,27 +454,72 @@ def route(context, question, analysis, release, catalog=None):
             context["policyNote"] = "Chưa có chính sách công khai đã xác nhận. Vui lòng liên hệ cửa hàng."
 
     if "product" in intents:
-        if catalog is not None and palette and context.get("inheritedColors"):
-            palette_codes = catalog_palette(catalog, palette, kg.version)
+        palette_codes = catalog_palette(catalog, palette, kg.version) if catalog is not None and palette else set()
+        if palette_codes and context.get("inheritedColors"):
             conflicting = [row for row in analysis["productFilters"]
                            if row["id"] in context["inheritedColors"] and row.get("type") == "COLOR"
                            and ("COLOR", row["code"]) not in palette_codes]
-            if conflicting and context["preferPalette"] and palette_codes:
+            if conflicting and context["preferPalette"]:
                 analysis["productFilters"] = [row for row in analysis["productFilters"] if row not in conflicting]
-            elif conflicting and context["keepColor"] and palette_codes:
+            elif conflicting and context["keepColor"]:
                 palette = []
                 personal_feng = False
-            elif conflicting and palette_codes and not reasons:
+            elif conflicting and not reasons:
                 context["missingSlots"] = ["colorPriority"]
                 reasons.append("Bạn muốn giữ màu đã chọn hay ưu tiên màu hợp mệnh?")
         if reasons:
             sources["product"] = "needs_clarification"
-        elif personal_feng and not palette:
+        elif personal_feng and not palette_codes:
             sources["product"] = "missing_verified_palette"
+            context["productNote"] = "Mình chưa xác minh được màu hợp mệnh trong danh mục sản phẩm."
         elif catalog is None:
             sources["product"] = "unavailable"
         else:
-            products, kg_status = search_products(catalog, analysis, palette)
+            criteria = analysis
+            ceiling = analysis["price"].get("max")
+            if context.get("relaxPrice") and ceiling is not None and analysis["availability"] is None:
+                criteria = analysis | {"availability": "in_stock"}
+            products, kg_status = search_products(catalog, criteria, palette)
+            occasions = context.get("conditionalOccasion")
+            if occasions:
+                eligible, _ = search_products(
+                    catalog, criteria | {"productFilters": [*criteria["productFilters"], *occasions]}, palette, limit=1
+                )
+                if not eligible:
+                    analysis["softPreferences"] = [row for row in analysis["softPreferences"]
+                                                   if row.get("type") != "OCCASION"]
+                    products, kg_status = search_products(
+                        catalog, criteria | {"softPreferences": analysis["softPreferences"]}, palette
+                    )
+            if not products and context.get("relaxPrice") and ceiling is not None:
+                higher_price = {key: value for key, value in analysis["price"].items()
+                                if key not in {"max", "maxOperator"}}
+                if higher_price.get("min", 0) <= ceiling:
+                    higher_price.update(min=ceiling, minOperator=">")
+                products, kg_status = search_products(catalog, criteria | {"price": higher_price}, palette)
+                if products:
+                    context["productNote"] = (
+                        f"Chưa tìm thấy món trong mức giá ban đầu. Các gợi ý dưới đây trên {money_label(ceiling)} "
+                        "theo lựa chọn của bạn."
+                    )
+            target = analysis["price"].get("target")
+            if products and target is not None:
+                nearest = min(products, key=lambda row: abs(row["price"] - target))
+                difference = nearest["price"] - target
+                if outside_target_band(nearest["price"], target):
+                    direction = "cao hơn" if difference > 0 else "thấp hơn"
+                    note = (f"Chưa có gợi ý trong vùng ưu tiên quanh {money_label(target)}. "
+                            f"Món gần nhất {direction} {money_label(abs(difference))}.")
+                    context["productNote"] = " ".join(filter(None, (context.get("productNote"), note)))
+            if not products:
+                labels = [row["name"] for row in analysis["productFilters"] if row.get("name")]
+                labels += list(analysis["hardConstraints"]["productFamily"][:1])
+                labels += [f"{analysis['price'].get(key + 'Operator', operator)} {money_label(analysis['price'][key])}"
+                           for key, operator in (("min", ">="), ("max", "<=")) if key in analysis["price"]]
+                if palette:
+                    labels.append("màu hợp mệnh")
+                if labels:
+                    context["productNote"] = "Điều kiện đang áp dụng: " + ", ".join(labels) + "."
             if analysis.get("targetOrder"):
                 positions = {key: index for index, key in enumerate(analysis["targetOrder"])}
                 products.sort(key=lambda row: positions.get(row["variantId"], len(positions)))
@@ -458,3 +551,7 @@ def route(context, question, analysis, release, catalog=None):
     elif context.get("unpublishedPolicyCodes"):
         context["status"] = "unpublished_policy"
     return context
+
+
+def money_label(amount):
+    return f"{amount:,}".replace(",", ".") + " ₫"

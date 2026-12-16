@@ -290,7 +290,7 @@ class ConversationRoutingTests(TestCase):
         self.assertEqual(relaxed["status"], "ok")
         self.assertFalse(any(row.get("type") == "OCCASION"
                              for row in relaxed["conversationState"]["search"]["preferences"]))
-        self.assertEqual(relaxed["conversationState"]["search"]["price"]["max"], 1_000_000)
+        self.assertEqual(relaxed["conversationState"]["search"]["price"], {"target": 1_000_000})
         conflict = chat("Vậy thêm điều kiện hợp mệnh Mộc", conversation=first["conversationState"])
         self.assertEqual(conflict["clarification"], ["Bạn muốn giữ màu đã chọn hay ưu tiên màu hợp mệnh?"])
         chose = chat("Ưu tiên màu hợp mệnh", conversation=conflict["conversationState"])
@@ -308,6 +308,162 @@ class ConversationRoutingTests(TestCase):
         search = second["conversationState"]["search"]
         self.assertEqual(search["price"], {"max": 500_000, "maxOperator": "<"})
         self.assertEqual([row["code"] for row in search["filters"]], ["RED"])
+
+    def test_budget_modes_updates_and_conditional_relaxation(self):
+        from app.query_analysis import fold, price_limits
+        for text, expected in (
+            ("500 nghìn", {"max": 500_000, "maxOperator": "<="}),
+            ("trên 500k", {"min": 500_000, "minOperator": ">"}),
+            ("tầm 1,2 triệu", {"target": 1_200_000}),
+            ("khoảng 1triệu VNĐ", {"target": 1_000_000}),
+            ("từ 500k đến 800k", {"min": 500_000, "minOperator": ">=", "max": 800_000, "maxOperator": "<="}),
+        ):
+            self.assertEqual(price_limits(fold(text)), expected)
+        for variant, price in zip(self.catalog["variants"], (499_000, 500_000, 800_000), strict=True):
+            variant["price"] = price
+        self.propose("product")
+        outcomes = {
+            "dưới 500k": [499_000], "trên 500k": [800_000], "tối đa 500k": [499_000, 500_000],
+            "ít nhất 500k": [500_000, 800_000], "tầm 1 triệu": [800_000, 500_000, 499_000],
+            "từ 500k đến 800k": [500_000, 800_000],
+        }
+        for amount, prices in outcomes.items():
+            result = chat(f"Tìm bình {amount}")
+            self.assertEqual([row["price"] for row in result["products"]], prices, amount)
+        first = chat("Tìm bình đỏ dưới 500k")
+        green = next(row for row in self.catalog["values"] if row["id"] == "green")
+        self.catalog["variants"][2]["price"] = 480_000
+        self.feng.execute_read.side_effect = None
+        self.feng.execute_read.return_value = ([], [green["domainEntityId"]], None, None)
+        self.propose("product", "feng_shui", continuation=True, action="replace_slot")
+        palette = chat("Đổi sang bình hợp mệnh Mộc", conversation=first["conversationState"])
+        self.assertEqual([row["variantId"] for row in palette["products"]], ["green-vase"])
+        self.assertEqual(palette["conversationState"]["search"]["price"]["max"], 500_000)
+        self.propose("product", continuation=True, action="replace_slot")
+        target = chat("Nâng lên tầm 1 triệu", conversation=palette["conversationState"])
+        self.assertEqual(target["conversationState"]["search"]["price"], {"target": 1_000_000})
+        self.assertEqual([row["variantId"] for row in target["products"]], ["green-vase"])
+        removed = chat("Giá bao nhiêu cũng được", conversation=target["conversationState"])
+        self.assertEqual(removed["conversationState"]["search"]["price"], {})
+        self.assertEqual([row["variantId"] for row in removed["products"]], ["green-vase"])
+        self.propose("product", continuation=True, action="remove_slot")
+        self.classify.return_value["updateFields"] = ["price"]
+        equivalent = chat("Ngân sách không giới hạn nữa", conversation=target["conversationState"])
+        self.assertEqual(equivalent["conversationState"]["search"]["price"], {})
+        self.assertEqual([row["variantId"] for row in equivalent["products"]], ["green-vase"])
+        self.propose("product", continuation=True, action="replace_slot")
+        red = chat("Chọn màu đỏ đi", conversation=removed["conversationState"])
+        self.assertEqual([row["variantId"] for row in red["products"]], ["red-vase"])
+        any_color = chat("Màu nào cũng được, vẫn dưới 500k", conversation=first["conversationState"])
+        self.assertEqual(any_color["conversationState"]["search"]["filters"], [])
+        self.assertEqual(any_color["conversationState"]["search"]["price"]["max"], 500_000)
+        shown = first["conversationState"]["displayed"][0]
+        _, reference = plan_turn("Món đầu tiên dùng và bảo quản thế nào?", first["conversationState"])
+        self.assertEqual(reference, {"target": shown, "purpose": "care"})
+        for initial_price in (499_000, 550_000):
+            self.catalog["variants"][0]["price"] = initial_price
+            result = chat("Nếu dưới 500k không có thì xem món đắt hơn", conversation=first["conversationState"])
+            self.assertEqual([row["price"] for row in result["products"]], [initial_price])
+            self.assertEqual("mức giá ban đầu" in result["answer"], initial_price > 500_000)
+            self.assertEqual(result["conversationState"]["search"]["price"]["max"], 500_000)
+
+    def test_target_price_band_is_symmetric_and_respects_bounds(self):
+        from app.catalog_retrieval import outside_target_band
+        from app.query_analysis import fold, price_limits
+
+        self.assertEqual([outside_target_band(n, 1_000_000) for n in (799_999, 800_000, 1_200_000, 1_200_001)],
+                         [True, False, False, True])
+        expected = {"target": 1_000_000, "max": 1_000_000, "maxOperator": "<="}
+        for phrase in ("tầm 1 triệu nhưng tối đa 1 triệu", "tối đa 1 triệu, tầm 1 triệu"):
+            self.assertEqual(price_limits(fold(phrase)), expected)
+        self.assertEqual(price_limits(fold("khoảng 1 triệu, từ 800k đến 1,2 triệu")),
+                         {"target": 1_000_000, "min": 800_000, "minOperator": ">=",
+                          "max": 1_200_000, "maxOperator": "<="})
+        self.propose("product")
+        for prices, expected_prices, note in (
+            ((900_000, 1_050_000, 1_300_000), [1_050_000, 900_000, 1_300_000], None),
+            ((800_000, 1_200_000, 1_210_000), [800_000, 1_200_000, 1_210_000], None),
+            ((600_000, 790_000, 1_500_000), [790_000, 600_000, 1_500_000], "thấp hơn 210.000"),
+            ((600_000, 1_210_000, 1_500_000), [1_210_000, 600_000, 1_500_000], "cao hơn 210.000"),
+        ):
+            with self.subTest(prices=prices):
+                for row, price in zip(self.catalog["variants"], prices, strict=True):
+                    row["price"] = price
+                result = chat("Tìm bình tầm 1 triệu")
+                self.assertEqual([row["price"] for row in result["products"]], expected_prices)
+                if note:
+                    self.assertIn(note, result["answer"])
+                else:
+                    self.assertNotIn("vùng ưu tiên", result["answer"])
+        self.catalog["variants"][0]["price"] = 1_000_000
+        capped = chat("Tìm bình tầm 1 triệu nhưng tối đa 1 triệu")
+        self.assertEqual([row["price"] for row in capped["products"]], [1_000_000])
+
+    def test_removed_feng_color_stays_off_until_explicitly_selected(self):
+        green = next(row for row in self.catalog["values"] if row["id"] == "green")
+        self.catalog["types"].append({"id": "style", "code": "STYLE", "scope": "PRODUCT",
+                                      "cardinality": "MULTIPLE", "displayName": "Phong cách"})
+        self.catalog["values"].append({
+            "id": "minimal", "code": "MINIMAL", "displayName": "Tối giản", "aliases": [],
+            "attributeTypeId": "style", "isActive": True, "domainEntityId": None, "domainKgVersion": None,
+        })
+        self.catalog["product_assignments"].append({
+            "ownerId": "vase", "attributeValueId": "minimal", "attributeTypeId": "style",
+        })
+        self.feng.execute_read.side_effect = None
+        self.feng.execute_read.return_value = ([], [green["domainEntityId"]], None, None)
+        self.propose("product", "feng_shui", "selection")
+        first = chat("Tìm quà tặng sếp mệnh Mộc, tầm 1 triệu")
+        self.assertEqual(first["products"][0]["variantId"], "green-vase")
+        self.propose("product", "feng_shui", continuation=True, action="remove_slot")
+        removed = chat("Không cần màu hợp mệnh nữa, chọn kiểu tối giản là được",
+                       conversation=first["conversationState"])
+        state = removed["conversationState"]
+        self.assertFalse(state["search"]["fengColor"])
+        self.assertEqual(state["fengSubject"], "mệnh Mộc")
+        self.assertEqual(state["search"]["price"], {"target": 1_000_000})
+        self.assertEqual([row["code"] for row in state["search"]["filters"]], ["MINIMAL"])
+        # Keep the provider's old intent in the mock to verify the code enforces the stored choice.
+        self.propose("product", "feng_shui", continuation=True, action="replace_slot")
+        changed = chat("Nâng lên tầm 1,2 triệu", conversation=state)
+        self.assertFalse(changed["conversationState"]["search"]["fengColor"])
+        self.assertEqual(changed["conversationState"]["search"]["price"], {"target": 1_200_000})
+        self.assertEqual(self.feng.execute_read.call_count, 1)
+        red = chat("Chọn màu đỏ đi", conversation=changed["conversationState"])
+        self.assertEqual([row["variantId"] for row in red["products"]], ["red-vase"])
+        restored = chat("Ưu tiên lại màu hợp mệnh", conversation=red["conversationState"])
+        self.assertEqual([row["variantId"] for row in restored["products"]], ["green-vase"])
+        self.assertTrue(restored["conversationState"]["search"]["fengColor"])
+        self.assertEqual([row["code"] for row in restored["conversationState"]["search"]["filters"]], ["MINIMAL"])
+        capped = chat("Tầm 1 triệu nhưng tối đa 1 triệu", conversation=restored["conversationState"])
+        self.assertEqual(capped["conversationState"]["search"]["price"],
+                         {"target": 1_000_000, "max": 1_000_000, "maxOperator": "<="})
+        any_price = chat("Giá bao nhiêu cũng được", conversation=capped["conversationState"])
+        self.assertEqual(any_price["conversationState"]["search"]["price"], {})
+        forgotten = chat("Bỏ phong thủy", conversation=any_price["conversationState"])
+        self.assertNotIn("fengSubject", forgotten["conversationState"])
+        self.assertFalse(forgotten["conversationState"]["search"]["fengColor"])
+
+    def test_budget_relaxation_never_retries_on_incomplete_business_data(self):
+        from pipelines.commerce import BusinessDataError
+
+        self.propose("product")
+        first = chat("Tìm bình đỏ dưới 500k")
+        turn = "Nếu dưới 500k không có thì xem món đắt hơn"
+        state = first["conversationState"]
+        failures = (
+            ("app.question.catalog_snapshot", BusinessDataError("Catalog unavailable")),
+            ("pipelines.commerce.inventory", TimeoutError("Order timeout")),
+            ("pipelines.commerce.inventory", None),
+        )
+        for path, error in failures:
+            with self.subTest(path=path, error=error), patch(path, side_effect=error, return_value={}) as fetch:
+                result = chat(turn, conversation=state)
+                self.assertEqual(result["products"], [])
+                self.assertIn("chưa kiểm tra được", result["answer"])
+                self.assertNotIn("mức giá ban đầu", result["answer"])
+                self.assertEqual(result["conversationState"], state)
+                fetch.assert_called_once()
 
     def test_ocean_blue_uses_catalog_color_in_search_and_pending_reply(self):
         blue = next(row for row in self.catalog["values"] if row["id"] == "blue")

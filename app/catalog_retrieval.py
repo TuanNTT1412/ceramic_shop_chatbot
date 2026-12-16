@@ -18,6 +18,13 @@ def filters(analysis):
             for scope in ("PRODUCT", "VARIANT")}
 
 
+TARGET_TOLERANCE_PERCENT = 20
+
+
+def outside_target_band(price, target):
+    return abs(price - target) * 100 > target * TARGET_TOLERANCE_PERCENT
+
+
 def catalog_palette(catalog, palette, version):
     types = {row["id"]: row["code"] for row in catalog["types"]}
     return {("COLOR", row["code"]) for row in catalog["values"] if row["isActive"]
@@ -92,9 +99,6 @@ def search_products(catalog, analysis, palette=(), limit=5):
         item["verifiedBy"] = "catalog_order"
         item["productKgCandidate"] = (pid, vid) in kg_ids
         constraints = soft.intersection(attributes) | palette_attrs.intersection(attributes)
-        if analysis.get("giftAdvice") and not family and not expected and not palette and not any(
-                kind == "OCCASION" for kind, _ in constraints):
-            continue
         if item["description"] and len(item["description"]) > 800:
             item["description"] = item["description"][:800]
             item["descriptionExcerpt"] = True
@@ -107,7 +111,13 @@ def search_products(catalog, analysis, palette=(), limit=5):
             continue
         item["stockQuantity"] = stock
         item["inStock"] = stock > 0
-        rows.append(((-constraint_count, not item["inStock"], item["price"], item["productId"], item["variantId"]), item))
+        target = price.get("target")
+        if target is None:
+            rank = (-constraint_count, not item["inStock"], item["price"])
+        else:
+            rank = (outside_target_band(item["price"], target), abs(item["price"] - target),
+                    not item["inStock"], -constraint_count, item["price"])
+        rows.append(((*rank, item["productId"], item["variantId"]), item))
     ordered = [row for _, row in sorted(rows, key=lambda x: x[0])]
     if analysis["compare"]:
         result = []

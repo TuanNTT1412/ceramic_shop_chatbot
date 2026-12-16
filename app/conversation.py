@@ -10,16 +10,25 @@ from .privacy import redact
 from .query_analysis import LIMIT, MONEY, ROUTES, birth, fold, words
 
 REFERENCE = re.compile(r"\b(?:cai|chiec|mau|mon|san pham|loai|bien the)(?:\s+(?:thu\s+)?"
-                       r"(nhat|mot|hai|ba|tu|bon|nam|[1-9])|\s+(do|nay|kia|vua roi))\b")
-ORDINALS = {"nhat": 1, "mot": 1, "hai": 2, "ba": 3, "tu": 4, "bon": 4, "nam": 5}
+                       r"(dau tien|nhat|mot|hai|ba|tu|bon|nam|[1-9])|\s+(do|nay|kia|vua roi))\b")
+ORDINALS = {"dau tien": 1, "nhat": 1, "mot": 1, "hai": 2, "ba": 3, "tu": 4, "bon": 4, "nam": 5}
 COMPARE = re.compile(r"\b(?:so sanh|khac nhau|khac gi)\b")
 NUMBERED = re.compile(r"\bthu (nhat|mot|hai|ba|tu|bon|nam|[1-9])\b")
 FOLLOW = re.compile(r"^(?:the|vay|con|doi sang|chuyen sang|thay bang|tang|giam|bo|khong can)\b|"
                     r"\b(?:re hon|dat hon|phu hop hon|ngan sach|muc gia|them lua chon)\b")
+CONDITIONAL_PRICE = re.compile(
+    r"\bneu\b[^.!?]*?\b(?:khong co|khong tim thay)\b[^.!?]*?\bthi\b[^.!?]*?\bdat hon\b")
+RELAX_OCCASION = re.compile(r"\b(?:neu khong co|khong can|bo dieu kien)\b[^.!?]*?\bdip\b")
+REMOVE_FENG_COLOR = re.compile(
+    r"\b(?:bo|khong can|khong nhat thiet)\s+(?:dieu kien\s+)?mau\s+(?:sac\s+)?(?:hop (?:voi )?menh|phong thuy)\b")
 ATTRIBUTE_FIELDS = {"mau": "COLOR", "mau sac": "COLOR", "men": "GLAZE", "loai men": "GLAZE",
                     "chat lieu": "MATERIAL", "loai gom": "CERAMIC_TYPE", "phong cach": "STYLE",
                     "hinh dang": "SHAPE", "be mat": "FINISH", "khong gian": "SPACE",
                     "cong dung": "USAGE", "ky thuat": "TECHNIQUE", "dip tang": "OCCASION"}
+SEARCH_FIELDS = {**ATTRIBUTE_FIELDS, "gia": "price", "muc gia": "price", "ngan sach": "price",
+                 "dip": "OCCASION", "loai": "family", "loai san pham": "family",
+                 "nguoi nhan": "recipient", "phong thuy": "feng_shui", "menh": "feng_shui",
+                 "ton kho": "availability", "so luong": "quantity"}
 POLICY_TOPIC = r"\b(chinh sach|hoan tien|doi tra|tra hang|thanh toan|giao hang|huy don)\b"
 CARE_TOPIC = rf"(?:{ROUTES['care']})|\b(?:chau rua|lau)\b"
 FENG_TOPIC = r"\b(?:menh|tuoi|nap am|can chi|ngu hanh)\s+(?:do|nay|vua roi)\b"
@@ -27,9 +36,9 @@ REMOVE = re.compile(r"^(?:bo|khong can)\s+(?:yeu cau\s+|dieu kien\s+)?(.+?)(?:\s
 PENDING_REPLY = re.compile(r"^(?:toi |minh )?(?:muon |can )?(?:hoi ve |tim )?(?:do )?gom(?: su)?[.!?]*$")
 SLOT_UPDATE = re.compile(rf"^(?:khoang\s+)?{MONEY}[.!?]*$|"
                          r"\b(?:phong cach|mau sac|chat lieu|loai men|loai mau|loai tru|ngoai tru|khong lay)\b|"
-                         r"^(?:(?:(?:toi|minh)\s+)?(?:thich|uu tien|muon)\s+)?(?:mau|men|con hang|het hang)\b")
+                         r"^(?:(?:(?:toi|minh)\s+)?(?:thich|uu tien|muon|chon)\s+)?(?:mau|men|con hang|het hang)\b")
 BIRTH_FIELDS = {"birthDay": "ngày", "birthMonth": "tháng", "birthYear": "năm"}
-TASK_KEYS = ("search", "focus", "displayed", "birth", "purpose", "pending", "intents", "taskStatus", "fengSubject")
+TASK_KEYS = ("search", "focus", "displayed", "birth", "purpose", "pending", "intents", "taskStatus", "fengSubject", "recipient")
 RESUME = re.compile(r"^(?:hay )?(?:quay lai|tiep tuc)\s+(?:nhu cau|yeu cau|viec|chu de)\s+(?:truoc|cu|luc nay|vua roi)[.!?]*$")
 
 
@@ -97,10 +106,11 @@ def intent_context(state):
         "purpose": state.get("purpose"),
         "intents": state.get("intents", []),
         "fengSubject": state.get("fengSubject"),
+        "recipient": state.get("recipient"),
         "knownBirthSlots": list(state.get("birth", {})) if isinstance(state.get("birth"), dict) else [],
         "pending": {"question": pending.get("question"), "reasons": pending.get("reasons"),
                     "intents": pending.get("intents"), "missingSlots": pending.get("missingSlots", [])},
-        "search": {**{key: search.get(key) for key in ("family", "price", "availability", "quantity")},
+        "search": {**{key: search.get(key) for key in ("family", "price", "availability", "quantity", "fengColor")},
                    **{key: [{"type": row.get("type"), "name": row.get("name")} for row in search.get(key, [])]
                       for key in ("filters", "preferences", "excluded")}},
         "displayed": [{"position": i, "name": row.get("name"), "variant": row.get("variant")}
@@ -122,10 +132,16 @@ def plan_turn(question, state):
     reset = re.search(r"\b(?:bat dau lai|tim lai tu dau|yeu cau moi|bo tat ca dieu kien)\b", q)
     if reset:
         return question[reset.end():].strip(" ,.;:") or "Tìm sản phẩm", {"reset": True}
+    search = state.get("search") if isinstance(state.get("search"), dict) else {}
+    if search and REMOVE_FENG_COLOR.search(q):
+        return question, {"inherit": search, "removeFields": ["fengColor"]}
     changed = re.search(r"\bkhong can .+?\bnua\s*[,;]?\s*(?:hay\s+)?(?=tim|mua|chon)", q)
     if changed:
         return question[changed.end():].strip(), {"reset": True}
-    search = state.get("search") if isinstance(state.get("search"), dict) else {}
+    pending_slots = (state.get("pending") or {}).get("missingSlots", [])
+    short_price = re.fullmatch(rf"(?:(?:tam|khoang|xap xi)\s+)?{MONEY}(?:\s+vnd)?[.!?]*", q.strip())
+    if short_price and "price" in pending_slots:
+        return question, {"inherit": search or {"price": {}}, "intents": ["product"]}
     shown = state.get("displayed") if isinstance(state.get("displayed"), list) else []
     focus = state.get("focus") if isinstance(state.get("focus"), dict) else None
     waiting_compare = (state.get("pending") or {}).get("comparisonTargets")
@@ -173,6 +189,18 @@ def plan_turn(question, state):
     if search and re.match(r"^(?:(?:toi|minh) muon\s+|cho minh\s+)?(?:tim|mua)\b", q) and not re.search(
             r"\b(re hon|dat hon)\b", q):
         return question, {"reset": True}
+    if search:
+        if CONDITIONAL_PRICE.search(q):
+            return question, {"inherit": search}
+        if RELAX_OCCASION.search(q):
+            return question, {"inherit": search}
+        unrestricted = {field for label, field in SEARCH_FIELDS.items() if re.search(
+            rf"\b{re.escape(label)}\s+(?:nao|bao nhieu|gi)\s+cung duoc\b", q)}
+        if unrestricted:
+            return question, {"inherit": search, "removeFields": sorted(unrestricted)}
+        if re.search(MONEY, q) and (short_price
+                                     or re.match(r"^(?:(?:toi|minh)\s+)?(?:nang|tang|giam|ha|doi)\b", q)):
+            return question, {"inherit": search}
     if not search or not (FOLLOW.search(q) or SLOT_UPDATE.search(q)
                           or re.match(rf"^(?:duoi|tren|toi da|khong qua)\s+{MONEY}", q)):
         return question, {}
@@ -185,7 +213,7 @@ def plan_turn(question, state):
             return question, {"inherit": search, "remove": "price"}
         if term in ("ton kho", "con hang", "het hang"):
             return question, {"inherit": search, "remove": "availability"}
-        field = ATTRIBUTE_FIELDS.get(term)
+        field = SEARCH_FIELDS.get(term)
         if field is None:
             matches = {r["type"] for r in search.get("filters", [])
                        if r.get("kind") == "attribute" and words(r.get("name", "")) == term}
@@ -235,48 +263,49 @@ def apply_turn(catalog, analysis, plan):
     family = analysis["hardConstraints"]["productFamily"]
     prior_family = tuple(inherited.get("family", ()))
     id_kinds = {"category", "product", "variant"}
-    # A new family or exact identifier establishes a new search.
-    prior_named = any(r["kind"] in id_kinds for r in inherited.get("filters", []))
-    if (family and (prior_named or prior_family and tuple(family) != prior_family)
-            or any(r["kind"] in id_kinds for r in current)):
-        return
-
-    remove = plan.get("remove")
+    replace_kind = bool(family or any(r["kind"] in id_kinds for r in current))
+    removed = set(plan.get("removeFields", ()))
+    if plan.get("remove"):
+        removed.add(plan["remove"])
     analysis["giftAdvice"] |= inherited.get("giftAdvice", False)
     if analysis["giftAdvice"]:
         analysis["softPreferences"] += [row for row in current if row.get("type") == "OCCASION"]
         current = [row for row in current if row.get("type") != "OCCASION"]
-    exclusions = {(r["type"], r["code"]): r for r in analysis.get("excluded", [])}
+    current_exclusions = analysis.get("excluded", [])
+    exclusions = {(r["type"], r["code"]): r for r in current_exclusions}
     wanted = {(r["type"], r["code"]) for r in current if r["kind"] == "attribute"}
     for row in inherited.get("excluded", []):
         key = (row["type"], row["code"])
-        if key not in wanted and row["type"] != remove:
+        if key not in wanted and row["type"] not in removed:
             exclusions.setdefault(key, row)
-    analysis["excluded"] = list(exclusions.values())
-    present_types = {r.get("type") for r in current if r["kind"] == "attribute"}
+    analysis["excluded"] = [r for r in exclusions.values() if r["type"] not in removed]
+    present_types = {r["type"] for r in (*current, *analysis["softPreferences"], *current_exclusions)
+                     if r["kind"] == "attribute"}
     active_ids = {row["id"] for key in ("categories", "products", "variants", "values") for row in catalog[key]
                   if row.get("isActive", True)}
     previous = [r for r in inherited.get("filters", [])
-                if r["id"] in active_ids and (r["kind"] in id_kinds or r.get("type") not in present_types | {remove})
+                if r["id"] in active_ids and (not (replace_kind or "family" in removed) or r["kind"] not in id_kinds)
+                and r.get("type") not in present_types | removed
                 and (r.get("type"), r.get("code")) not in exclusions]
-    unavailable = [r for r in inherited.get("filters", []) if r["id"] not in active_ids and r.get("type") != remove]
+    unavailable = [r for r in inherited.get("filters", []) if r["id"] not in active_ids
+                   and r.get("type") not in present_types | removed
+                   and not (r["kind"] in id_kinds and (replace_kind or "family" in removed))]
     if unavailable:
         analysis["clarificationReasons"].append("Một điều kiện đã lưu không còn trong catalog. Bạn muốn thay bằng gì?")
-    analysis["productFilters"] = [*current, *previous] if remove is None else [
-        r for r in (*current, *previous) if r.get("type") != remove
-    ]
-    replaced = present_types | {remove}
+    analysis["productFilters"] = [r for r in (*current, *previous) if r.get("type") not in removed]
+    analysis["softPreferences"] = [r for r in analysis["softPreferences"] if r.get("type") not in removed]
+    replaced = present_types | removed
     analysis["softPreferences"] += [r for r in inherited.get("preferences", [])
                                     if r.get("type") not in replaced and r.get("id") in active_ids]
-    if remove == "price":
+    if "price" in removed:
         analysis["price"] = {}
-    else:
-        analysis["price"] = {**inherited.get("price", {}), **analysis["price"]}
-    if remove == "availability":
+    elif not analysis["price"]:
+        analysis["price"] = inherited.get("price", {}).copy()
+    if "availability" in removed:
         analysis["availability"] = None
     else:
         analysis["availability"] = analysis["availability"] or inherited.get("availability")
-    analysis["quantity"] = analysis["quantity"] or inherited.get("quantity")
+    analysis["quantity"] = None if "quantity" in removed else analysis["quantity"] or inherited.get("quantity")
     if plan.get("anchor"):
         reference = live_target(catalog, plan["anchor"])
         price = None
@@ -297,9 +326,8 @@ def apply_turn(catalog, analysis, plan):
                 if value >= existing:
                     analysis["price"].update(min=value, minOperator=">")
             analysis["productFilters"] = [r for r in analysis["productFilters"] if r["kind"] not in ("variant", "product")]
-    if not any((family, prior_family, analysis["productFilters"], analysis["price"], analysis["availability"],
-                analysis["giftAdvice"], "feng_shui" in analysis["intents"])):
-        analysis["clarificationReasons"].append("Bạn muốn tìm nhóm sản phẩm nào sau khi bỏ điều kiện này?")
+    if "family" in removed or (replace_kind and not family):
+        prior_family = ()
     analysis["hardConstraints"] = {"productFamily": family or prior_family, "price": analysis["price"],
                                    "availability": analysis["availability"], "quantity": analysis["quantity"]}
 
@@ -334,7 +362,9 @@ def next_state(state, question, context, response, history_limit, plan):
         result["search"] = {"filters": filters, "preferences": analysis["softPreferences"],
                             "family": list(analysis["hardConstraints"]["productFamily"]),
                             "price": analysis["price"], "availability": analysis["availability"], "quantity": analysis["quantity"],
-                            "giftAdvice": analysis.get("giftAdvice", False), "excluded": analysis.get("excluded", [])}
+                            "giftAdvice": analysis.get("giftAdvice", False), "excluded": analysis.get("excluded", []),
+                            "fengColor": context.get("fengColor", "feng_shui" in analysis["intents"])
+                            and not context.get("keepColor")}
         result.pop("focus", None)
     if "birthSlots" in context:
         result["birth"] = context["birthSlots"]
@@ -343,6 +373,14 @@ def next_state(state, question, context, response, history_limit, plan):
         result["birth"] = {field: analysis.get(field) for field in ("birthYear", "birthDate")}
     if context.get("fengSubject"):
         result["fengSubject"] = context["fengSubject"]
+    if context.get("removeFengSubject"):
+        result.pop("fengSubject", None)
+        result.pop("birth", None)
+    if "recipient" in context:
+        if context["recipient"]:
+            result["recipient"] = redact(context["recipient"])
+        else:
+            result.pop("recipient", None)
     if plan.get("target") and context.get("status") == "ok":
         result["focus"] = plan["target"]
     if "products" in context and not (plan.get("target") or plan.get("targets")):

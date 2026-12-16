@@ -72,12 +72,17 @@ def chat(question, model=None, conversation=None):
     if result["status"] == "needs_clarification":
         result["clarification"] = context["analysis"].get("clarificationReasons", [])
         result["answer"] = " ".join(result["clarification"]) or "Bạn có thể nói rõ hơn điều mình muốn tìm không?"
+    elif context.get("productLookupFailed"):
+        result["answer"] = "Mình chưa kiểm tra được danh mục hoặc tồn kho. Bạn có thể thử lại để mình tìm theo điều kiện đã nêu."
     elif result["status"] != "ok":
         result["answer"] = NOTICES.get(result["status"], NOTICES["no_evidence"])
     else:
         follows = context.get("continuation") and not context.get("newTopic")
         result.update(answer_from_context(question, context, state if follows else {}, result["products"], selected))
-    result["conversationState"] = (original_state if result["status"] == "generation_unavailable"
+    if context.get("productNote") and result["status"] != "generation_unavailable":
+        result["answer"] += "\n\n" + context["productNote"]
+    result["conversationState"] = (original_state if (result["status"] == "generation_unavailable"
+                                                      or context.get("productLookupFailed"))
                                    else next_state(state, question, context, result, history, plan))
     return result
 

@@ -123,6 +123,8 @@ def prompt_for(question, context, state, bank, budget):
                "constraints": context["analysis"].get("hardConstraints", {}), "evidence": []}
     if context.get("resolvedQuestion"):
         payload["resolvedQuestion"] = redact(context["resolvedQuestion"])
+    if context.get("recipient"):
+        payload["recipient"] = redact(context["recipient"])
     if context.get("continuation") and context.get("demand") and context["demand"] != question:
         payload["purpose"] = redact(context["demand"])[:400]
     permitted = {}
