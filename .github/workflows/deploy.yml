@@ -1,0 +1,23 @@
+name: Auto Deploy Ceramic Shop Chatbot
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: deploy-ceramic-shop-chatbot
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Pull latest code and restart chatbot service
+        run: |
+          cd /home/h11ng/ceramic_shop_chatbot
+          git fetch origin main
+          git checkout main
+          git pull --ff-only origin main
+          /home/h11ng/ceramic_shop_chatbot/.venv-embedding/bin/pip install -r requirements-embedding.txt
+          sudo systemctl restart ceramic-chatbot
